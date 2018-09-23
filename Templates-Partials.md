@@ -7,7 +7,7 @@ As mentioned before there is no **build-in** way in using partials. But you can 
 There are a lot ways how to store or recreate the template in a central place, for this example we will assume the following:
 
 ```
-public class ObjectWithStaticTemplate(){
+public class ObjectWithStaticTemplate{
     public string Name { get; set; }
     public string Tel { get; set; }
     public string Street { get; set; }
@@ -48,7 +48,7 @@ It is also possible to call morestachio inside the `Render` method to enable for
 ### Step 2 1/2: Recusive Morestachio
 
 ```
-public class ObjectWithStaticTemplate(){
+public class ObjectWithStaticTemplate{
     public string Name { get; set; }
     public string Tel { get; set; }
     public string Street { get; set; }

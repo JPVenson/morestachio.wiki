@@ -1,6 +1,6 @@
 Morstachio supports Multiple kinds of Formatter it differs from 2 general kinds of Formatter.
 
-### Basic Formatter Functions
+# Basic Formatter Functions
 In this case we talk about using the `ParserOptions.Formatters` directly. With this object of type `FormatterMatcher` we can add a Delegate that will be executed as when called on a specific type. By doing so we only can add One formatter for One type and never more. This Delegate can have any kind of syntax it can be ether a `Func` or a `Action` with one or more arguments in both case. If the first parameter of both the `Action` or `Func` is ether of the same type or can be converted to it, it is considered the "source" parameter and will be set to the value the formatter is called on.
 
 _Example of an Basic formatter with Source value_
@@ -75,12 +75,70 @@ In general all formatter arguments are considered strings. You cannot write a ",
 _Example of escaping_ 
 
 This is an **invalid** argument in a formatter
-{{this.is.a.invalid.formatter(a string, with a comma)}}
-This would lead morestachio to split the argument to two and assuming that "a string" and "with a comma" are two seperate values for the formatter. You must escape it like this if you use commas or any other keyword within a formatters argument (including ")
+`{{this.is.a.invalid.formatter(a string, with a comma)}}`
+This would lead morestachio to split the argument to two and assuming that "a string" and "with a comma" are two separate values for the formatter. You must escape it like this if you use commas or any other keyword within a formatters argument (including ")
 
-{{this.is.a.valid.formatter("a string, with a comma, and other {[]}{§$%& stuff. also a escaped \" and \\" and so on")}}
+`{{this.is.a.valid.formatter("a string, with a comma, and other {[]}{§$%& stuff. also a escaped \" and \\" and so on")}}`
 
 ### References
-To include a other value of the Model in a Formatter just use $Path$ in the place of the parameter. Can be combined with [Name]$Path.To.Value$.
+To include a other value of the Model in a formatter just use `$Path$` in the place of the parameter. Can be combined with `[Name]$Path.To.Value$`.
 
+##Attribute based configuration
+If you don`t want to set the names and rest parameter with the fluid syntax, you can also annotate a method with it and give it to morestachio like this:
 
+```
+void ParseString([Attributes.FormatterArgumentName("ReNamed")]string aVeryStrangeName, object methodArg)
+{
+
+}
+var options = new ParserOptions("{{AString([methodArg]FirstButNoSelf, [ReNamed]1)}}");
+options.Formatters.AddFormatter<string>((Action<string, object>)ParseString);
+```
+With this you could also use the `params` keyword from c# to define a rest parameter and with using the method itself you can also define where the Source parameter is by using the `SourceObjectAttribute`.
+
+# Formatter Framework
+There is another method in writing Formatters shipped with Morestachio. The Formatter.Framework. This framework is mapping multiple formatters for the same type by using a "Name" parameter. It also introduces a more detailed level of MetaData for all levels of the Formatter that can be easily used for displaying it to the user to inform them about what formatters are available to them. 
+
+The Formatter Framework is build for mapping C# functions to be used within Morestachio. You can add Static methods directly by calling:
+
+```
+public static class StringFormatter
+{
+	[MorestachioFormatter("reverse", "XXX")]
+	public static string Reverse(string originalObject)
+	{
+		return originalObject.Reverse().Select(e => e.ToString()).Aggregate((e, f) => e + f);
+	}
+
+	[MorestachioFormatter("reverse-arg", "XXX")]
+	public static string ReverseWithArgSuccess(string originalObject, string argument)
+	{
+		return argument;
+	}
+
+	[MorestachioFormatter("fod", "XXX")]
+	public static T GenericTest<T>(IEnumerable<T> originalObject)
+	{
+		return originalObject.FirstOrDefault();
+	}
+}
+
+var formatterService = new MorestachioFormatterService();
+formatterService.AddFromType(typeof(StringFormatter));
+
+```
+In difference to the single type single formatter usage of Morestachio lib, this syntax also supports Generic types and extended mapping of types to formatters. You must annotate the method with the `MorestachioFormatter` and define a name for it. This name parameter is usally the first argument in a formatter and is bound to the "[Name]" argument. So you cannot define a parameter that is called "Name" explicitly in the Framework. If you have a Formatter that looks like this:
+```
+[MorestachioFormatter("invalid", "XXX")]
+public static void Invalid(string Name) //mark that "Name" is upper cased
+{
+}
+```
+you have to rename the argument with a `FormatterArgumentName` like this:
+```
+[MorestachioFormatter("invalid", "XXX")]
+public static void Invalid([FormatterArgumentName("Name2")]string Name)
+{
+}
+```
+With the `MorestachioFormatterInputAttribute` you can set additional MetaData

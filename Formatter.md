@@ -58,5 +58,29 @@ By Default the name of methods parameter is used but you are able to change the 
 _Example of named parameters_
 
 ```
+var options = new ParserOptions("{{AString([methodArg]FirstButNoSelf, [ReNamed]1)}}");
 
+options.Formatters.AddFormatter<string>(new Func<object, object, string>((object aVeryStrangeName, object methodArg) =>
+{
+	//@this == value of AString
+	//rest == array of arguments
+	return "fooba";
+})).MetaData.SetName("aVeryStrangeName", "ReNamed");
 ```
+As you can see First the order of Parameter are switched and we have written the [Name]Value syntax within the call of the formatter. Its ensures that each parameter value is assigned to the right parameter within the formatter.
+
+### Escaping formatter values
+In general all formatter arguments are considered strings. You cannot write a "," within this strings without escaping the whole sequence.
+
+_Example of escaping_ 
+
+This is an **invalid** argument in a formatter
+{{this.is.a.invalid.formatter(a string, with a comma)}}
+This would lead morestachio to split the argument to two and assuming that "a string" and "with a comma" are two seperate values for the formatter. You must escape it like this if you use commas or any other keyword within a formatters argument (including ")
+
+{{this.is.a.valid.formatter("a string, with a comma, and other {[]}{§$%& stuff. also a escaped \" and \\" and so on")}}
+
+### References
+To include a other value of the Model in a Formatter just use $Path$ in the place of the parameter. Can be combined with [Name]$Path.To.Value$.
+
+

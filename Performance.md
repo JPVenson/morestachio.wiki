@@ -16,3 +16,4 @@ This chart should give you an expression for whats the morestachio parts take ac
 | Template Size |  00:00:00.0001746 |  5000 |  5           |  10                |  50000               |  00:00:01.4069055 |  00:00:00.8287921 |  00:00:02.2356979 | 
 | Template Size |  00:00:00.0003150 |  5000 |  5           |  10                |  100000              |  00:00:02.0317089 |  00:00:02.0014453 |  00:00:04.0331545 | 
 
+Evaluated on a I7-4790K 

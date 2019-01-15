@@ -54,7 +54,7 @@ Any Template {{code}} that will be executed in another scope
 Then you can include it in any place below the declaration or within it.
 
 **Example Partial Include**
-{{#include NAME}}
+```{{#include NAME}}```
 
 You can also declare templates that includes them self
 

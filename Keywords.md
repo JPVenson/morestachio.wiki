@@ -36,10 +36,10 @@ you can iterate collections with `{{#each path}}` or enumerate objects with `{{#
 ```
 **Example Every**
 ```
-{{#each ?root.object}}
+{{#each root.object.?}}
 {{Key}} <-Emits the name/key of the property or Key of IDictionary<string,object> respectively
 {{Value}} <-Emits the value of the property or item in a Dictionary
-{{/each root.object}}
+{{/each}}
 ```
 
 # Partials

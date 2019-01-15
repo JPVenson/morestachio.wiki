@@ -27,7 +27,7 @@ or go directly back to the root with ~
 {{/root.subA.subB}}
 ```
 # Each / Every
-you can iterate collections with `{{#each path}}` or enumerate objects with `{{#each ?path}}`
+you can iterate collections with `{{#each path}}` or enumerate objects with `{{#each path.?}}`
 **Example Each**
 ```
 {{#each root.collection}}

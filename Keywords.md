@@ -32,7 +32,7 @@ you can iterate collections with `{{#each path}}` or enumerate objects with `{{#
 ```
 {{#each root.collection}}
 {{prop.a.b}}
-{{/each root.collection}}
+{{/each}}
 ```
 **Example Every**
 ```

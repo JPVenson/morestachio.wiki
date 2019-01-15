@@ -27,7 +27,7 @@ or go directly back to the root with ~
 {{/root.subA.subB}}
 ```
 # Each / Every
-you can iterate collections with `{{#each path}}` or enumerate objects with `{{#every path}}`
+you can iterate collections with `{{#each path}}` or enumerate objects with `{{#each ?path}}`
 **Example Each**
 ```
 {{#each root.collection}}
@@ -36,8 +36,45 @@ you can iterate collections with `{{#each path}}` or enumerate objects with `{{#
 ```
 **Example Every**
 ```
-{{#every root.object}}
+{{#each ?root.object}}
 {{Key}} <-Emits the name/key of the property or Key of IDictionary<string,object> respectively
 {{Value}} <-Emits the value of the property or item in a Dictionary
-{{/every root.object}}
+{{/each root.object}}
+```
+
+# Partials
+Partials are reusable templates within your template. You must declare a Partial before you can use it.
+**Example Partial**
+```
+{{#declare NAME}}
+Any Template {{code}} that will be executed in another scope
+{{/declare}}
+```
+
+Then you can include it in any place below the declaration or within it.
+
+**Example Partial Include**
+{{#include NAME}}
+
+You can also declare templates that includes them self
+
+**Example Hierarchical Partial** 
+```
+{{#declare NAME}}
+Any Template {{code}} that will be executed in another scope and includes
+itself
+{{#include NAME}}
+{{/declare}}
+```
+You should always define a condition that stops the execution sometimes as the default level (can be modified) of maximum depth is 255.
+
+**Example Hierarchical Partial with Condition** 
+```
+{{#declare NAME}}
+Any Template {{code}} that will be executed in another scope and includes
+itself and stops when a object is not present
+{{#child}}
+{{#include NAME}}
+{{/child}}
+{{/declare}}
 ```

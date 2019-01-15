@@ -1,3 +1,17 @@
+# NOTE Template Partials are now included
+# This page only exists for Example usage of alternatives
+
+
+
+
+
+
+
+
+
+
+
+
 As mentioned before there is no **build-in** way in using partials. But you can create some kind of Object-Templates by yourself with help of the Formatter syntax.
 
 (the following method is currently just a workaround. If there is public interest from the OSS community it will be better supported)

@@ -5,7 +5,7 @@ In this case we talk about using the `ParserOptions.Formatters` directly. With t
 
 _Example of an Basic formatter with Source value_
 ```
-var options = new ParserOptions("{{AString(FirstButNoSelf, 1)}}");
+var options = new ParserOptions("{{AString("FirstButNoSelf", "1")}}");
 //Valid!
 options.Formatters.AddFormatter<string>(new Func<string, string, string, string>((@this, firstArg, lastArg) =>
 	 {
@@ -58,7 +58,7 @@ By Default the name of methods parameter is used but you are able to change the 
 _Example of named parameters_
 
 ```
-var options = new ParserOptions("{{AString([methodArg]FirstButNoSelf, [ReNamed]1)}}");
+var options = new ParserOptions("{{AString([methodArg]"FirstButNoSelf", [ReNamed]"1")}}");
 
 options.Formatters.AddFormatter<string>(new Func<object, object, string>((object aVeryStrangeName, object methodArg) =>
 {
@@ -70,18 +70,16 @@ options.Formatters.AddFormatter<string>(new Func<object, object, string>((object
 As you can see First the order of Parameter are switched and we have written the [Name]Value syntax within the call of the formatter. Its ensures that each parameter value is assigned to the right parameter within the formatter.
 
 ### Escaping formatter values
-In general all formatter arguments are considered strings. You cannot write a "," within this strings without escaping the whole sequence.
+In general all formatter arguments are considered strings or references. You must escape every string with ether " or ' if you write something without escaping it, it will be considered an expression to a property. To escape the string keyword write \" or \'.
 
 _Example of escaping_ 
 
-This is an **invalid** argument in a formatter
-`{{this.is.a.invalid.formatter(a string, with a comma)}}`
-This would lead morestachio to split the argument to two and assuming that "a string" and "with a comma" are two separate values for the formatter. You must escape it like this if you use commas or any other keyword within a formatters argument (including ")
-
 `{{this.is.a.valid.formatter("a string, with a comma, and other {[]}{§$%& stuff. also a escaped \" and \\" and so on")}}`
 
-### References
-To include a other value of the Model in a formatter just use `$Path$` in the place of the parameter. Can be combined with `[Name]$Path.To.Value$`.
+### Expression
+To include a other value of the Model in a formatter just use `Path` in the place of the parameter. Can be combined with `[Name]Path.To.Value`.
+
+You can also call Formatter within the expression and give them individual arguments that can also be ether a string or an expression.
 
 ##Attribute based configuration
 If you don`t want to set the names and rest parameter with the fluid syntax, you can also annotate a method with it and give it to morestachio like this:
@@ -91,7 +89,7 @@ void ParseString([Attributes.FormatterArgumentName("ReNamed")]string aVeryStrang
 {
 
 }
-var options = new ParserOptions("{{AString([methodArg]FirstButNoSelf, [ReNamed]1)}}");
+var options = new ParserOptions("{{AString([methodArg]"FirstButNoSelf", [ReNamed]"1")}}");
 options.Formatters.AddFormatter<string>((Action<string, object>)ParseString);
 ```
 With this you could also use the `params` keyword from c# to define a rest parameter and with using the method itself you can also define where the Source parameter is by using the `SourceObjectAttribute`.

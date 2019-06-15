@@ -26,6 +26,18 @@ or go directly back to the root with ~
 {{~root.subA}}
 {{/root.subA.subB}}
 ```
+apart from that the `#` keyword does also fit the need for an "if exists" statement. Any value that does not fit the `DefinitionOfFalse` will be rendered within a scope. The `DefaultDefinitionOfFalse` is stored in a static variable of the `ContextObject` but can be overwritten by setting the `DefinitionOfFalse`.
+If you want to render a scope if the DefinitionOfFalse is valid then you can use the `{{^root.}}` keyword.
+
+The `DefaultDefinitionOfFalse` is currently as folloring:
+- value is not null
+- *If* value is `bool` *Then* value is not `false`
+- *If* value is `double` *Then* value is not `0`
+- *If* value is `int` *Then* value is not `0`
+- *If* value is `string` *Then* value is not `String.Empty`
+- *If* value is `IEnumerable` *Then* value is not Empty
+
+
 # Each / Every
 you can iterate collections with `{{#each path}}` or enumerate objects with `{{#each path.?}}`
 **Example Each**

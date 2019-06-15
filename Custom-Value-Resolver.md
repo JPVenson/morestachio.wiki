@@ -1,0 +1,1 @@
+Per Default morestachio is capable of resolving values from ether an `Dynamic` C# object, an Plain C# `object` or an `IDictionary<string, object>`. You can extend this by implimenting the `IValueResolver` interface and assigning it to the `ParserOptions` used to render the template.

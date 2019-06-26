@@ -63,7 +63,9 @@ You can declare an alias for both `#` and `#each` keywords. By using the alias y
 {{#root.data AS rootInData}} {{rootInData.Property}} {{/rootInData}}
 {{#each root.data AS rootInData}} {{rootInData.Property}} {{/rootInData}}
 ```
-By suffixing the Path with "AS Name" you declare the Alias
+By suffixing the Path with "AS Name" you declare the Alias.
+
+If you use an alias that name is also existing in the current object and you want do access the current object instead of the alias you can simply use the "." as first part of you expression.
 
 # Partials
 Partials are reusable templates within your template. You must declare a Partial before you can use it.

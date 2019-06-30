@@ -1,4 +1,4 @@
-There is no **build in** functionality for localisation but its every simple to rebuild it with the help of Formatters. You could create a Formatter that can be executed on an class you have created and then translate it within the Formatter. I use the C# `Resource` object in most cases as my translations are normally located inside them:
+There is no **build in** functionality for localisation but its very simple to rebuild it with the help of Formatters. You could create a Formatter that can be executed on an class you have created and then translate it within the Formatter. I use the C# `Resource` object in most cases as my translations are normally located inside them:
 
 Assume Model:
 

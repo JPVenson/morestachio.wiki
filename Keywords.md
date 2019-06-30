@@ -56,7 +56,7 @@ you can iterate collections with `{{#each path}}` or enumerate objects with `{{#
 
 ## Alias
 
-You can declare an alias for both `#` and `#each` keywords. By using the alias you can both close the tag with the alias and use the alias as first element in any subquery to access the value like this:
+You can declare an alias for both `#` and `#each` keywords. By using the alias you can both close the tag with the alias and use the alias as first element in any expression to access the value like this:
 
 **Example Alias**
 ```

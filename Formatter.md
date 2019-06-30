@@ -81,7 +81,7 @@ To include a other value of the Model in a formatter just use `Path` in the plac
 
 You can also call Formatter within the expression and give them individual arguments that can also be ether a string or an expression.
 
-##Attribute based configuration
+## Attribute based configuration
 If you don`t want to set the names and rest parameter with the fluid syntax, you can also annotate a method with it and give it to morestachio like this:
 
 ```

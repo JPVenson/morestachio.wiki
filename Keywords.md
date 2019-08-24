@@ -4,8 +4,37 @@ With the use of dots you can navigate down the tree of objects.
 ```
 {{root.sub.sub.sub.sub.sub}}
 ```
-# Scopeing / If
-To emit or omit parts of your template you can scope to it be prefixing your path with #
+# If
+To emit or omit parts of your template you can check if they are matching a DefinitionOfFale. 
+The `DefaultDefinitionOfFalse` is currently as folloring:
+- value is not null
+- *If* value is `bool` *Then* value is not `false`
+- *If* value is `double` *Then* value is not `0`
+- *If* value is `int` *Then* value is not `0`
+- *If* value is `string` *Then* value is not `String.Empty`
+- *If* value is `IEnumerable` *Then* value is not Empty
+
+The `DefaultDefinitionOfFalse` is stored in a static variable of the `ContextObject` but can be overwritten by setting the `DefinitionOfFalse`.
+
+To apply this to your template you can ether use the Scopeing keyword (see below) or use the `#if` keyword.
+**Example**
+```
+{{#if root.subA.subB}}
+{{root.subA.subB}}
+{{/if}}
+```
+
+if you want to omit something that does not match the `DefinitionOfFalse` you can use the `^IF` keyword.
+**Example**
+```
+{{^if root.subA.subB}}
+{{root.subA.subB}} 
+{{/if}}
+```
+
+# Scopeing
+To change the scope of your current data you can use the `#` keyword. If you scope to a path in your data, it has the same effect as the `#if` keyword but also allows you to shorten certain very long paths.
+
 **Example**
 ```
 {{#root.subA.subB}}
@@ -26,17 +55,14 @@ or go directly back to the root with ~
 {{~root.subA}}
 {{/root.subA.subB}}
 ```
-apart from that the `#` keyword does also fit the need for an "if exists" statement. Any value that does not fit the `DefinitionOfFalse` will be rendered within a scope. The `DefaultDefinitionOfFalse` is stored in a static variable of the `ContextObject` but can be overwritten by setting the `DefinitionOfFalse`.
-If you want to render a scope if the DefinitionOfFalse is valid then you can use the `{{^root.}}` keyword.
-
-The `DefaultDefinitionOfFalse` is currently as folloring:
-- value is not null
-- *If* value is `bool` *Then* value is not `false`
-- *If* value is `double` *Then* value is not `0`
-- *If* value is `int` *Then* value is not `0`
-- *If* value is `string` *Then* value is not `String.Empty`
-- *If* value is `IEnumerable` *Then* value is not Empty
-
+apart from that the `#` keyword does also fit the need for an "if exists" statement. Any value that does not fit the `DefinitionOfFalse` will be rendered within a scope.
+If you want to render a scope if the DefinitionOfFalse does not match you can use the `^` keyword.
+**Example**
+```
+{{^root.subA.subB}} <--this will only scope if the path `root.subA.subB` does _not_ match the DefinitionOfFalse
+{{~root.subA}}
+{{/root.subA.subB}}
+```
 
 # Each / Every
 you can iterate collections with `{{#each path}}` or enumerate objects with `{{#each path.?}}`

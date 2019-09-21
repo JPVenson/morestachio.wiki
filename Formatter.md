@@ -76,6 +76,15 @@ _Example of escaping_
 
 `{{this.is.a.valid.formatter("a string, with a comma, and other {[]}{§$%& stuff. also a escaped \" and \\" and so on")}}`
 
+> #### Hint
+> When using a Formatter with an tilde operator (~) for formatting an root object take note that you cannot access the current scope. For example 
+```
+{{#Data.Data}} <-- Scopes to Data.Data
+{{ValueInDataData}} <-- Access values inside Data.Data
+{{~Data.Foo(ValueInDataData)}} <--not possible
+{{/Data.Data}}
+```
+> this is by design, as when using the `~` operator you scope the whole expression that follows to the Root object.
 ### Expression
 To include a other value of the Model in a formatter just use `Path` in the place of the parameter. Can be combined with `[Name]Path.To.Value`.
 

@@ -32,6 +32,34 @@ if you want to omit something that does not match the `DefinitionOfFalse` you ca
 {{/if}}
 ```
 
+### Else
+
+You can add an else block to any #If and ^If expression just by appending it the the next element
+**Example**
+```
+{{#if root.subA.subB}}
+{{root.subA.subB}} 
+{{/if}}
+There can be any CONTENT but no other expression
+{{#else}}
+{{root.subA.subC}} 
+{{/else}}
+```
+An else must be a direct neighbour to an if with the exception for content so that this is would be invalid:
+
+**_Invalid_ Example**
+```
+{{#if root.subA.subB}}
+{{root.subA.subB}} 
+{{/if}}
+There can be any CONTENT but no other expression
+{{root.Test}} <--This is not allowed!
+{{#else}}
+{{root.subA.subC}} 
+{{/else}}
+```
+
+
 # Scopeing
 To change the scope of your current data you can use the `#` keyword. If you scope to a path in your data, it has the same effect as the `#if` keyword but also allows you to shorten certain very long paths.
 

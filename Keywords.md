@@ -58,6 +58,15 @@ There can be any CONTENT but no other expression
 {{root.subA.subC}} 
 {{/else}}
 ```
+You can also combine the If&Else together and just write {{#ifelse}}
+**Example**
+```
+{{#if root.subA.subB}}
+{{root.subA.subB}} 
+{{#ifelse}}
+{{root.subA.subC}} 
+{{/else}}
+```
 
 
 # Scopeing

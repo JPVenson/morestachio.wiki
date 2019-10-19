@@ -1,5 +1,7 @@
 Morstachio supports Multiple kinds of Formatter it differs from 2 general kinds of Formatter.
 
+A Formatter is custom .net code that can be invoked from within the Template to format a value for display.
+
 # Basic Formatter Functions
 In this case we talk about using the `ParserOptions.Formatters` directly. With this object of type `FormatterMatcher` we can add a Delegate that will be executed as when called on a specific type. By doing so we only can add One formatter for One type and never more. This Delegate can have any kind of syntax it can be ether a `Func` or a `Action` with one or more arguments in both case. If the first parameter of both the `Action` or `Func` is ether of the same type or can be converted to it, it is considered the "source" parameter and will be set to the value the formatter is called on.
 
@@ -148,4 +150,11 @@ public static void Invalid([FormatterArgumentName("Name2")]string Name)
 {
 }
 ```
-With the `MorestachioFormatterInputAttribute` you can set additional MetaData
+With the `MorestachioFormatterInputAttribute` you can set additional MetaData like which parameter is the rest argument and set the name overwrites.
+
+
+#### Value Converter
+
+Morstachio understands the basic .net conversion like converting an string value from the template for an int argument used in the arguments of an formatter. You can extend this list of formatters globally and per function argument.
+
+To extend the global list of formatters just add your implementation of `IFormatterValueConverter` to the used MorestachioFormatterService. If you want to specify a formatter that should be always used for a certain argument, you can annotate the parameter with the `FormatterValueConverterAttribute`

@@ -2,7 +2,7 @@ Morstachio supports Multiple kinds of Formatter it differs from 2 general kinds 
 
 A Formatter is custom .net code that can be invoked from within the Template to format a value for display.
 
-# Basic Formatter Functions
+# Basic Formatter Functions (**Will be obsolete in the next major version!**)
 In this case we talk about using the `ParserOptions.Formatters` directly. With this object of type `FormatterMatcher` we can add a Delegate that will be executed as when called on a specific type. By doing so we only can add One formatter for One type and never more. This Delegate can have any kind of syntax it can be ether a `Func` or a `Action` with one or more arguments in both case. If the first parameter of both the `Action` or `Func` is ether of the same type or can be converted to it, it is considered the "source" parameter and will be set to the value the formatter is called on.
 
 _Example of an Basic formatter with Source value_

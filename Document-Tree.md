@@ -2,7 +2,7 @@ Morestachios Parser creates an Document-Tree for your Template. It can be serial
 
 ### Xml
 
-For an template of `I am <Text> {{Data.data('test')}}` Morestachio will generate an XML that looks like this:
+For an template of `I am <Text> {{Data.data.('test')}}` Morestachio will generate an XML that looks like this:
 
 _Example Xml_
 ```

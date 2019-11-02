@@ -3,6 +3,24 @@ Morestachio can be used with Formatters.
 A Formatter is custom .net code that can be invoked from within the Template to format a value for display.
 Formatters are managed by the `MorestachioFormatterService`. This class holds and executes all Formatters that are called via the `Path.To.Data.FormatAs()` syntax. The last part of the Path is seen as the name of the formatter that should be invoked, its just like a normal function you call from c# code.
 
+An Formatter call is build like this:
+
+```
+path
+   : property_name
+   | dot
+
+dot
+   : [formatter_name]
+
+'('
+   : '"|'' string '"|''
+   | expression
+
+')'
+   : path
+```
+
 # Formatter Framework
 
 The Formatter Framework is build for mapping C# functions to be used within Morestachio. You can add Static methods directly by calling:

@@ -42,7 +42,7 @@ The Formatter Framework understands Generics for any parameter.
 
 You can add formatters with `null` or simply with an empty name. To call such formatters on an complex path you can easily set an `.` in between the path and the `()` like this:
 ```
-{{Data.Path.To.Value**.**()}}
+{{Data.Path.To.Value.()}}
 ```
 and to call an named formatter type the formatters name as part of the path
 

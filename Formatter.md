@@ -16,9 +16,10 @@ dot
 '('
    : '"|'' string '"|''
    | expression
+   | ','
 
 ')'
-   : path
+   : [path]
 ```
 
 # Formatter Framework

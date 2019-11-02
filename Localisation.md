@@ -12,7 +12,7 @@ public class MyModel {
 Then we will add a Formatter on that object:
 ```
 var myOptions = new Morestachio.ParserOptions("{{Localisations("salutation")}} {{Name}}");
-myOptions.AddFormatter<Resources, string, string>((Resources value, string argument) => {
+myOptions.AddFormatter(new Func<Resources, string, string>((Resources value, string argument) => {
     return value.GetString(argument);
-});
+}), "Localisations");
 ```

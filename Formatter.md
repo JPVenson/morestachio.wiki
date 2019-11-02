@@ -63,15 +63,17 @@ In general all formatter arguments are considered strings or references. You mus
 
 ### Example of escaping
 
-{{this.is.a.valid.formatter("a string, with a comma, and other {[]}{§$%& stuff. also a escaped \" and \\" and so on")}}
+`{{this.is.a.valid.formatter("a string, with a comma, and other {[]}{§$%& stuff. also a escaped \" and \\" and so on")}}`
 
 Hint
-> When using a Formatter with an tilde operator (~) for formatting an root object take note that you cannot access the current scope. For example
+> When using a Formatter with an tilde operator (~) for formatting an root object take note that you cannot access the current scope. For example:
 
-```{{#Data.Data}} <-- Scopes to Data.Data
+```
+{{#Data.Data}} <-- Scopes to Data.Data
 {{ValueInDataData}} <-- Access values inside Data.Data
 {{~Data.Foo(ValueInDataData)}} <--not possible
-{{/Data.Data}}```
+{{/Data.Data}}
+```
 
 > this is by design, as when using the ~ operator you scope the whole expression that follows to the Root object.
 

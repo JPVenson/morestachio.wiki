@@ -14,7 +14,7 @@ dot
    : [formatter_name]
 
 '('
-   : '"|'' string '"|''
+   : "string"|'string'
    | expression
    | [',']
 

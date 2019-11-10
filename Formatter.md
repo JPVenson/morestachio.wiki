@@ -16,7 +16,7 @@ dot
 '('
    : '"|'' string '"|''
    | expression
-   | ','
+   | [',']
 
 ')'
    : [path]

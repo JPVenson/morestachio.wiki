@@ -107,3 +107,36 @@ You can also call Formatter within the expression and give them individual argum
 Morstachio understands the basic .net conversion like converting an string value from the template for an int argument used in the arguments of an formatter. You can extend this list of formatters globally and per function argument.
 
 To extend the global list of formatters just add your implementation of `IFormatterValueConverter` to the used MorestachioFormatterService. If you want to specify a formatter that should be always used for a certain argument, you can annotate the parameter with the `FormatterValueConverterAttribute`
+
+For Example, if you want to convert any object to an string for an certain parameter on a certain formatter, you will have to first, create a FormatterValueConverter to make this conversion like this:
+```
+public class TestObjectObjectConverter : IFormatterValueConverter
+{
+	public bool CanConvert(object value, Type requestedType)
+	{
+		return requestedType == typeof(string) //this is the type of the Parameter
+		       && value is TestObject; //this is the value that we are trying to convert
+	}
+
+	public object Convert(object value, Type requestedType)
+	{
+		var testObject = value as TestObject;
+		return testObject.No.ToString();
+	}
+}
+```
+This formatter will only convert an object of type `TestObject` and will then convert the value to `testObject`s `No` property.
+To use this Converter you can ether add it to the list of global Converters like this:
+```
+var parserOptions = new ParserOptions(...);
+parserOptions.Formatters.ValueConverter.Add(new TestObjectObjectConverter());
+```
+Or you can annotate a single parameter with the `FormatterValueConverterAttribute` like:
+
+```
+[MorestachioFormatter("FormatterName", "XXX")]
+public static int BlaBliBlub([FormatterValueConverter(typeof(TestObjectObjectConverter))]string value)
+{
+	return value;
+}
+```

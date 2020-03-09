@@ -17,3 +17,13 @@ Example:
 {{name}} <- the string representation of the null value
 
 ```
+As variables are stored the same as an alias you can even overwrite them with the #var syntax.
+
+Example:
+```
+{{#each Data.Values AS val}}
+{{val}} <- Value of val
+{{#var val = "test"}}
+{{val}} <- test
+{{/each}}
+```

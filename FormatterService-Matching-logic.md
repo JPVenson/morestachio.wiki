@@ -9,7 +9,7 @@ Worth noting is that `Type type` will always be the type that `sourceValue` is o
 
 When a Formatter should be called the MFS will loop through all Formatters and first checks the name for equality.
 > Note:
-> The name matching is case sensitive!
+> The name matching is case sensitive but you can control this behavior with the IMorestachioFormatterService.FormatterNameCompareMode property
 
 if the name matches the Input type will be compared. 
 1. If the types are nether equal nor assignable from each other:

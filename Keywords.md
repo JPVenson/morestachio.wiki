@@ -167,3 +167,5 @@ itself and stops when a object is not present
 {{/child}}
 {{/declare}}
 ```
+# Variables
+Please see the dedicated Variables page: https://github.com/JPVenson/morestachio/wiki/Variables

@@ -15,7 +15,7 @@ any literal is case-insensitive.
 
 You can ether write them as the root of an value like ```{{123.123.()}}``` or as an argument ```{{Path.To.Format(123)}}```
 ## Strings
-You can define a string value by starting an expression with `"` or `'` you must end the string with the same character the string has started with. You can use the string as the root of an expression such as `{{"test"}}` and `{{'test'}}` or you can use a string to call a formatter as `{{data.CallFormatter("test")}}` 
+You can define a string value by starting an expression with `"` or `'` you must end the string with the same character the string has started with. You can use the string as the root of an expression such as `{{"test"}}` and `{{'test'}}` or you can use a string to call a formatter as `{{data.CallFormatter("test")}}`. You can even call a formatter on the expressed string like: `{{"test".CallFormatter()}}` 
 
 ## Boolean
 You can define a boolean value by simply writing `{{true}}` or `{{false}}`. You can call formatters on the result or use the values as part of an formatter `{{data.CallFormatter(true)}}`

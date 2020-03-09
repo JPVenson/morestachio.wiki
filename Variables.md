@@ -22,8 +22,8 @@ As variables are stored the same as an alias you can even overwrite them with th
 Example:
 ```
 {{#each Data.Values AS val}}
-{{val}} <- Value of val
-{{#var val = "test"}}
-{{val}} <- test
+    {{val}} <- Value of val
+    {{#var val = "test"}}
+    {{val}} <- test
 {{/each}}
 ```

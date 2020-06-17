@@ -10,3 +10,5 @@ If you know what you are Parsing you can use ether the `MorestachioStringExpress
 
 The Interface contains a single method and the location within the given string where the expression starts.
 Use the GetValue method to execute the Expression and obtain the value. You have to supply a ContextObject for this call.
+
+All Expressions support the Visitor pattern for rendering and you can use the `ToParsableStringExpressionVisitor` to convert an expression back to a string that can be reparsed. (Caution Whitespace chars are removed and only one space between argument seperators (,) are added if not present)

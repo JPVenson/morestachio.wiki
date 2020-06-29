@@ -57,6 +57,26 @@ In difference to the single type single formatter usage of Morestachio lib, this
 
 The Formatter Framework understands Generics for any parameter.
 
+## Formatter service injection
+
+The MorestachioFormatterService allows the injection of any user provided object into a formatter. To use this service injection you have to attribute an parameter with the `[ExternalDataAttribute]` like this:
+
+```
+[MorestachioFormatter("Formatter", "")]
+public static string Formatter(object source, **[ExternalData]ExternalDataService value2**)
+{
+...
+}
+```
+
+And add you service to the `MorestachioFormatterService` via any overload of `MorestachioFormatterService.AddService`.
+
+Per default, following objects are available:
+
+- the Invoking instance of `IMorestachioFormatterService`
+- the ParserOptions
+- The current `MorestachioFormatterModel`
+
 ## Formatters without name
 
 You can add formatters with `null` or simply with an empty name. To call such formatters on an complex path you can easily set an `.` in between the path and the `()` like this:

@@ -48,10 +48,14 @@ public static class StringFormatter
 	}
 }
 ```
-You can add the whole class`s formatters by calling the `AddFromType` Extension method from your ParserOptions like this:
+You can add the whole class's formatters by calling the `AddFromType` Extension method from your ParserOptions like this:
 ```
 ParserOptions.Formatters.AddFromType(typeof(StringFormatter));
 ```
+this function does only support static functions from that type. If you want to add an instance method you have to wrap the call into a `delegate` and call the `ParserOptions.Formatters.AddSingle(Delegate delegate, String name = null)` function.
+
+
+
 
 In difference to the single type single formatter usage of Morestachio lib, this syntax also supports Generic types and extended mapping of types to formatters. You must annotate the method with the `MorestachioFormatter` and define a name for it. 
 

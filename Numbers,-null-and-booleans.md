@@ -4,12 +4,14 @@ Morestachio allows a growing number of c# like Build in types. Currently the fol
 ## Numbers
 With Morestachio you can directly write certain number types into the template.
 Since version 3.0 morestachio has support for following numbers:
-- long: {{100**L**}} or simply any number that is bigger as an int {{10000000000}}
-- int: {{100}} any number smaller then an long
-- ulong {{100**UL**}}
-- uint {{100**U**}}
-- float {{100**F**}} or {{100.0**F**}}
-- double {{100**D**}} or {{1000.0}} default number
+- int: {{100}} any number smaller then +-2147483648
+- uint {{100**U**}} or any number between +2147483648 and +4294967295
+- long: {{100**L**}} or any number between +-4294967296 and +-9223372036854775807
+- ulong {{100**UL**}} or any number between +9223372036854775808 and +18446744073709551615
+- float {{100**F**}} or {{100.0**F**}} up to any number +-3.40282346638528859e+38 with precision of ~6-9 digits
+- double {{100**D**}} or {{1000.0}} default number up to any number +-1.79769313486232E+308 with precision of ~15-17 digits
+- decimal {{100**M**}} or {{1000.0**M**}} default number up to any number +-79228162514264337593543950335 with precision of 28-29 digits
+(please see https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types)
 
 any literal is case-insensitive.
 

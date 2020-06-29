@@ -10,7 +10,7 @@ Since version 3.0 morestachio has support for following numbers:
 - ulong {{100**UL**}} or any number between +9223372036854775808 and +18446744073709551615
 - float {{100**F**}} or {{100.0**F**}} up to any number +-3.40282346638528859e+38 with precision of ~6-9 digits
 - double {{100**D**}} or {{1000.0}} default number up to any number +-1.79769313486232E+308 with precision of ~15-17 digits
-- decimal {{100**M**}} or {{1000.0**M**}} default number up to any number +-79228162514264337593543950335 with precision of 28-29 digits
+- decimal {{100**M**}} or {{1000.0**M**}} up to any number +-79228162514264337593543950335 with precision of 28-29 digits
 (please see https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types)
 
 any literal is case-insensitive.

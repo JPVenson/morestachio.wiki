@@ -118,6 +118,26 @@ you can iterate collections with `{{#each path}}` or enumerate objects with `{{#
 {{/each}}
 ```
 
+
+# Do / While
+There are both `Do` and `While` loops in Morestachio. Both accept an expression and will iterate their children as long as the expression does return `true`
+**Example Do**
+```
+{{#DO $index.SmallerAs(5)}}
+    {{$index}},
+{{/DO}}
+```
+This example will output the numbers from 1-4 and then stops.
+
+**Example Do**
+```
+{{#WHILE $index.SmallerAs(5)}}
+    {{$index}},
+{{/WHILE}}
+```
+This example will output the numbers from 1-5 and then stops.
+
+
 ## Alias
 
 You can declare an alias for both `#` and `#each` keywords. By using the alias you can both close the tag with the alias and use the alias as first element in any expression to access the value like this:

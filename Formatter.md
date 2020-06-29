@@ -63,7 +63,7 @@ The MorestachioFormatterService allows the injection of any user provided object
 
 ```
 [MorestachioFormatter("Formatter", "")]
-public static string Formatter(object source, **[ExternalData]ExternalDataService value2**)
+public static string Formatter(object source, [ExternalData]ExternalDataService value2)
 {
 ...
 }

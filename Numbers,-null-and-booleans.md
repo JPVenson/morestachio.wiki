@@ -25,6 +25,12 @@ There is build in support for several number operations that includes but is not
 - ShiftRight(Number)
 - BiggerAs(Number)
 - SmallerAs(Number)
+- Abs()
+- Negate()
+- Log(Number)
+- Max(Number)
+- Min(Number)
+- Pow(Number)
 - Equals(Number)
 - Same(Number)
 

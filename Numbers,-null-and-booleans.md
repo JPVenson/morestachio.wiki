@@ -14,6 +14,47 @@ Since version 3.0 morestachio has support for following numbers:
 any literal is case-insensitive.
 
 You can ether write them as the root of an value like ```{{123.123.()}}``` or as an argument ```{{Path.To.Format(123)}}```
+
+There is build in support for several number operations that includes but is not limited to:
+- Add(Number)
+- Substract(Number)
+- Multiply(Number)
+- Divide(Number)
+- Modulo(Number)
+- ShiftLeft(Number)
+- ShiftRight(Number)
+- BiggerAs(Number)
+- SmallerAs(Number)
+- Equals(Number)
+- Same(Number)
+
+The number class is implicitly convertable from and to all c# number types (excluding BigInteger). That means you can create an formatter and accept a `Number` as an parameter like:
+
+```
+[MorestachioFormatter("Format", "")
+public static Number Format(Number left)
+{
+	...
+}
+```
+This formatter can be called on ether an in-template create number like `{{123.Format()}}` but also on an data supplied number like
+```
+var data = new {
+   val = 500D
+};
+var template = "{{val.Format()}}";
+```
+
+As all c# numbers are convertable to the Number class, you can call all formatters on all numbers within the template:
+```
+var data = new {
+   val = 500D
+};
+var template = "{{val.Add(123)}}";
+or
+var template = "{{123.Add(val)}}";
+```
+
 ## Strings
 You can define a string value by starting an expression with `"` or `'` you must end the string with the same character the string has started with. You can use the string as the root of an expression such as `{{"test"}}` and `{{'test'}}` or you can use a string to call a formatter as `{{data.CallFormatter("test")}}`. You can even call a formatter on the expressed string like: `{{"test".CallFormatter()}}` 
 

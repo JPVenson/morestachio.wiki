@@ -1,2971 +1,768 @@
 Morestachio brings a number of predefined formatter that can be overwritten by simply setting a custom formatter with the same name. 
 See https://github.com/JPVenson/morestachio/wiki/Formatter#formatter-framework for custom formatters.
 
-
-
 ## Project: Morestachio
 ### class EqualityFormatter.cs
-FormatterName: Equals 
+FormatterName: Equals  
 Arguments:  
-- source: [SourceObject]object  
-- target: object  
+- [SourceObject]object: source  
+- object: target  
 
 Returns: bool  
 Description:  
 Checks if two objects are equal  
 ***
 
-
-
-FormatterName: Negate 
+FormatterName: Negate  
 Arguments:  
-- value: [SourceObject]bool  
+- [SourceObject]bool: value  
 
 Returns: bool  
 Description:  
 Negates a Boolean value  
 ***
 
-
-
-FormatterName: And 
+FormatterName: And  
 Arguments:  
-- value: [SourceObject]bool  
-- other: bool  
+- [SourceObject]bool: value  
+- bool: other  
 
 Returns: bool  
 Description:  
 Returns true if all values are true  
 ***
 
-
-
-FormatterName: And 
+FormatterName: And  
 Arguments:  
-- value: [SourceObject]bool  
-- object[]: [RestParameter]params  
+- [SourceObject]bool: value  
+- [RestParameter]params object[]: values  
 
 Returns: bool  
 Description:  
 Returns true if all values are true  
 ***
 
-
-
-FormatterName: Or 
+FormatterName: Or  
 Arguments:  
-- value: [SourceObject]bool  
-- other: bool  
+- [SourceObject]bool: value  
+- bool: other  
 
 Returns: bool  
 Description:  
 Returns true any value is true  
 ***
 
-
-
-FormatterName: Or 
+FormatterName: Or  
 Arguments:  
-- value: [SourceObject]bool  
-- object[]: [RestParameter]params  
+- [SourceObject]bool: value  
+- [RestParameter]params object[]: values  
 
 Returns: bool  
 Description:  
 Returns true any value is true  
 ***
 
-
-
-FormatterName: ReferenceEquals 
+FormatterName: ReferenceEquals  
 Arguments:  
-- source: [SourceObject]object  
-- target: object  
+- [SourceObject]object: source  
+- object: target  
 
 Returns: bool  
 Description:  
 Checks if two objects are the same  
 ***
 
-
-
-### class NumberFormatter.cs
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int16  
-
-Returns: int  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int16  
-
-Returns: int  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int16  
-
-Returns: int  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int32  
-
-Returns: int  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int32  
-
-Returns: int  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int32  
-
-Returns: int  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int64  
-
-Returns: Int64  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int64  
-
-Returns: Int64  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int64  
-
-Returns: Int64  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Double  
-
-Returns: Double  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Double  
-
-Returns: Double  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Double  
-
-Returns: Double  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int16  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int16  
-
-Returns: Int32  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int16  
-
-Returns: Int32  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int16  
-
-Returns: Int32  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int32  
-
-Returns: Int32  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int32  
-
-Returns: Int32  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int32  
-
-Returns: Int32  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int64  
-
-Returns: Int64  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int64  
-
-Returns: Int64  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int64  
-
-Returns: Int64  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Double  
-
-Returns: Double  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Double  
-
-Returns: Double  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Double  
-
-Returns: Double  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int32  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int16  
-
-Returns: Int64  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int16  
-
-Returns: Int64  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int16  
-
-Returns: Int64  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int32  
-
-Returns: Int64  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int32  
-
-Returns: Int64  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int32  
-
-Returns: Int64  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int64  
-
-Returns: Int64  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int64  
-
-Returns: Int64  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int64  
-
-Returns: Int64  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Double  
-
-Returns: Double  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Double  
-
-Returns: Double  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Double  
-
-Returns: Double  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Int64  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Decimal  
-
-Returns: Decimal  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Decimal  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int16  
-
-Returns: Decimal  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int16  
-
-Returns: Decimal  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int16  
-
-Returns: Decimal  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int32  
-
-Returns: Decimal  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int32  
-
-Returns: Decimal  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int32  
-
-Returns: Decimal  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int64  
-
-Returns: Decimal  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int64  
-
-Returns: Decimal  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int64  
-
-Returns: Decimal  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Decimal  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Double  
-
-Returns: Double  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Double  
-
-Returns: Double  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Double  
-
-Returns: Double  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Double  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int16  
-
-Returns: Double  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int16  
-
-Returns: Double  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int16  
-
-Returns: Double  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int32  
-
-Returns: Double  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int32  
-
-Returns: Double  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int32  
-
-Returns: Double  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: Add 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int64  
-
-Returns: Double  
-Description:  
-Adds two numbers  
-***
-
-
-
-FormatterName: Substract 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int64  
-
-Returns: Double  
-Description:  
-Substracts the other number from the current number  
-***
-
-
-
-FormatterName: Divide 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int64  
-
-Returns: Double  
-Description:  
-Devides the other number from the current number  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]Double  
-- right: Int64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt16  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt32  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt16  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt32  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
-FormatterName: BiggerAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger as the other  
-***
-
-
-
-FormatterName: SmallerAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller as the other  
-***
-
-
-
-FormatterName: BiggerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is bigger or equal as the other  
-***
-
-
-
-FormatterName: SmallerOrEqualAs 
-Arguments:  
-- left: [SourceObject]UInt64  
-- right: UInt64  
-
-Returns: Boolean  
-Description:  
-Returns if ether the value is smaller or equal as the other  
-***
-
-
-
 ### class Number.cs
-FormatterName: Add 
+FormatterName: Add  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
 Adds two numbers  
 ***
 
-
-
-FormatterName: Subtract 
+FormatterName: Subtract  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
 Subtracts two numbers  
 ***
 
-
-
-FormatterName: Multiply 
+FormatterName: Multiply  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
 Multiplies two numbers  
 ***
 
-
-
-FormatterName: Divide 
+FormatterName: Divide  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
 Divides two numbers  
 ***
 
-
-
-FormatterName: Modulo 
+FormatterName: Modulo  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
 Modulo two numbers  
 ***
 
-
-
-FormatterName: ShiftLeft 
+FormatterName: ShiftLeft  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
 Shift two numbers  
 ***
 
-
-
-FormatterName: ShiftRight 
+FormatterName: ShiftRight  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
 Shift two numbers  
 ***
 
-
-
-FormatterName: BiggerAs 
+FormatterName: BiggerAs  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: bool  
 Description:  
 Checks if the source number is bigger as the other number  
 ***
 
-
-
-FormatterName: SmallerAs 
+FormatterName: SmallerAs  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: bool  
 Description:  
 Checks if the source number is smaller as the other number  
 ***
 
-
-
-FormatterName: Equals 
+FormatterName: Equals  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: bool  
 Description:  
 Checks if the two numbers are equal to each other  
 ***
 
-
-
-FormatterName: Same 
+FormatterName: Same  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: bool  
 Description:  
 Checks if the two numbers are the same  
 ***
 
-
-
-FormatterName: Abs 
+FormatterName: Abs  
 Arguments:  
-- left: Number  
+- Number: left  
 
 Returns: Number  
 Description:  
 Gets the Absolute value  
 ***
 
-
-
-FormatterName: Round 
+FormatterName: Round  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
 Rounds a double-precision floating-point value to a specified number of fractional digits.  
 ***
 
-
-
-FormatterName: Negate 
+FormatterName: Negate  
 Arguments:  
-- left: Number  
+- Number: left  
 
 Returns: Number  
 Description:  
 Negates the current value  
 ***
 
-
-
-FormatterName: Log 
+FormatterName: Log  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
   
 ***
 
-
-
-FormatterName: Max 
+FormatterName: Max  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
 Returns the bigger of the two numbers  
 ***
 
-
-
-FormatterName: Min 
+FormatterName: Min  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
 Returns the smaller of the two numbers  
 ***
 
-
-
-FormatterName: Pow 
+FormatterName: Pow  
 Arguments:  
-- left: Number  
-- right: Number  
+- Number: left  
+- Number: right  
 
 Returns: Number  
 Description:  
 Gets this number power the times of the other number  
 ***
 
-
-
 ## Project: Morestachio.Linq
-### class ListFormatter.cs
-FormatterName: Take 
+### class DynamicLinq.cs
+FormatterName: Where  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
-- arguments: int  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: IEnumerable<T>  
+Description:  
+Filteres the collection based on the predicate. Accepts any number of additonal arguments  
+***
+
+FormatterName: Select  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: IEnumerable  
+Description:  
+Selects items from the collection based on the predicate  
+***
+
+FormatterName: Select  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: IEnumerable  
+Description:  
+Selects a list of items from the collection based on the predicate and flattens them  
+***
+
+FormatterName: Take  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- int: arguments  
 
 Returns: IEnumerable<T>  
 Description:  
 Takes the amount of items in argument  
 ***
 
-
-
-FormatterName: Skip 
+FormatterName: TakeWhile  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
-- arguments: int  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: IEnumerable<T>  
+Description:  
+Takes items from the collection as long as the predicate is true  
+***
+
+FormatterName: Skip  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- int: arguments  
 
 Returns: IEnumerable<T>  
 Description:  
 Skips the amount of items in argument  
 ***
 
-
-
-FormatterName: OrderBy 
+FormatterName: SkipWhile  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: IEnumerable<T>  
+Description:  
+Skips items from the collection as long as the predicate is true  
+***
+
+FormatterName: Join  
+Arguments:  
+- IEnumerable: sourceCollection  
+- IEnumerable: targetCollection  
+- string: outerKeySelector  
+- string: innerKeySelector  
+- string: resultSelector  
+- [RestParameter] params object[]: arguments  
+
+Returns: IEnumerable  
+Description:  
+Joins two collections together  
+***
+
+FormatterName: GroupJoin  
+Arguments:  
+- IEnumerable: sourceCollection  
+- IEnumerable: targetCollection  
+- string: outerKeySelector  
+- string: innerKeySelector  
+- string: resultSelector  
+- [RestParameter] params object[]: arguments  
+
+Returns: IEnumerable  
+Description:  
+Joins two collections together  
+***
+
+FormatterName: OrderBy  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
 
 Returns: IEnumerable<T>  
 Description:  
 Orders the list descending  
 ***
 
-
-
-FormatterName: Distinct 
+FormatterName: OrderBy  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
+
+Returns: IEnumerable<T>  
+Description:  
+Orders the list descending  
+***
+
+FormatterName: ThenBy  
+Arguments:  
+- IOrderedQueryable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: IEnumerable<T>  
+Description:  
+Orders an list previusly ordered with 'OrderBy'  
+***
+
+FormatterName: GroupBy  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: IEnumerable  
+Description:  
+Groups a list  
+***
+
+FormatterName: Concat  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- IEnumerable<T>: targetCollection  
+
+Returns: IEnumerable  
+Description:  
+Concats two lists together  
+***
+
+FormatterName: Distinct  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
 
 Returns: IEnumerable  
 Description:  
 Filters duplicates from the list  
 ***
 
-
-
-FormatterName: Reverse 
+FormatterName: Union  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
+- IEnumerable<T>: targetCollection  
+
+Returns: IEnumerable  
+Description:  
+Creates a new list that contains all unqiue items from both lists  
+***
+
+FormatterName: Intersect  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- IEnumerable<T>: targetCollection  
+
+Returns: IEnumerable  
+Description:  
+Gets the list of all duplicates from both lists  
+***
+
+FormatterName: Except  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- IEnumerable<T>: targetCollection  
+
+Returns: IEnumerable  
+Description:  
+Gets all items from the source list except for all items in the target list  
+***
+
+FormatterName: Reverse  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
 
 Returns: IEnumerable  
 Description:  
 Reverses the order of all items in the list  
 ***
 
-
-
-FormatterName: SequenceEqual 
+FormatterName: SequenceEqual  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
-- targetCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
+- IEnumerable<T>: targetCollection  
 
 Returns: bool  
 Description:  
 Checks for all items of both lists for equality  
 ***
 
-
-
-FormatterName: DefaultIfEmpty 
+FormatterName: DefaultIfEmpty  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
-- defaultValue: T  
+- IEnumerable<T>: sourceCollection  
+- T: defaultValue  
 
 Returns: IEnumerable<T>  
 Description:  
 If the source list is empty, the parameter will be returned instead  
 ***
 
-
-
-FormatterName: First 
+FormatterName: First  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
 
 Returns: T  
 Description:  
 Selects the First item in the list  
 ***
 
-
-
-FormatterName: FirstOrDefault 
+FormatterName: First  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
 
 Returns: T  
 Description:  
 Gets the first item in the list that matches the predicate  
 ***
 
-
-
-FormatterName: Last 
+FormatterName: FirstOrDefault  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
+
+Returns: T  
+Description:  
+Gets the first item in the list that matches the predicate  
+***
+
+FormatterName: FirstOrDefault  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: T  
+Description:  
+Gets the first item in the list that matches the predicate  
+***
+
+FormatterName: Last  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
 
 Returns: T  
 Description:  
 Selects the Last item in the list  
 ***
 
-
-
-FormatterName: LastOrDefault 
+FormatterName: Last  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
 
 Returns: T  
 Description:  
 Gets the Last item in the list that matches the predicate  
 ***
 
-
-
-FormatterName: Single 
+FormatterName: LastOrDefault  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
+
+Returns: T  
+Description:  
+Gets the Last item in the list that matches the predicate  
+***
+
+FormatterName: LastOrDefault  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: T  
+Description:  
+Gets the Last item in the list that matches the predicate  
+***
+
+FormatterName: Single  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
 
 Returns: T  
 Description:  
 Selects the only item in the list  
 ***
 
-
-
-FormatterName: SingleOrDefault 
+FormatterName: Single  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
 
 Returns: T  
 Description:  
 Gets the only item in the list that matches the predicate  
 ***
 
-
-
-FormatterName: ElementAt 
+FormatterName: SingleOrDefault  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
-- index: int  
+- IEnumerable<T>: sourceCollection  
+
+Returns: T  
+Description:  
+Gets the only item in the list that matches the predicate  
+***
+
+FormatterName: SingleOrDefault  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: T  
+Description:  
+Gets the only item in the list that matches the predicate  
+***
+
+FormatterName: ElementAt  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- int: index  
 
 Returns: T  
 Description:  
 Gets the item in the list on the position  
 ***
 
-
-
-FormatterName: ElementAtOrDefault 
+FormatterName: ElementAtOrDefault  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
-- index: int  
+- IEnumerable<T>: sourceCollection  
+- int: index  
 
 Returns: T  
 Description:  
 Gets the item in the list on the position  
 ***
 
-
-
-FormatterName: Range 
+FormatterName: Range  
 Arguments:  
-- start: int  
-- count: int  
+- int: start  
+- int: count  
 
 Returns: IEnumerable<int>  
 Description:  
 Generates a list of numbers  
 ***
 
-
-
-FormatterName: Repeat 
+FormatterName: Repeat  
 Arguments:  
-- element: T  
-- count: int  
+- T: element  
+- int: count  
 
 Returns: IEnumerable<T>  
 Description:  
 Creates a list of the given item  
 ***
 
-
-
-FormatterName: Any 
+FormatterName: Any  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
 
 Returns: bool  
 Description:  
 returns if there are any elements in the collection  
 ***
 
-
-
-FormatterName: Count 
+FormatterName: Any  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: bool  
+Description:  
+returns if Any elements in the collection matches the condition  
+***
+
+FormatterName: All  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: bool  
+Description:  
+returns if All elements in the collection matches the condition  
+***
+
+FormatterName: Count  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
 
 Returns: decimal  
 Description:  
 Gets the count of the list  
 ***
 
-
-
-FormatterName: Contains 
+FormatterName: Count  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
-- arguments: T  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- [RestParameter] params object[]: arguments  
+
+Returns: decimal  
+Description:  
+Counts all items that matches the predicate  
+***
+
+FormatterName: Contains  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- T: arguments  
 
 Returns: bool  
 Description:  
 Searches in the list for that the argument  
 ***
 
-
-
-FormatterName: Aggregate 
+FormatterName: Aggregate  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
-- function: string  
-- member: string  
+- IEnumerable<T>: sourceCollection  
+- string: function  
+- string: member  
 
 Returns: object  
 Description:  
 Aggregate all items in the list  
 ***
 
-
-
-FormatterName: sum 
+FormatterName: sum  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
 
 Returns: T  
 Description:  
 Aggreates the property in the argument and returns it  
 ***
 
-
-
-FormatterName: min 
+FormatterName: min  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
 
 Returns: T  
 Description:  
 Called on a list of numbers it returns the smallest  
 ***
 
-
-
-FormatterName: max 
+FormatterName: max  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
+- IEnumerable<T>: sourceCollection  
 
 Returns: T  
 Description:  
 Called on a list of numbers it returns the biggest  
 ***
 
-
-
-FormatterName: Cast 
+FormatterName: Average  
 Arguments:  
-- sourceCollection: IEnumerable<T>  
-- type: string  
+- IEnumerable<T>: sourceCollection  
+- string: predicate  
+- params object[]: arguments  
+
+Returns: double  
+Description:  
+returns the Average of all items in the collection  
+***
+
+FormatterName: Cast  
+Arguments:  
+- IEnumerable<T>: sourceCollection  
+- string: type  
 
 Returns: IQueryable  
 Description:  
 casts all elements in the collection into another type  
 ***
 
-
-
-FormatterName: Partition 
+FormatterName: Partition  
 Arguments:  
-- source: IEnumerable<T>  
-- size: decimal  
+- IEnumerable<T>: source  
+- decimal: size  
 
 Returns: IEnumerable<List<T>>  
 Description:  
 Splits the source into a list of lists equals the size of size  
 ***
-
-
 

@@ -32,7 +32,7 @@ Example:
 {{/each}}
 ```
 
-A variable create the the `#let` syntax is only valid inside its enclosing scope but an variable create on the top most level is handled as it was created with the `#var` syntax.
+A variable created with the `#let` syntax is only valid inside its enclosing scope but an variable created on the top most level is handled as it was created with the `#var` syntax.
 
 Example:
 ```

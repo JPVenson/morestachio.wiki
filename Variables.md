@@ -40,7 +40,7 @@ Example:
 {{value}}                     <- "testA"
 {{#each Data.Values AS innerValue}}
     {{value}}                 <- "testA"
-    {{innerValue}}            <- Value of val
+    {{innerValue}}            <- Value of innerValue
     {{#var innerValue = "test"}}
     {{innerValue}}            <- test
     {{#let value = innerValue}}

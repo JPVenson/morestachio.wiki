@@ -7,24 +7,40 @@ For an template of `I am <Text> {{Data.data.('test')}}` Morestachio will generat
 _Example Xml_
 ```
 <?xml version="1.0"?>
-<MorestachioDocument Kind="Document">
+<MorestachioDocument Kind="Document" MorestachioVersion="4.0.2.0">
   <Children>
     <ContentDocumentItem Kind="Content" ExpressionStart="1:1">
-      <Value>I am &lt;Text&gt; </Value>
+      <Value xml:space="preserve">Partial:</Value>
     </ContentDocumentItem>
-    <IsolatedContextDocumentItem Kind="IsolatedContext" ExpressionStart="1:13">
-      <Children>
-        <CallFormatterDocumentItem Kind="CallFormatter">
-          <Value>Data.data</Value>
-          <FormatString Name="">
-            <ContentDocumentItem Kind="Content">
-              <Value>test</Value>
+    <PartialDocumentItem Kind="Partial" ExpressionStart="1:11">
+      <Value xml:space="preserve">PartialA</Value>
+      <Partial>
+        <MorestachioDocument Kind="Document" MorestachioVersion="4.0.2.0">
+          <Children>
+            <ContentDocumentItem Kind="Content" ExpressionStart="1:30">
+              <Value xml:space="preserve">I am &lt;Text&gt; </Value>
             </ContentDocumentItem>
-          </FormatString>
-        </CallFormatterDocumentItem>
-        <PrintContextValue Kind="PrintExpression" />
-      </Children>
-    </IsolatedContextDocumentItem>
+            <PathDocumentItem Kind="Expression" ExpressionStart="1:44" EscapeValue="True">
+              <Expression ExpressionKind="ExpressionList" Location="1:44">
+                <Expression ExpressionKind="Expression" Location="1:43" FormatterName="data" PathParts="{DataPath;Data}">
+                  <Format Location="1:54">
+                    <Expression ExpressionKind="ExpressionString" Location="1:44">
+                      <ExpressionStringConstPart Location="1:44">'test'</ExpressionStringConstPart>
+                    </Expression>
+                  </Format>
+                </Expression>
+              </Expression>
+            </PathDocumentItem>
+            <RenderPartialDoneDocumentItem Kind="EndPartial" ExpressionStart="1:65">
+              <Value xml:space="preserve"> PartialA</Value>
+            </RenderPartialDoneDocumentItem>
+          </Children>
+        </MorestachioDocument>
+      </Partial>
+    </PartialDocumentItem>
+    <RenderPartialDocumentItem Kind="Include" ExpressionStart="1:77">
+      <Value xml:space="preserve">PartialA</Value>
+    </RenderPartialDocumentItem>
   </Children>
 </MorestachioDocument>
 

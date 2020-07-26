@@ -2,7 +2,7 @@ Morestachios Parser creates an Document-Tree for your Template. It can be serial
 
 ### Xml
 
-For an template of `I am <Text> {{Data.data.('test')}}` Morestachio will generate an XML that looks like this:
+For an template of `I am <Text> {{Data.data.test().next(arg).(last)}}` Morestachio will generate an XML that looks like this:
 
 _Example Xml_
 ```
@@ -10,37 +10,23 @@ _Example Xml_
 <MorestachioDocument Kind="Document" MorestachioVersion="4.0.2.0">
   <Children>
     <ContentDocumentItem Kind="Content" ExpressionStart="1:1">
-      <Value xml:space="preserve">Partial:</Value>
+      <Value xml:space="preserve">I am &lt;Text&gt; </Value>
     </ContentDocumentItem>
-    <PartialDocumentItem Kind="Partial" ExpressionStart="1:11">
-      <Value xml:space="preserve">PartialA</Value>
-      <Partial>
-        <MorestachioDocument Kind="Document" MorestachioVersion="4.0.2.0">
-          <Children>
-            <ContentDocumentItem Kind="Content" ExpressionStart="1:30">
-              <Value xml:space="preserve">I am &lt;Text&gt; </Value>
-            </ContentDocumentItem>
-            <PathDocumentItem Kind="Expression" ExpressionStart="1:44" EscapeValue="True">
-              <Expression ExpressionKind="ExpressionList" Location="1:44">
-                <Expression ExpressionKind="Expression" Location="1:43" FormatterName="data" PathParts="{DataPath;Data}">
-                  <Format Location="1:54">
-                    <Expression ExpressionKind="ExpressionString" Location="1:44">
-                      <ExpressionStringConstPart Location="1:44">'test'</ExpressionStringConstPart>
-                    </Expression>
-                  </Format>
-                </Expression>
-              </Expression>
-            </PathDocumentItem>
-            <RenderPartialDoneDocumentItem Kind="EndPartial" ExpressionStart="1:65">
-              <Value xml:space="preserve"> PartialA</Value>
-            </RenderPartialDoneDocumentItem>
-          </Children>
-        </MorestachioDocument>
-      </Partial>
-    </PartialDocumentItem>
-    <RenderPartialDocumentItem Kind="Include" ExpressionStart="1:77">
-      <Value xml:space="preserve">PartialA</Value>
-    </RenderPartialDocumentItem>
+    <PathDocumentItem Kind="Expression" ExpressionStart="1:15" EscapeValue="True">
+      <Expression ExpressionKind="ExpressionList" Location="1:15">
+        <Expression ExpressionKind="Expression" Location="1:14" FormatterName="test" PathParts="{DataPath;Data},{DataPath;data}" />
+        <Expression ExpressionKind="Expression" Location="1:30" FormatterName="next">
+          <Format Location="1:37">
+            <Expression ExpressionKind="Expression" Location="1:36" PathParts="{DataPath;arg}" />
+          </Format>
+        </Expression>
+        <Expression ExpressionKind="Expression" Location="1:40" FormatterName="" PathParts="{SelfAssignment}">
+          <Format Location="1:43">
+            <Expression ExpressionKind="Expression" Location="1:42" PathParts="{DataPath;last}" />
+          </Format>
+        </Expression>
+      </Expression>
+    </PathDocumentItem>
   </Children>
 </MorestachioDocument>
 

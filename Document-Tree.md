@@ -71,7 +71,122 @@ public void TestDocumentIsXmlSerilizable()
 ### Json
 For the Json Serialization but also for Binary serialization all DocumentItems rely on the ISerializable interface. That has the great benefit of reduced code as there is no duplicated code for serialization to Json and Binary but with that benefit comes also a drawback for JSON. As normal JSON structure is typeless and we are serializing lists of IDocumentItem we have to add the expected type to it. The BinaryFormatter that can be used for binary serializing, does this automatically but not Json.Net. When using Json.Net you must set the `TypeNameHandling` option of your `JsonSerializerSettings` to `TypeNameHandling.Objects`.
 
-_Example Json_ _(Note the Formatting option is only for the sake of readability)_
+_Example Json_
+```
+{
+  "$type": "Morestachio.Document.MorestachioDocument, Morestachio",
+  "Kind": "Document",
+  "ExpressionStart": null,
+  "MorestachioVersion": "4.0.2.0",
+  "Children": [
+    {
+      "$type": "Morestachio.Document.ContentDocumentItem, Morestachio",
+      "Kind": "Content",
+      "ExpressionStart": "1:1",
+      "Value": "I am <Text> ",
+      "Children": []
+    },
+    {
+      "$type": "Morestachio.Document.PathDocumentItem, Morestachio",
+      "Kind": "Expression",
+      "ExpressionStart": "1:15",
+      "MorestachioExpression": {
+        "$type": "Morestachio.Framework.Expression.MorestachioExpressionList, Morestachio",
+        "Expressions": [
+          {
+            "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
+            "PathParts": [
+              {
+                "Key": "Data",
+                "Value": 0
+              },
+              {
+                "Key": "data",
+                "Value": 0
+              }
+            ],
+            "Formats": [],
+            "FormatterName": "test",
+            "Location": "1:14"
+          },
+          {
+            "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
+            "PathParts": [],
+            "Formats": [
+              {
+                "$type": "Morestachio.Framework.Expression.ExpressionArgument, Morestachio",
+                "Name": null,
+                "MorestachioExpression": {
+                  "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
+                  "PathParts": [
+                    {
+                      "Key": "arg",
+                      "Value": 0
+                    }
+                  ],
+                  "Formats": [],
+                  "FormatterName": null,
+                  "Location": "1:36"
+                },
+                "Location": {
+                  "$type": "Morestachio.Framework.CharacterLocation, Morestachio",
+                  "Line": 1,
+                  "Character": 37
+                }
+              }
+            ],
+            "FormatterName": "next",
+            "Location": "1:30"
+          },
+          {
+            "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
+            "PathParts": [
+              {
+                "Key": null,
+                "Value": 3
+              }
+            ],
+            "Formats": [
+              {
+                "$type": "Morestachio.Framework.Expression.ExpressionArgument, Morestachio",
+                "Name": null,
+                "MorestachioExpression": {
+                  "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
+                  "PathParts": [
+                    {
+                      "Key": "last",
+                      "Value": 0
+                    }
+                  ],
+                  "Formats": [],
+                  "FormatterName": null,
+                  "Location": "1:42"
+                },
+                "Location": {
+                  "$type": "Morestachio.Framework.CharacterLocation, Morestachio",
+                  "Line": 1,
+                  "Character": 43
+                }
+              }
+            ],
+            "FormatterName": "",
+            "Location": "1:40"
+          }
+        ],
+        "Location": {
+          "$type": "Morestachio.Framework.CharacterLocation, Morestachio",
+          "Line": 1,
+          "Character": 15
+        }
+      },
+      "EscapeValue": true,
+      "Children": []
+    }
+  ]
+}
+```
+
+_Example Code Json_ _(Note the Formatting option is only for the sake of readability)_
 ```
 public DocumentSerializerJsonNetStrategy()
 {

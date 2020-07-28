@@ -163,14 +163,18 @@ Any Template {{code}} that will be executed in another scope
 Then you can include it in any place below the declaration or within it.
 
 **Example Partial Include**
-```{{#include NAME}}```
+```
+{{#include NAME}}
+```
 
 You can also declare templates that includes them self.
 
 You can also specify the context an partial should be executed with by using the `WITH` keyword:
 
 **Example Partial Include with**
-```{{#include NAME WITH Data.Path.To.Format()}}```
+```
+{{#include NAME WITH Data.Path.To.Format()}}
+```
 
 **Example Hierarchical Partial** 
 ```

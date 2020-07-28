@@ -198,3 +198,9 @@ itself and stops when a object is not present
 ```
 # Variables
 Please see the dedicated Variables page: https://github.com/JPVenson/morestachio/wiki/Variables
+
+# Text Operations
+There are 3 Text operations that can modify static content
+- `#NL`  (NewLine)      Adds a linebreak at the position of the tag
+- `#TNL` (TrimNewLine)  Trims _one_ following linebreak in the next content regardless of following Tags
+- `#TNLS`(TrimNewLines) Trims all following linebreak in the next content regardless of following Tags

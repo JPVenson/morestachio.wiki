@@ -1,75 +1,38 @@
-# NOTE Template Partials are now included
-# This page only exists for Example usage of alternatives
+#Template Partials
 
+You can define an block of Morestachio code with `{{#DECLARE name}} ... {{/DECLARE}}` and insert this code everywhere with `{{#Include Name}}`.
 
+While you are in an Partial you can access the `$recusion` variable to determine how deeply nested you currently are.
 
+It is also possible to create recusive partials by including the partial in itself:
+Example:
+```
+{{#DELCARE PartialName}}
+   {{$recursion}}
+   {{#IF $recursion.LessThen(10)}}
+      {{#INCLUDE PartialName}}
+   {{/rec}}
+{{/DECLARE}}
+{{#INCLUDE PartialName}}
+```
 
+The maximum level of recursion is limited and can be set by the `ParserOptions.PartialStackSize` (Default is 255). Do control what happens when the limit is reached you can choose to ether throw an exception or just stop the nested execution and continue with the next element in order. This is set by `ParserOptions.StackOverflowBehavior` (Default is `PartialStackOverflowBehavior.FailWithException`).
 
+It is also possible to supply external templates as partials for your template or entierly provider your own, as partials can be managed by the `ParserOptions.PartialsStore`. This is optional and the property can also be null.
 
+### Include With
 
-
-
-
-
-
-As mentioned before there is no **build-in** way in using partials. But you can create some kind of Object-Templates by yourself with help of the Formatter syntax.
-
-(the following method is currently just a workaround. If there is public interest from the OSS community it will be better supported)
-
-### Step 1: Store the static template somewhere:
-
-There are a lot ways how to store or recreate the template in a central place, for this example we will assume the following:
+The `#Include` tag also has an option for setting the context that should be used to render the partial with. By setting the _WITH_ option you can supply an expression that will be used.
+Example
 
 ```
-public class ObjectWithStaticTemplate{
-    public string Name { get; set; }
-    public string Tel { get; set; }
-    public string Street { get; set; }
+{{data.sub.value}} <-- there is an property path at the current level
+{{#DELCARE PartialName}}
 
-    public string Render(string outputType)
-    {
-        if(outputType == "html"){
-            return RenderAsHtml();
-        }
-        if(outputType == "csv"){
-            return RenderAsCsv();
-        }
-    }
+{{/DECLARE}}
+{{#INCLUDE PartialName WITH data.sub}} <-- this sets the contect of the partial to data.sub. this is essentially the same as writing:
 
-    public string RenderAsHtml()
-    {
-        return $"<address>{Name}</br><tel>{Tel}</tel></br>{Street}</address>"
-    }
-
-    public string RenderAsCsv()
-    {
-        return $"{Name},{Tel},{Street}"
-    }
-}
-``` 
-### Step 2: Add a formatter for ObjectWithStaticTemplate
-Next we will add a formatter for this object that when its used, it will call the Render function and return the "partial"
-
-``` 
-var myOptions = new Morestachio.ParserOptions("{{.(html)}}");
-myOptions.AddFormatter<ObjectWithStaticTemplate, string, string>((ObjectWithStaticTemplate value, string argument) => {
-    return value.Render(argument);
-});
-``` 
-Note the `.()` syntax. The dot will select the current scope, which in our case is just the object we will give to morestachio, on that we can call a formatter with the `()`. If you want to format the current object you always have to use this syntax.
-
-It is also possible to call morestachio inside the `Render` method to enable formatting with morestachio on this object. But in that case you will not have access to the root template. That would be like this:
-### Step 2 1/2: Recusive Morestachio
-
+{{#data.sub}}
+   {{#INCLUDE PartialName}}
+{{/data.sub}}
 ```
-public class ObjectWithStaticTemplate{
-    public string Name { get; set; }
-    public string Tel { get; set; }
-    public string Street { get; set; }
-
-    public string Render()
-    {
-        return Morestachio.Parser(new Morestachio.ParserOptions("{{Name}},{{Tel}},{{Street}}")).CreateAndStringify(this);
-    }
-}
-``` 

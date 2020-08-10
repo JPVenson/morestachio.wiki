@@ -24,27 +24,51 @@ dot
 
 # Formatter Framework
 
-The Formatter Framework is build for mapping C# functions to be used within Morestachio. You can add Static methods directly by calling:
+The Formatter Framework is build for mapping C# functions to be used within Morestachio.   
+There are 3 different kinds of formatters you can declare:
+- Standard Formatter:
+  - An formatter with a name that is called directly on an object (SourceObject), that as no or many other arguments and _can_ return another object but most not. Declared by `[MorestachioFormatter]`
+- Global Formatter:
+  - An formatter with a name that can be called anywhere and does not check for an specfic type, that as no or many other arguments and _can_ return another object but most not. Declared by `[MorestachioGlobalFormatter]`
+- Operator Formatter:
+  - An formatter that does _not_ have an name, must only have exactly two parameters and must declare the type of operator it is handling Declared by `[MorestachioOperator]`
+
+
+You can add Static methods directly by calling:
 
 ```
 public static class StringFormatter
 {
+        /// <summary>
+	///	Example Formatter
+	/// </summary>
+	/// <returns></returns>
 	[MorestachioFormatter("reverse", "XXX")]
 	public static string Reverse(string originalObject)
 	{
 		return originalObject.Reverse().Select(e => e.ToString()).Aggregate((e, f) => e + f);
 	}
 
-	[MorestachioFormatter("reverse-arg", "XXX")]
-	public static string ReverseWithArgSuccess(string originalObject, string argument)
+        /// <summary>
+	///	Example Global Formatter
+	/// </summary>
+	/// <returns></returns>
+	[MorestachioGlobalFormatter("Random", "Gets a non-negative random number")]
+	public static int Random()
 	{
-		return argument;
+		return _random.Next();
 	}
 
-	[MorestachioFormatter("fod", "XXX")]
-	public static T GenericTest<T>(IEnumerable<T> originalObject)
+	/// <summary>
+	///	Example Operator
+	/// </summary>
+	/// <param name="source"></param>
+	/// <param name="target"></param>
+	/// <returns></returns>
+	[MorestachioOperator(OperatorTypes.Add, "Concatenates two strings")]
+	public static string Append(string source, string target)
 	{
-		return originalObject.FirstOrDefault();
+		return source + target;
 	}
 }
 ```
@@ -52,14 +76,11 @@ You can add the whole class's formatters by calling the `AddFromType` Extension 
 ```
 ParserOptions.Formatters.AddFromType(typeof(StringFormatter));
 ```
-this function does only support static functions from that type. If you want to add an instance method you have to wrap the call into a `delegate` and call the `ParserOptions.Formatters.AddSingle(Delegate delegate, String name = null)` function.
-
-
-
+this function does only support static functions from that type. If you want to add an instance method you have to wrap the call into a `delegate` and call the `ParserOptions.Formatters.AddSingle(Delegate delegate, String name = null)` function.   
 
 In difference to the single type single formatter usage of Morestachio lib, this syntax also supports Generic types and extended mapping of types to formatters. You must annotate the method with the `MorestachioFormatter` and define a name for it. 
 
-The Formatter Framework understands Generics for any parameter.
+The Formatter Framework understands Generics for any parameter and for all kinds of formatters.
 
 ## Formatter service injection
 
@@ -114,7 +135,7 @@ Hint
 ```
 {{#Data.Data}} <-- Scopes to Data.Data
 {{ValueInDataData}} <-- Access values inside Data.Data
-{{~Data.Foo(ValueInDataData)}} <--not possible
+{{~Data.Foo(ValueInDataData)}} <--not possible as the whole expression is in the scope of the root object
 {{/Data.Data}}
 ```
 
@@ -155,8 +176,9 @@ To use this Converter you can ether add it to the list of global Converters like
 var parserOptions = new ParserOptions(...);
 parserOptions.Formatters.ValueConverter.Add(new TestObjectObjectConverter());
 ```
-Or you can annotate a single parameter with the `FormatterValueConverterAttribute` like:
-
+   
+Or you can annotate a single parameter with the `FormatterValueConverterAttribute` to only declare a conversion for this single parameter.
+Example:
 ```
 [MorestachioFormatter("FormatterName", "XXX")]
 public static int BlaBliBlub([FormatterValueConverter(typeof(TestObjectObjectConverter))]string value)

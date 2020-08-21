@@ -5,6 +5,7 @@ See https://github.com/JPVenson/morestachio/wiki/Formatter#formatter-framework f
 > All PRs updating this Wiki page alone will be rejected
 
 > Note: The Dynamic Linq Formatter are only avaiable if you included the Morestachio.Linq Nuget package   
+
 > To Regenerate this Documentation if you added an build-in formatter invoke "Morestachio.Runner.exe --source-type NetFunction --source-data "Morestachio.Runner.dll" --source-data-net-type "Morestachio.Runner.Program" --source-data-net-function "GetMorestachioFormatterDocumentation" --target-path "documentation-out.md" --template-data "documentation.md""   
 > Template: https://github.com/JPVenson/morestachio/blob/master/Morestachio.Runner/documentation.md
 # Overview
@@ -200,7 +201,7 @@ See https://github.com/JPVenson/morestachio/wiki/Formatter#formatter-framework f
 	
 
 ### ObjectStringFormatter.Formattable
-Example: `	(System.IFormattable).Formattable(System.String argument)`   
+Example: `(System.IFormattable).ToString(System.String argument)`   
 FormatterName: `ToString` | `{Null}`   
 Arguments:  
 - [SourceObject]`System.IFormattable`: source  
@@ -211,7 +212,7 @@ Returns: `System.String`
 
 
 ### ObjectStringFormatter.Formattable
-Example: `	(System.Object).Formattable()`   
+Example: `(System.Object).ToString()`   
 FormatterName: `ToString` | `{Null}`   
 Arguments:  
 - [SourceObject]`System.Object`: source  
@@ -221,7 +222,7 @@ Returns: `System.String`
 
 
 ### ObjectStringFormatter.ToXml
-Example: `	(System.Object).ToXml()`   
+Example: `(System.Object).ToXml()`   
 FormatterName: `ToXml`   
 Arguments:  
 - [SourceObject]`System.Object`: source  
@@ -233,7 +234,7 @@ Returns: `System.String`
 	
 
 ### Number.Abs
-Example: `	(Morestachio.Helper.Number).Abs()`   
+Example: `(Morestachio.Helper.Number).Abs()`   
 FormatterName: `Abs`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -244,7 +245,7 @@ Description:
 
 
 ### Number.Add
-Example: `	(Morestachio.Helper.Number).Add(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Add(Morestachio.Helper.Number right)`   
 FormatterName: `Add` | `Plus` | `+`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -256,7 +257,7 @@ Description:
 
 
 ### Number.Divide
-Example: `	(Morestachio.Helper.Number).Divide(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Divide(Morestachio.Helper.Number right)`   
 FormatterName: `Divide` | `/`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -268,7 +269,7 @@ Description:
 
 
 ### Number.Equals
-Example: `	(Morestachio.Helper.Number).Equals(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Equals(Morestachio.Helper.Number right)`   
 FormatterName: `Equals` | `==`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -280,7 +281,7 @@ Description:
 
 
 ### Number.GreaterOrEquals
-Example: `	(Morestachio.Helper.Number).GreaterOrEquals(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).GreaterOrEquals(Morestachio.Helper.Number right)`   
 FormatterName: `GreaterOrEquals` | `<=`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -292,7 +293,7 @@ Description:
 
 
 ### Number.GreaterThen
-Example: `	(Morestachio.Helper.Number).GreaterThen(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).BiggerAs(Morestachio.Helper.Number right)`   
 FormatterName: `BiggerAs` | `GreaterThen` | `<`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -304,7 +305,7 @@ Description:
 
 
 ### Number.IsNaN
-Example: `	(Morestachio.Helper.Number).IsNaN()`   
+Example: `(Morestachio.Helper.Number).IsNaN()`   
 FormatterName: `IsNaN`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -315,7 +316,7 @@ Description:
 
 
 ### Number.Log
-Example: `	(Morestachio.Helper.Number).Log(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Log(Morestachio.Helper.Number right)`   
 FormatterName: `Log`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -326,7 +327,7 @@ Returns: `Morestachio.Helper.Number`
 
 
 ### Number.Max
-Example: `	(Morestachio.Helper.Number).Max(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Max(Morestachio.Helper.Number right)`   
 FormatterName: `Max` | `<?`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -338,7 +339,7 @@ Description:
 
 
 ### Number.Min
-Example: `	(Morestachio.Helper.Number).Min(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Min(Morestachio.Helper.Number right)`   
 FormatterName: `Min` | `>?`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -350,7 +351,7 @@ Description:
 
 
 ### Number.Modulo
-Example: `	(Morestachio.Helper.Number).Modulo(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Modulo(Morestachio.Helper.Number right)`   
 FormatterName: `Modulo` | `%`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -362,7 +363,7 @@ Description:
 
 
 ### Number.Multiply
-Example: `	(Morestachio.Helper.Number).Multiply(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Multiply(Morestachio.Helper.Number right)`   
 FormatterName: `Multiply` | `*`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -374,7 +375,7 @@ Description:
 
 
 ### Number.Negate
-Example: `	(Morestachio.Helper.Number).Negate()`   
+Example: `(Morestachio.Helper.Number).Negate()`   
 FormatterName: `Negate`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -385,7 +386,7 @@ Description:
 
 
 ### Number.Parse
-Example: `Parse(System.String text)`   
+Example: `ParseNumber(System.String text)`   
 FormatterName: `ParseNumber`   
 Arguments:  
 - `System.String`: text  
@@ -396,7 +397,7 @@ Description:
 
 
 ### Number.Pow
-Example: `	(Morestachio.Helper.Number).Pow(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Pow(Morestachio.Helper.Number right)`   
 FormatterName: `Pow` | `^`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -408,7 +409,7 @@ Description:
 
 
 ### Number.Round
-Example: `	(Morestachio.Helper.Number).Round(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Round(Morestachio.Helper.Number right)`   
 FormatterName: `Round`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -420,7 +421,7 @@ Description:
 
 
 ### Number.Same
-Example: `	(Morestachio.Helper.Number).Same(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Same(Morestachio.Helper.Number right)`   
 FormatterName: `Same`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -432,7 +433,7 @@ Description:
 
 
 ### Number.ShiftLeft
-Example: `	(Morestachio.Helper.Number).ShiftLeft(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).ShiftLeft(Morestachio.Helper.Number right)`   
 FormatterName: `ShiftLeft` | `<<`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -444,7 +445,7 @@ Description:
 
 
 ### Number.ShiftRight
-Example: `	(Morestachio.Helper.Number).ShiftRight(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).ShiftRight(Morestachio.Helper.Number right)`   
 FormatterName: `ShiftRight` | `>>`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -456,7 +457,7 @@ Description:
 
 
 ### Number.SmallerOrEquals
-Example: `	(Morestachio.Helper.Number).SmallerOrEquals(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).SmallerOrEquals(Morestachio.Helper.Number right)`   
 FormatterName: `SmallerOrEquals` | `>=`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -468,7 +469,7 @@ Description:
 
 
 ### Number.SmallerThan
-Example: `	(Morestachio.Helper.Number).SmallerThan(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).SmallerAs(Morestachio.Helper.Number right)`   
 FormatterName: `SmallerAs` | `SmallerThan` | `LessThen` | `>`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -480,7 +481,7 @@ Description:
 
 
 ### Number.Subtract
-Example: `	(Morestachio.Helper.Number).Subtract(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).Subtract(Morestachio.Helper.Number right)`   
 FormatterName: `Subtract` | `Minus` | `-`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -492,7 +493,7 @@ Description:
 
 
 ### Number.UnEquals
-Example: `	(Morestachio.Helper.Number).UnEquals(Morestachio.Helper.Number right)`   
+Example: `(Morestachio.Helper.Number).UnEquals(Morestachio.Helper.Number right)`   
 FormatterName: `UnEquals` | `!=`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: left  
@@ -506,7 +507,7 @@ Description:
 	
 
 ### DateFormatter.Add
-Example: `	(System.DateTime).Add(System.TimeSpan timespan)`   
+Example: `(System.DateTime).Add(System.TimeSpan timespan)`   
 FormatterName: `Add` | `+`   
 Arguments:  
 - [SourceObject]`System.DateTime`: dateTime  
@@ -518,7 +519,7 @@ Description:
 
 
 ### DateFormatter.Add
-Example: `	(System.DateTimeOffset).Add(System.TimeSpan timespan)`   
+Example: `(System.DateTimeOffset).Add(System.TimeSpan timespan)`   
 FormatterName: `Add` | `+`   
 Arguments:  
 - [SourceObject]`System.DateTimeOffset`: dateTime  
@@ -571,7 +572,7 @@ Description:
 
 
 ### DateFormatter.Parse
-Example: `	(System.String).Parse()`   
+Example: `(System.String).ToDateTime()`   
 FormatterName: `ToDateTime`   
 Arguments:  
 - [SourceObject]`System.String`: text  
@@ -582,7 +583,7 @@ Description:
 
 
 ### DateFormatter.Parse
-Example: `Parse(System.String text)`   
+Example: `DateTime(System.String text)`   
 FormatterName: `DateTime`   
 Arguments:  
 - `System.String`: text  
@@ -593,7 +594,7 @@ Description:
 
 
 ### DateFormatter.ParseDateTimeOffset
-Example: `	(System.String).ParseDateTimeOffset()`   
+Example: `(System.String).ToDateTimeOffset()`   
 FormatterName: `ToDateTimeOffset`   
 Arguments:  
 - [SourceObject]`System.String`: text  
@@ -604,7 +605,7 @@ Description:
 
 
 ### DateFormatter.ParseDateTimeOffset
-Example: `ParseDateTimeOffset(System.String text)`   
+Example: `DateTimeOffset(System.String text)`   
 FormatterName: `DateTimeOffset`   
 Arguments:  
 - `System.String`: text  
@@ -615,7 +616,7 @@ Description:
 
 
 ### DateFormatter.ParseExact
-Example: `	(System.String).ParseExact(System.String format)`   
+Example: `(System.String).ToExactDateTime(System.String format)`   
 FormatterName: `ToExactDateTime`   
 Arguments:  
 - [SourceObject]`System.String`: text  
@@ -627,7 +628,7 @@ Description:
 
 
 ### DateFormatter.ParseExact
-Example: `ParseExact(System.String text, System.String format)`   
+Example: `ExactDateTime(System.String text, System.String format)`   
 FormatterName: `ExactDateTime`   
 Arguments:  
 - `System.String`: text  
@@ -639,7 +640,7 @@ Description:
 
 
 ### DateFormatter.ParseExactDateTimeOffset
-Example: `	(System.String).ParseExactDateTimeOffset(System.String format)`   
+Example: `(System.String).ToExactDateTimeOffset(System.String format)`   
 FormatterName: `ToExactDateTimeOffset`   
 Arguments:  
 - [SourceObject]`System.String`: text  
@@ -651,7 +652,7 @@ Description:
 
 
 ### DateFormatter.ParseExactDateTimeOffset
-Example: `ParseExactDateTimeOffset(System.String text, System.String format)`   
+Example: `ExactDateTimeOffset(System.String text, System.String format)`   
 FormatterName: `ExactDateTimeOffset`   
 Arguments:  
 - `System.String`: text  
@@ -663,7 +664,7 @@ Description:
 
 
 ### DateFormatter.WeekOfDate
-Example: `	(System.DateTimeOffset).WeekOfDate()`   
+Example: `(System.DateTimeOffset).WeekOfDate()`   
 FormatterName: `WeekOfDate`   
 Arguments:  
 - [SourceObject]`System.DateTimeOffset`: time  
@@ -674,7 +675,7 @@ Description:
 
 
 ### DateFormatter.WeekOfDate
-Example: `	(System.DateTime).WeekOfDate()`   
+Example: `(System.DateTime).WeekOfDate()`   
 FormatterName: `WeekOfDate`   
 Arguments:  
 - [SourceObject]`System.DateTime`: time  
@@ -687,7 +688,7 @@ Description:
 	
 
 ### ListExtensions.Add
-Example: `	(System.Collections.Generic.IList1[T]).Add(System.Object[] toBeAdded)`   
+Example: `(System.Collections.Generic.IList1[T]).Add(System.Object[] toBeAdded)`   
 FormatterName: `Add`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IList1[T]`: sourceCollection  
@@ -699,7 +700,7 @@ Description:
 
 
 ### ListExtensions.Insert
-Example: `	(System.Collections.Generic.IList1[T]).Insert(System.Int32 index, System.Object[] toBeInserted)`   
+Example: `(System.Collections.Generic.IList1[T]).Insert(System.Int32 index, System.Object[] toBeInserted)`   
 FormatterName: `Insert`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IList1[T]`: sourceCollection  
@@ -712,7 +713,7 @@ Description:
 
 
 ### ListExtensions.Remove
-Example: `	(System.Collections.Generic.IList1[T]).Remove(System.Object[] toBeAdded)`   
+Example: `(System.Collections.Generic.IList1[T]).Remove(System.Object[] toBeAdded)`   
 FormatterName: `Remove`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IList1[T]`: sourceCollection  
@@ -724,7 +725,7 @@ Description:
 
 
 ### ListExtensions.RemoveAt
-Example: `	(System.Collections.Generic.IList1[T]).RemoveAt(System.Int32 index)`   
+Example: `(System.Collections.Generic.IList1[T]).RemoveAt(System.Int32 index)`   
 FormatterName: `RemoveAt`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IList1[T]`: sourceCollection  
@@ -738,7 +739,7 @@ Description:
 	
 
 ### TimeSpanFormatter.Add
-Example: `	(System.TimeSpan).Add(System.TimeSpan timespan)`   
+Example: `(System.TimeSpan).Add(System.TimeSpan timespan)`   
 FormatterName: `Add` | `+`   
 Arguments:  
 - [SourceObject]`System.TimeSpan`: timeSpan  
@@ -750,7 +751,7 @@ Description:
 
 
 ### TimeSpanFormatter.Divide
-Example: `	(System.TimeSpan).Divide(Morestachio.Helper.Number factor)`   
+Example: `(System.TimeSpan).Divide(Morestachio.Helper.Number factor)`   
 FormatterName: `Divide` | `/`   
 Arguments:  
 - [SourceObject]`System.TimeSpan`: timeSpan  
@@ -762,7 +763,7 @@ Description:
 
 
 ### TimeSpanFormatter.Equals
-Example: `	(System.TimeSpan).Equals(System.TimeSpan timespan)`   
+Example: `(System.TimeSpan).Equals(System.TimeSpan timespan)`   
 FormatterName: `Equals` | `==`   
 Arguments:  
 - [SourceObject]`System.TimeSpan`: timeSpan  
@@ -774,7 +775,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromDays
-Example: `	(Morestachio.Helper.Number).FromDays()`   
+Example: `(Morestachio.Helper.Number).TimeSpanFromDays()`   
 FormatterName: `TimeSpanFromDays`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: days  
@@ -785,7 +786,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromDays
-Example: `FromDays(Morestachio.Helper.Number days)`   
+Example: `TimeSpanFromDays(Morestachio.Helper.Number days)`   
 FormatterName: `TimeSpanFromDays`   
 Arguments:  
 - `Morestachio.Helper.Number`: days  
@@ -796,7 +797,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromHours
-Example: `	(Morestachio.Helper.Number).FromHours()`   
+Example: `(Morestachio.Helper.Number).TimeSpanFromHours()`   
 FormatterName: `TimeSpanFromHours`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: days  
@@ -807,7 +808,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromHours
-Example: `FromHours(Morestachio.Helper.Number days)`   
+Example: `TimeSpanFromHours(Morestachio.Helper.Number days)`   
 FormatterName: `TimeSpanFromHours`   
 Arguments:  
 - `Morestachio.Helper.Number`: days  
@@ -818,7 +819,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromMilliseconds
-Example: `	(Morestachio.Helper.Number).FromMilliseconds()`   
+Example: `(Morestachio.Helper.Number).TimeSpanFromMilliseconds()`   
 FormatterName: `TimeSpanFromMilliseconds`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: days  
@@ -829,7 +830,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromMilliseconds
-Example: `FromMilliseconds(Morestachio.Helper.Number days)`   
+Example: `TimeSpanFromMilliseconds(Morestachio.Helper.Number days)`   
 FormatterName: `TimeSpanFromMilliseconds`   
 Arguments:  
 - `Morestachio.Helper.Number`: days  
@@ -840,7 +841,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromMinutes
-Example: `	(Morestachio.Helper.Number).FromMinutes()`   
+Example: `(Morestachio.Helper.Number).TimeSpanFromMinutes()`   
 FormatterName: `TimeSpanFromMinutes`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: days  
@@ -851,7 +852,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromMinutes
-Example: `FromMinutes(Morestachio.Helper.Number days)`   
+Example: `TimeSpanFromMinutes(Morestachio.Helper.Number days)`   
 FormatterName: `TimeSpanFromMinutes`   
 Arguments:  
 - `Morestachio.Helper.Number`: days  
@@ -862,7 +863,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromSeconds
-Example: `	(Morestachio.Helper.Number).FromSeconds()`   
+Example: `(Morestachio.Helper.Number).TimeSpanFromSeconds()`   
 FormatterName: `TimeSpanFromSeconds`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: days  
@@ -873,7 +874,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromSeconds
-Example: `FromSeconds(Morestachio.Helper.Number days)`   
+Example: `TimeSpanFromSeconds(Morestachio.Helper.Number days)`   
 FormatterName: `TimeSpanFromSeconds`   
 Arguments:  
 - `Morestachio.Helper.Number`: days  
@@ -884,7 +885,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromTicks
-Example: `	(Morestachio.Helper.Number).FromTicks()`   
+Example: `(Morestachio.Helper.Number).TimeSpanFromTicks()`   
 FormatterName: `TimeSpanFromTicks`   
 Arguments:  
 - [SourceObject]`Morestachio.Helper.Number`: days  
@@ -895,7 +896,7 @@ Description:
 
 
 ### TimeSpanFormatter.FromTicks
-Example: `FromTicks(Morestachio.Helper.Number days)`   
+Example: `TimeSpanFromTicks(Morestachio.Helper.Number days)`   
 FormatterName: `TimeSpanFromTicks`   
 Arguments:  
 - `Morestachio.Helper.Number`: days  
@@ -906,7 +907,7 @@ Description:
 
 
 ### TimeSpanFormatter.GreaterOrEquals
-Example: `	(System.TimeSpan).GreaterOrEquals(System.TimeSpan timespan)`   
+Example: `(System.TimeSpan).GreaterOrEquals(System.TimeSpan timespan)`   
 FormatterName: `GreaterOrEquals` | `<=`   
 Arguments:  
 - [SourceObject]`System.TimeSpan`: timeSpan  
@@ -918,7 +919,7 @@ Description:
 
 
 ### TimeSpanFormatter.GreaterThen
-Example: `	(System.TimeSpan).GreaterThen(System.TimeSpan timespan)`   
+Example: `(System.TimeSpan).GreaterThen(System.TimeSpan timespan)`   
 FormatterName: `GreaterThen` | `<`   
 Arguments:  
 - [SourceObject]`System.TimeSpan`: timeSpan  
@@ -930,7 +931,7 @@ Description:
 
 
 ### TimeSpanFormatter.LessOrEquals
-Example: `	(System.TimeSpan).LessOrEquals(System.TimeSpan timespan)`   
+Example: `(System.TimeSpan).LessOrEquals(System.TimeSpan timespan)`   
 FormatterName: `>=` | `LessOrEquals`   
 Arguments:  
 - [SourceObject]`System.TimeSpan`: timeSpan  
@@ -942,7 +943,7 @@ Description:
 
 
 ### TimeSpanFormatter.LessThen
-Example: `	(System.TimeSpan).LessThen(System.TimeSpan timespan)`   
+Example: `(System.TimeSpan).LessThen(System.TimeSpan timespan)`   
 FormatterName: `LessThen` | `>`   
 Arguments:  
 - [SourceObject]`System.TimeSpan`: timeSpan  
@@ -954,7 +955,7 @@ Description:
 
 
 ### TimeSpanFormatter.Multiply
-Example: `	(System.TimeSpan).Multiply(Morestachio.Helper.Number factor)`   
+Example: `(System.TimeSpan).Multiply(Morestachio.Helper.Number factor)`   
 FormatterName: `Multiply` | `*`   
 Arguments:  
 - [SourceObject]`System.TimeSpan`: timeSpan  
@@ -966,7 +967,7 @@ Description:
 
 
 ### TimeSpanFormatter.Negate
-Example: `	(System.TimeSpan).Negate()`   
+Example: `(System.TimeSpan).Negate()`   
 FormatterName: `Negate`   
 Arguments:  
 - [SourceObject]`System.TimeSpan`: timeSpan  
@@ -977,7 +978,7 @@ Description:
 
 
 ### TimeSpanFormatter.ParseTimeSpan
-Example: `	(System.String).ParseTimeSpan()`   
+Example: `(System.String).ToTimeSpan()`   
 FormatterName: `ToTimeSpan`   
 Arguments:  
 - [SourceObject]`System.String`: timespan  
@@ -988,7 +989,7 @@ Description:
 
 
 ### TimeSpanFormatter.ParseTimeSpan
-Example: `ParseTimeSpan(System.String timespan)`   
+Example: `TimeSpan(System.String timespan)`   
 FormatterName: `TimeSpan`   
 Arguments:  
 - `System.String`: timespan  
@@ -999,7 +1000,7 @@ Description:
 
 
 ### TimeSpanFormatter.ParseTimeSpanExact
-Example: `	(System.String).ParseTimeSpanExact(System.String format)`   
+Example: `(System.String).ToTimeSpanExact(System.String format)`   
 FormatterName: `ToTimeSpanExact`   
 Arguments:  
 - [SourceObject]`System.String`: timespan  
@@ -1011,7 +1012,7 @@ Description:
 
 
 ### TimeSpanFormatter.ParseTimeSpanExact
-Example: `ParseTimeSpanExact(System.String timespan, System.String format)`   
+Example: `TimeSpanExact(System.String timespan, System.String format)`   
 FormatterName: `TimeSpanExact`   
 Arguments:  
 - `System.String`: timespan  
@@ -1023,7 +1024,7 @@ Description:
 
 
 ### TimeSpanFormatter.Subtract
-Example: `	(System.TimeSpan).Subtract(System.TimeSpan timespan)`   
+Example: `(System.TimeSpan).Subtract(System.TimeSpan timespan)`   
 FormatterName: `Subtract` | `-`   
 Arguments:  
 - [SourceObject]`System.TimeSpan`: timeSpan  
@@ -1035,7 +1036,7 @@ Description:
 
 
 ### TimeSpanFormatter.UnEquals
-Example: `	(System.TimeSpan).UnEquals(System.TimeSpan timespan)`   
+Example: `(System.TimeSpan).UnEquals(System.TimeSpan timespan)`   
 FormatterName: `UnEquals` | `!=`   
 Arguments:  
 - [SourceObject]`System.TimeSpan`: timeSpan  
@@ -1049,7 +1050,7 @@ Description:
 	
 
 ### Worktime.Add
-Example: `	(Morestachio.Formatter.Predefined.Accounting.Worktime).Add(Morestachio.Formatter.Predefined.Accounting.Worktime other)`   
+Example: `(Morestachio.Formatter.Predefined.Accounting.Worktime).Add(Morestachio.Formatter.Predefined.Accounting.Worktime other)`   
 FormatterName: `Add`   
 Arguments:  
 - [SourceObject]`Morestachio.Formatter.Predefined.Accounting.Worktime`: worktime  
@@ -1061,7 +1062,7 @@ Description:
 
 
 ### Worktime.AddDays
-Example: `	(Morestachio.Formatter.Predefined.Accounting.Worktime).AddDays(Morestachio.Helper.Number number)`   
+Example: `(Morestachio.Formatter.Predefined.Accounting.Worktime).AddDays(Morestachio.Helper.Number number)`   
 FormatterName: `AddDays`   
 Arguments:  
 - [SourceObject]`Morestachio.Formatter.Predefined.Accounting.Worktime`: worktime  
@@ -1073,7 +1074,7 @@ Description:
 
 
 ### Worktime.AddHours
-Example: `	(Morestachio.Formatter.Predefined.Accounting.Worktime).AddHours(Morestachio.Helper.Number number)`   
+Example: `(Morestachio.Formatter.Predefined.Accounting.Worktime).AddHours(Morestachio.Helper.Number number)`   
 FormatterName: `AddHours`   
 Arguments:  
 - [SourceObject]`Morestachio.Formatter.Predefined.Accounting.Worktime`: worktime  
@@ -1085,7 +1086,7 @@ Description:
 
 
 ### Worktime.AddMinutes
-Example: `	(Morestachio.Formatter.Predefined.Accounting.Worktime).AddMinutes(Morestachio.Helper.Number number)`   
+Example: `(Morestachio.Formatter.Predefined.Accounting.Worktime).AddMinutes(Morestachio.Helper.Number number)`   
 FormatterName: `AddMinutes`   
 Arguments:  
 - [SourceObject]`Morestachio.Formatter.Predefined.Accounting.Worktime`: worktime  
@@ -1097,7 +1098,7 @@ Description:
 
 
 ### Worktime.AddMonths
-Example: `	(Morestachio.Formatter.Predefined.Accounting.Worktime).AddMonths(Morestachio.Helper.Number number, System.DateTime startingWith)`   
+Example: `(Morestachio.Formatter.Predefined.Accounting.Worktime).AddMonths(Morestachio.Helper.Number number, System.DateTime startingWith)`   
 FormatterName: `AddMonths`   
 Arguments:  
 - [SourceObject]`Morestachio.Formatter.Predefined.Accounting.Worktime`: worktime  
@@ -1110,7 +1111,7 @@ Description:
 
 
 ### Worktime.AddSeconds
-Example: `	(Morestachio.Formatter.Predefined.Accounting.Worktime).AddSeconds(Morestachio.Helper.Number number)`   
+Example: `(Morestachio.Formatter.Predefined.Accounting.Worktime).AddSeconds(Morestachio.Helper.Number number)`   
 FormatterName: `AddSeconds`   
 Arguments:  
 - [SourceObject]`Morestachio.Formatter.Predefined.Accounting.Worktime`: worktime  
@@ -1122,7 +1123,7 @@ Description:
 
 
 ### Worktime.AddWeeks
-Example: `	(Morestachio.Formatter.Predefined.Accounting.Worktime).AddWeeks(Morestachio.Helper.Number number)`   
+Example: `(Morestachio.Formatter.Predefined.Accounting.Worktime).AddWeeks(Morestachio.Helper.Number number)`   
 FormatterName: `AddWeeks`   
 Arguments:  
 - [SourceObject]`Morestachio.Formatter.Predefined.Accounting.Worktime`: worktime  
@@ -1134,7 +1135,7 @@ Description:
 
 
 ### Worktime.WorktimeFactory
-Example: `WorktimeFactory()`   
+Example: `Worktime()`   
 FormatterName: `Worktime`   
    
 Returns: `Morestachio.Formatter.Predefined.Accounting.Worktime`   
@@ -1143,7 +1144,7 @@ Description:
 
 
 ### Worktime.WorktimeFactory
-Example: `WorktimeFactory(System.TimeSpan timespan)`   
+Example: `WorktimeFromTimespan(System.TimeSpan timespan)`   
 FormatterName: `WorktimeFromTimespan`   
 Arguments:  
 - `System.TimeSpan`: timespan  
@@ -1156,7 +1157,7 @@ Description:
 	
 
 ### Money.Add
-Example: `	(Morestachio.Formatter.Predefined.Accounting.Money).Add(Morestachio.Formatter.Predefined.Accounting.Money value)`   
+Example: `(Morestachio.Formatter.Predefined.Accounting.Money).Add(Morestachio.Formatter.Predefined.Accounting.Money value)`   
 FormatterName: `Add` | `+`   
 Arguments:  
 - [SourceObject]`Morestachio.Formatter.Predefined.Accounting.Money`: worktime  
@@ -1168,7 +1169,7 @@ Description:
 
 
 ### Money.GetMoney
-Example: `	(Morestachio.Formatter.Predefined.Accounting.Worktime).GetMoney(System.Double rate, Morestachio.Formatter.Predefined.Accounting.MoneyChargeRate chargeRate)`   
+Example: `(Morestachio.Formatter.Predefined.Accounting.Worktime).GetMoney(System.Double rate, Morestachio.Formatter.Predefined.Accounting.MoneyChargeRate chargeRate)`   
 FormatterName: `GetMoney`   
 Arguments:  
 - [SourceObject]`Morestachio.Formatter.Predefined.Accounting.Worktime`: worktime  
@@ -1181,7 +1182,7 @@ Description:
 
 
 ### Money.GetTax
-Example: `	(Morestachio.Formatter.Predefined.Accounting.Money).GetTax(System.Double value)`   
+Example: `(Morestachio.Formatter.Predefined.Accounting.Money).GetTax(System.Double value)`   
 FormatterName: `GetTax`   
 Arguments:  
 - [SourceObject]`Morestachio.Formatter.Predefined.Accounting.Money`: worktime  
@@ -1193,7 +1194,7 @@ Description:
 
 
 ### Money.MoneyFactory
-Example: `MoneyFactory(System.Double value)`   
+Example: `Money(System.Double value)`   
 FormatterName: `Money`   
 Arguments:  
 - `System.Double`: value  
@@ -1204,7 +1205,7 @@ Description:
 
 
 ### Money.Round
-Example: `	(Morestachio.Formatter.Predefined.Accounting.Money).Round()`   
+Example: `(Morestachio.Formatter.Predefined.Accounting.Money).Round()`   
 FormatterName: `Round`   
 Arguments:  
 - [SourceObject]`Morestachio.Formatter.Predefined.Accounting.Money`: worktime  
@@ -1217,7 +1218,7 @@ Description:
 	
 
 ### StringFormatter.Append
-Example: `	(System.String).Append(System.String target)`   
+Example: `(System.String).Append(System.String target)`   
 FormatterName: `+` | `Append`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1229,7 +1230,7 @@ Description:
 
 
 ### StringFormatter.Append
-Example: `	(System.Object).Append(System.String target)`   
+Example: `System.Object source + System.String target`   
 FormatterName: `+`   
 Arguments:  
 - [SourceObject]`System.Object`: source  
@@ -1241,7 +1242,7 @@ Description:
 
 
 ### StringFormatter.Append
-Example: `	(System.String).Append(System.Object target)`   
+Example: `System.String source + System.Object target`   
 FormatterName: `+`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1253,7 +1254,7 @@ Description:
 
 
 ### StringFormatter.Capitalize
-Example: `	(System.String).Capitalize()`   
+Example: `(System.String).Capitalize()`   
 FormatterName: `Capitalize`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1264,7 +1265,7 @@ Description:
 
 
 ### StringFormatter.CapitalizeWords
-Example: `	(System.String).CapitalizeWords()`   
+Example: `(System.String).CapitalizeWords()`   
 FormatterName: `CapitalizeWords`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1275,7 +1276,7 @@ Description:
 
 
 ### StringFormatter.Contains
-Example: `	(System.String).Contains(System.String target)`   
+Example: `(System.String).Contains(System.String target)`   
 FormatterName: `Contains`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1287,7 +1288,7 @@ Description:
 
 
 ### StringFormatter.EndsWith
-Example: `	(System.String).EndsWith(System.String target)`   
+Example: `(System.String).EndsWith(System.String target)`   
 FormatterName: `EndsWith`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1299,7 +1300,7 @@ Description:
 
 
 ### StringFormatter.FromBase64
-Example: `	(System.String).FromBase64()`   
+Example: `(System.String).FromBase64()`   
 FormatterName: `FromBase64`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1310,7 +1311,7 @@ Description:
 
 
 ### StringFormatter.Join
-Example: `	(System.Collections.Generic.IEnumerable1[System.String]).Join(System.String seperator)`   
+Example: `(System.Collections.Generic.IEnumerable1[System.String]).Join(System.String seperator)`   
 FormatterName: `Join`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[System.String]`: source  
@@ -1322,7 +1323,7 @@ Description:
 
 
 ### StringFormatter.PadLeft
-Example: `	(System.String).PadLeft(System.Int32 width)`   
+Example: `(System.String).PadLeft(System.Int32 width)`   
 FormatterName: `PadLeft`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1334,7 +1335,7 @@ Description:
 
 
 ### StringFormatter.PadRight
-Example: `	(System.String).PadRight(System.Int32 width)`   
+Example: `(System.String).PadRight(System.Int32 width)`   
 FormatterName: `PadRight`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1346,7 +1347,7 @@ Description:
 
 
 ### StringFormatter.Remove
-Example: `	(System.String).Remove(System.Int32 start, System.Int32 count)`   
+Example: `(System.String).Remove(System.Int32 start, System.Int32 count)`   
 FormatterName: `Remove`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1359,7 +1360,7 @@ Description:
 
 
 ### StringFormatter.Remove
-Example: `	(System.String).Remove(System.String search)`   
+Example: `(System.String).Remove(System.String search)`   
 FormatterName: `Remove`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1371,7 +1372,7 @@ Description:
 
 
 ### StringFormatter.Replace
-Example: `	(System.String).Replace(System.String search, System.String with)`   
+Example: `(System.String).Replace(System.String search, System.String with)`   
 FormatterName: `Replace`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1384,7 +1385,7 @@ Description:
 
 
 ### StringFormatter.Split
-Example: `	(System.String).Split(System.Object[] delimiters)`   
+Example: `(System.String).Split(System.Object[] delimiters)`   
 FormatterName: `Split`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1396,7 +1397,7 @@ Description:
 
 
 ### StringFormatter.StartsWith
-Example: `	(System.String).StartsWith(System.String target)`   
+Example: `(System.String).StartsWith(System.String target)`   
 FormatterName: `StartsWith`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1408,7 +1409,7 @@ Description:
 
 
 ### StringFormatter.Substring
-Example: `	(System.String).Substring(System.Int32 start, System.Int32 count)`   
+Example: `(System.String).Substring(System.Int32 start, System.Int32 count)`   
 FormatterName: `Substring`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1421,7 +1422,7 @@ Description:
 
 
 ### StringFormatter.Substring
-Example: `	(System.String).Substring(System.Int32 start)`   
+Example: `(System.String).Substring(System.Int32 start)`   
 FormatterName: `Substring`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1433,7 +1434,7 @@ Description:
 
 
 ### StringFormatter.ToBase64
-Example: `	(System.String).ToBase64()`   
+Example: `(System.String).ToBase64()`   
 FormatterName: `ToBase64`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1444,7 +1445,7 @@ Description:
 
 
 ### StringFormatter.ToLower
-Example: `	(System.String).ToLower()`   
+Example: `(System.String).ToLower()`   
 FormatterName: `ToLower`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1455,7 +1456,7 @@ Description:
 
 
 ### StringFormatter.ToUpper
-Example: `	(System.String).ToUpper()`   
+Example: `(System.String).ToUpper()`   
 FormatterName: `ToUpper`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1466,7 +1467,7 @@ Description:
 
 
 ### StringFormatter.Trim
-Example: `	(System.String).Trim()`   
+Example: `(System.String).Trim()`   
 FormatterName: `Trim`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1477,7 +1478,7 @@ Description:
 
 
 ### StringFormatter.TrimEnd
-Example: `	(System.String).TrimEnd()`   
+Example: `(System.String).TrimEnd()`   
 FormatterName: `TrimEnd`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1488,7 +1489,7 @@ Description:
 
 
 ### StringFormatter.TrimStart
-Example: `	(System.String).TrimStart()`   
+Example: `(System.String).TrimStart()`   
 FormatterName: `TrimStart`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1499,7 +1500,7 @@ Description:
 
 
 ### StringFormatter.Truncate
-Example: `	(System.String).Truncate(System.Int32 length, System.String ellipsis)`   
+Example: `(System.String).Truncate(System.Int32 length, System.String ellipsis)`   
 FormatterName: `Truncate`   
 Arguments:  
 - [SourceObject]`System.String`: source  
@@ -1514,7 +1515,7 @@ Description:
 	
 
 ### EqualityFormatter.IsEquals
-Example: `	(System.Object).IsEquals(System.Object target)`   
+Example: `(System.Object).Equals(System.Object target)`   
 FormatterName: `Equals` | `==`   
 Arguments:  
 - [SourceObject]`System.Object`: source  
@@ -1526,7 +1527,7 @@ Description:
 
 
 ### EqualityFormatter.IsEquals
-Example: `IsEquals(System.Object source, System.Object target)`   
+Example: `Equals(System.Object source, System.Object target)`   
 FormatterName: `Equals`   
 Arguments:  
 - `System.Object`: source  
@@ -1538,7 +1539,7 @@ Description:
 
 
 ### EqualityFormatter.IsNotEquals
-Example: `	(System.Object).IsNotEquals(System.Object target)`   
+Example: `System.Object source != System.Object target`   
 FormatterName: `!=`   
 Arguments:  
 - [SourceObject]`System.Object`: source  
@@ -1550,7 +1551,7 @@ Description:
 
 
 ### EqualityFormatter.IsReferenceEquals
-Example: `	(System.Object).IsReferenceEquals(System.Object target)`   
+Example: `(System.Object).ReferenceEquals(System.Object target)`   
 FormatterName: `ReferenceEquals`   
 Arguments:  
 - [SourceObject]`System.Object`: source  
@@ -1562,7 +1563,7 @@ Description:
 
 
 ### EqualityFormatter.IsReferenceEquals
-Example: `IsReferenceEquals(System.Object source, System.Object target)`   
+Example: `ReferenceEquals(System.Object source, System.Object target)`   
 FormatterName: `ReferenceEquals`   
 Arguments:  
 - `System.Object`: source  
@@ -1576,7 +1577,7 @@ Description:
 	
 
 ### BooleanFormatter.And
-Example: `	(System.Boolean).And(System.Boolean other)`   
+Example: `(System.Boolean).And(System.Boolean other)`   
 FormatterName: `And` | `&&`   
 Arguments:  
 - [SourceObject]`System.Boolean`: value  
@@ -1588,7 +1589,7 @@ Description:
 
 
 ### BooleanFormatter.And
-Example: `	(System.Boolean).And(System.Object[] values)`   
+Example: `(System.Boolean).And(System.Object[] values)`   
 FormatterName: `And`   
 Arguments:  
 - [SourceObject]`System.Boolean`: value  
@@ -1600,7 +1601,7 @@ Description:
 
 
 ### BooleanFormatter.Negate
-Example: `	(System.Boolean).Negate()`   
+Example: `(System.Boolean).Negate()`   
 FormatterName: `Negate`   
 Arguments:  
 - [SourceObject]`System.Boolean`: value  
@@ -1611,7 +1612,7 @@ Description:
 
 
 ### BooleanFormatter.Or
-Example: `	(System.Boolean).Or(System.Boolean other)`   
+Example: `(System.Boolean).Or(System.Boolean other)`   
 FormatterName: `Or` | `||`   
 Arguments:  
 - [SourceObject]`System.Boolean`: value  
@@ -1623,7 +1624,7 @@ Description:
 
 
 ### BooleanFormatter.Or
-Example: `	(System.Boolean).Or(System.Object[] values)`   
+Example: `(System.Boolean).Or(System.Object[] values)`   
 FormatterName: `Or`   
 Arguments:  
 - [SourceObject]`System.Boolean`: value  
@@ -1637,7 +1638,7 @@ Description:
 	
 
 ### LinqFormatter.Aggregate
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Aggregate(System.String delimiter)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Aggregate(System.String delimiter)`   
 FormatterName: `Aggregate`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1649,7 +1650,7 @@ Description:
 
 
 ### LinqFormatter.Any
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Any()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Any()`   
 FormatterName: `Any`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1660,7 +1661,7 @@ Description:
 
 
 ### LinqFormatter.Compact
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Compact()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Compact()`   
 FormatterName: `Compact`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1671,7 +1672,7 @@ Description:
 
 
 ### LinqFormatter.Concat
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Concat(System.Collections.Generic.IEnumerable1[T] targetCollection)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Concat(System.Collections.Generic.IEnumerable1[T] targetCollection)`   
 FormatterName: `Concat`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1683,7 +1684,7 @@ Description:
 
 
 ### LinqFormatter.Contains
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Contains(T arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Contains(T arguments)`   
 FormatterName: `Contains`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1695,7 +1696,7 @@ Description:
 
 
 ### LinqFormatter.Count
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Count()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Count()`   
 FormatterName: `Count`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1706,7 +1707,7 @@ Description:
 
 
 ### LinqFormatter.DefaultIfEmpty
-Example: `	(System.Collections.Generic.IEnumerable1[T]).DefaultIfEmpty(T defaultValue)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).DefaultIfEmpty(T defaultValue)`   
 FormatterName: `DefaultIfEmpty`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1718,7 +1719,7 @@ Description:
 
 
 ### LinqFormatter.Distinct
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Distinct()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Distinct()`   
 FormatterName: `Distinct`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1729,7 +1730,7 @@ Description:
 
 
 ### LinqFormatter.ElementAt
-Example: `	(System.Collections.Generic.IEnumerable1[T]).ElementAt(System.Int32 index)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).ElementAt(System.Int32 index)`   
 FormatterName: `ElementAt`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1741,7 +1742,7 @@ Description:
 
 
 ### LinqFormatter.ElementAtOrDefault
-Example: `	(System.Collections.Generic.IEnumerable1[T]).ElementAtOrDefault(System.Int32 index)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).ElementAtOrDefault(System.Int32 index)`   
 FormatterName: `ElementAtOrDefault`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1753,7 +1754,7 @@ Description:
 
 
 ### LinqFormatter.Except
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Except(System.Collections.Generic.IEnumerable1[T] targetCollection)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Except(System.Collections.Generic.IEnumerable1[T] targetCollection)`   
 FormatterName: `Except`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1765,7 +1766,7 @@ Description:
 
 
 ### LinqFormatter.First
-Example: `	(System.Collections.Generic.IEnumerable1[T]).First()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).First()`   
 FormatterName: `First`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1776,7 +1777,7 @@ Description:
 
 
 ### LinqFormatter.FirstOrDefault
-Example: `	(System.Collections.Generic.IEnumerable1[T]).FirstOrDefault()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).FirstOrDefault()`   
 FormatterName: `FirstOrDefault`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1787,7 +1788,7 @@ Description:
 
 
 ### LinqFormatter.GroupByList
-Example: `	(System.Linq.IGrouping2[TKey,T]).GroupByList()`   
+Example: `(System.Linq.IGrouping2[TKey,T]).FlatGroup()`   
 FormatterName: `FlatGroup`   
 Arguments:  
 - [SourceObject]`System.Linq.IGrouping2[TKey,T]`: sourceCollection  
@@ -1798,7 +1799,7 @@ Description:
 
 
 ### LinqFormatter.Intersect
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Intersect(System.Collections.Generic.IEnumerable1[T] targetCollection)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Intersect(System.Collections.Generic.IEnumerable1[T] targetCollection)`   
 FormatterName: `Intersect`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1810,7 +1811,7 @@ Description:
 
 
 ### LinqFormatter.Last
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Last()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Last()`   
 FormatterName: `Last`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1821,7 +1822,7 @@ Description:
 
 
 ### LinqFormatter.LastOrDefault
-Example: `	(System.Collections.Generic.IEnumerable1[T]).LastOrDefault()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).LastOrDefault()`   
 FormatterName: `LastOrDefault`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1832,7 +1833,7 @@ Description:
 
 
 ### LinqFormatter.Max
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Max()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Max()`   
 FormatterName: `Max`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1843,7 +1844,7 @@ Description:
 
 
 ### LinqFormatter.Min
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Min()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Min()`   
 FormatterName: `Min`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1854,7 +1855,7 @@ Description:
 
 
 ### LinqFormatter.Partition
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Partition(Morestachio.Helper.Number size)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Partition(Morestachio.Helper.Number size)`   
 FormatterName: `Partition`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: source  
@@ -1866,7 +1867,7 @@ Description:
 
 
 ### LinqFormatter.Range
-Example: `	(System.Int32).Range(System.Int32 count)`   
+Example: `(System.Int32).Range(System.Int32 count)`   
 FormatterName: `Range`   
 Arguments:  
 - [SourceObject]`System.Int32`: start  
@@ -1878,7 +1879,7 @@ Description:
 
 
 ### LinqFormatter.Repeat
-Example: `	(T).Repeat(System.Int32 count)`   
+Example: `(T).Repeat(System.Int32 count)`   
 FormatterName: `Repeat`   
 Arguments:  
 - [SourceObject]`T`: element  
@@ -1890,7 +1891,7 @@ Description:
 
 
 ### LinqFormatter.Reverse
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Reverse()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Reverse()`   
 FormatterName: `Reverse`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1901,7 +1902,7 @@ Description:
 
 
 ### LinqFormatter.SequenceEqual
-Example: `	(System.Collections.Generic.IEnumerable1[T]).SequenceEqual(System.Collections.Generic.IEnumerable1[T] targetCollection)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).SequenceEqual(System.Collections.Generic.IEnumerable1[T] targetCollection)`   
 FormatterName: `SequenceEqual`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1913,7 +1914,7 @@ Description:
 
 
 ### LinqFormatter.Single
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Single()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Single()`   
 FormatterName: `Single`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1924,7 +1925,7 @@ Description:
 
 
 ### LinqFormatter.Union
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Union(System.Collections.Generic.IEnumerable1[T] targetCollection)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Union(System.Collections.Generic.IEnumerable1[T] targetCollection)`   
 FormatterName: `Union`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1938,7 +1939,7 @@ Description:
 	
 
 ### DynamicLinq.Aggregate
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Aggregate(System.String function, System.String member)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Aggregate(System.String function, System.String member)`   
 FormatterName: `Aggregate`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1951,7 +1952,7 @@ Description:
 
 
 ### DynamicLinq.All
-Example: `	(System.Collections.Generic.IEnumerable1[T]).All(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).All(System.String predicate, System.Object[] arguments)`   
 FormatterName: `All`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1964,7 +1965,7 @@ Description:
 
 
 ### DynamicLinq.Any
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Any(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Any(System.String predicate, System.Object[] arguments)`   
 FormatterName: `Any`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -1977,7 +1978,7 @@ Description:
 
 
 ### DynamicLinq.Any
-Example: `	(System.Collections.IEnumerable).Any()`   
+Example: `(System.Collections.IEnumerable).Any()`   
 FormatterName: `Any` | `any`   
 Arguments:  
 - [SourceObject]`System.Collections.IEnumerable`: sourceCollection  
@@ -1988,7 +1989,7 @@ Description:
 
 
 ### DynamicLinq.Average
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Average(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Average(System.String predicate, System.Object[] arguments)`   
 FormatterName: `Average`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2001,7 +2002,7 @@ Description:
 
 
 ### DynamicLinq.Cast
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Cast(System.String type)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Cast(System.String type)`   
 FormatterName: `Cast`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2013,7 +2014,7 @@ Description:
 
 
 ### DynamicLinq.Count
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Count(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Count(System.String predicate, System.Object[] arguments)`   
 FormatterName: `Count`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2026,7 +2027,7 @@ Description:
 
 
 ### DynamicLinq.First
-Example: `	(System.Collections.Generic.IEnumerable1[T]).First(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).First(System.String predicate, System.Object[] arguments)`   
 FormatterName: `First`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2039,7 +2040,7 @@ Description:
 
 
 ### DynamicLinq.FirstOrDefault
-Example: `	(System.Collections.Generic.IEnumerable1[T]).FirstOrDefault(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).FirstOrDefault(System.String predicate, System.Object[] arguments)`   
 FormatterName: `FirstOrDefault`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2052,7 +2053,7 @@ Description:
 
 
 ### DynamicLinq.GroupBy
-Example: `	(System.Collections.Generic.IEnumerable1[T]).GroupBy(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).GroupBy(System.String predicate, System.Object[] arguments)`   
 FormatterName: `GroupBy`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2065,7 +2066,7 @@ Description:
 
 
 ### DynamicLinq.GroupJoin
-Example: `	(System.Collections.IEnumerable).GroupJoin(System.Collections.IEnumerable targetCollection, System.String outerKeySelector, System.String innerKeySelector, System.String resultSelector, System.Object[] arguments)`   
+Example: `(System.Collections.IEnumerable).GroupJoin(System.Collections.IEnumerable targetCollection, System.String outerKeySelector, System.String innerKeySelector, System.String resultSelector, System.Object[] arguments)`   
 FormatterName: `GroupJoin`   
 Arguments:  
 - [SourceObject]`System.Collections.IEnumerable`: sourceCollection  
@@ -2081,7 +2082,7 @@ Description:
 
 
 ### DynamicLinq.Join
-Example: `	(System.Collections.IEnumerable).Join(System.Collections.IEnumerable targetCollection, System.String outerKeySelector, System.String innerKeySelector, System.String resultSelector, System.Object[] arguments)`   
+Example: `(System.Collections.IEnumerable).Join(System.Collections.IEnumerable targetCollection, System.String outerKeySelector, System.String innerKeySelector, System.String resultSelector, System.Object[] arguments)`   
 FormatterName: `Join`   
 Arguments:  
 - [SourceObject]`System.Collections.IEnumerable`: sourceCollection  
@@ -2097,7 +2098,7 @@ Description:
 
 
 ### DynamicLinq.Last
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Last(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Last(System.String predicate, System.Object[] arguments)`   
 FormatterName: `Last`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2110,7 +2111,7 @@ Description:
 
 
 ### DynamicLinq.LastOrDefault
-Example: `	(System.Collections.Generic.IEnumerable1[T]).LastOrDefault(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).LastOrDefault(System.String predicate, System.Object[] arguments)`   
 FormatterName: `LastOrDefault`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2123,7 +2124,7 @@ Description:
 
 
 ### DynamicLinq.OrderBy
-Example: `	(System.Collections.Generic.IEnumerable1[T]).OrderBy(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).OrderBy(System.String predicate, System.Object[] arguments)`   
 FormatterName: `OrderBy`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2136,7 +2137,7 @@ Description:
 
 
 ### DynamicLinq.OrderBy
-Example: `	(System.Collections.Generic.IEnumerable1[T]).OrderBy()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).OrderBy()`   
 FormatterName: `OrderBy`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2147,7 +2148,7 @@ Description:
 
 
 ### DynamicLinq.Select
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Select(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Select(System.String predicate, System.Object[] arguments)`   
 FormatterName: `Select`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2160,7 +2161,7 @@ Description:
 
 
 ### DynamicLinq.SelectMany
-Example: `	(System.Collections.Generic.IEnumerable1[T]).SelectMany(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Select(System.String predicate, System.Object[] arguments)`   
 FormatterName: `Select`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2173,7 +2174,7 @@ Description:
 
 
 ### DynamicLinq.Single
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Single(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Single(System.String predicate, System.Object[] arguments)`   
 FormatterName: `Single`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2186,7 +2187,7 @@ Description:
 
 
 ### DynamicLinq.SingleOrDefault
-Example: `	(System.Collections.Generic.IEnumerable1[T]).SingleOrDefault()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).SingleOrDefault()`   
 FormatterName: `SingleOrDefault`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2197,7 +2198,7 @@ Description:
 
 
 ### DynamicLinq.SingleOrDefault
-Example: `	(System.Collections.Generic.IEnumerable1[T]).SingleOrDefault(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).SingleOrDefault(System.String predicate, System.Object[] arguments)`   
 FormatterName: `SingleOrDefault`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2210,11 +2211,11 @@ Description:
 
 
 ### DynamicLinq.Skip
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Skip(System.Int32 arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Skip(Morestachio.Helper.Number arguments)`   
 FormatterName: `Skip`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
-- `System.Int32`: arguments  
+- `Morestachio.Helper.Number`: arguments  
    
 Returns: `System.Collections.Generic.IEnumerable1[T]`   
 Description:  
@@ -2222,7 +2223,7 @@ Description:
 
 
 ### DynamicLinq.SkipWhile
-Example: `	(System.Collections.Generic.IEnumerable1[T]).SkipWhile(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).SkipWhile(System.String predicate, System.Object[] arguments)`   
 FormatterName: `SkipWhile`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2235,7 +2236,7 @@ Description:
 
 
 ### DynamicLinq.Sum
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Sum()`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).sum()`   
 FormatterName: `sum` | `Sum`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2246,11 +2247,11 @@ Description:
 
 
 ### DynamicLinq.Take
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Take(System.Int32 arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Take(Morestachio.Helper.Number arguments)`   
 FormatterName: `Take`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
-- `System.Int32`: arguments  
+- `Morestachio.Helper.Number`: arguments  
    
 Returns: `System.Collections.Generic.IEnumerable1[T]`   
 Description:  
@@ -2258,7 +2259,7 @@ Description:
 
 
 ### DynamicLinq.TakeWhile
-Example: `	(System.Collections.Generic.IEnumerable1[T]).TakeWhile(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).TakeWhile(System.String predicate, System.Object[] arguments)`   
 FormatterName: `TakeWhile`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2271,7 +2272,7 @@ Description:
 
 
 ### DynamicLinq.ThenBy
-Example: `	(System.Linq.IOrderedQueryable1[T]).ThenBy(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Linq.IOrderedQueryable1[T]).ThenBy(System.String predicate, System.Object[] arguments)`   
 FormatterName: `ThenBy`   
 Arguments:  
 - [SourceObject]`System.Linq.IOrderedQueryable1[T]`: sourceCollection  
@@ -2284,7 +2285,7 @@ Description:
 
 
 ### DynamicLinq.Where
-Example: `	(System.Collections.Generic.IEnumerable1[T]).Where(System.String predicate, System.Object[] arguments)`   
+Example: `(System.Collections.Generic.IEnumerable1[T]).Where(System.String predicate, System.Object[] arguments)`   
 FormatterName: `Where`   
 Arguments:  
 - [SourceObject]`System.Collections.Generic.IEnumerable1[T]`: sourceCollection  
@@ -2299,7 +2300,7 @@ Description:
 	
 
 ### RegexFormatter.IsMatch
-Example: `	(System.Text.RegularExpressions.Regex).IsMatch(System.String input)`   
+Example: `(System.Text.RegularExpressions.Regex).IsMatch(System.String input)`   
 FormatterName: `IsMatch`   
 Arguments:  
 - [SourceObject]`System.Text.RegularExpressions.Regex`: pattern  
@@ -2311,7 +2312,7 @@ Description:
 
 
 ### RegexFormatter.Match
-Example: `	(System.Text.RegularExpressions.Regex).Match(System.String input)`   
+Example: `(System.Text.RegularExpressions.Regex).Match(System.String input)`   
 FormatterName: `Match`   
 Arguments:  
 - [SourceObject]`System.Text.RegularExpressions.Regex`: pattern  
@@ -2323,7 +2324,7 @@ Description:
 
 
 ### RegexFormatter.Matches
-Example: `	(System.Text.RegularExpressions.Regex).Matches(System.String input)`   
+Example: `(System.Text.RegularExpressions.Regex).Matches(System.String input)`   
 FormatterName: `Matches`   
 Arguments:  
 - [SourceObject]`System.Text.RegularExpressions.Regex`: pattern  
@@ -2335,7 +2336,7 @@ Description:
 
 
 ### RegexFormatter.Matches
-Example: `	(System.Text.RegularExpressions.Match).Matches(System.String replacement)`   
+Example: `(System.Text.RegularExpressions.Match).Matches(System.String replacement)`   
 FormatterName: `Matches`   
 Arguments:  
 - [SourceObject]`System.Text.RegularExpressions.Match`: match  
@@ -2347,7 +2348,7 @@ Description:
 
 
 ### RegexFormatter.Regex
-Example: `	(System.String).Regex()`   
+Example: `(System.String).Regex()`   
 FormatterName: `Regex`   
 Arguments:  
 - [SourceObject]`System.String`: pattern  
@@ -2369,7 +2370,7 @@ Description:
 
 
 ### RegexFormatter.Replace
-Example: `	(System.Text.RegularExpressions.Regex).Replace(System.String input, System.String replacement)`   
+Example: `(System.Text.RegularExpressions.Regex).Replace(System.String input, System.String replacement)`   
 FormatterName: `Replace`   
 Arguments:  
 - [SourceObject]`System.Text.RegularExpressions.Regex`: pattern  
@@ -2382,7 +2383,7 @@ Description:
 
 
 ### RegexFormatter.Split
-Example: `	(System.Text.RegularExpressions.Regex).Split(System.String input)`   
+Example: `(System.Text.RegularExpressions.Regex).Split(System.String input)`   
 FormatterName: `Split`   
 Arguments:  
 - [SourceObject]`System.Text.RegularExpressions.Regex`: pattern  
@@ -2425,9 +2426,30 @@ Arguments:
 Returns: `System.Int32`   
 Description:  
 > Gets a non-negative random number where the number is capped by upperBounds and lowerBounds   
-
+System.Int32 upperBounds, System.Int32 lowerBounds)`   
+FormatterName: `Random`   
+Arguments:  
+- `System.Int32`: upperBounds  
+- `System.Int32`: lowerBounds  
+   
 Returns: `System.Int32`   
 Description:  
 > Gets a non-negative random number where the number is capped by upperBounds and lowerBounds   
+owerBounds  
    
-om number where the number is capped by upperBounds and lowerBounds   
+Returns: `System.Int32`   
+Description:  
+> Gets a non-negative random number where the number is capped by upperBounds and lowerBounds   
+perBounds   
+
+
+### RandomFormatter.Random
+Example: `	Random	(System.Int32 upperBounds, System.Int32 lowerBounds)`   
+FormatterName: `Random`   
+Arguments:  
+- `System.Int32`: upperBounds  
+- `System.Int32`: lowerBounds  
+   
+Returns: `System.Int32`   
+Description:  
+> Gets a non-negative random number where the number is capped by upperBounds and lowerBounds   

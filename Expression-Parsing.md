@@ -6,7 +6,7 @@ The ExpressionParser allows to input a string such as `"Test this is a string \"
 - Data.Format()
 - Data.Format(Data.Format)
 
-If you know what you are Parsing you can use ether the `MorestachioStringExpression.Parse` or the `MorestachioExpression.Parse` methods. If you do not know what you are parsing just use the `ExpressionTokenizer.ParseExpressionOrString`. The result will be an object of type IMorestachioExpression.
+If you know what you are Parsing you can use ether the `MorestachioStringExpression.Parse` or the `MorestachioExpression.Parse` methods. If you do not know what you are parsing just use the `ExpressionParser.ParseExpression`. The result will be an object of type IMorestachioExpression.
 
 The Interface contains a single method and the location within the given string where the expression starts.
 Use the GetValue method to execute the Expression and obtain the value. You have to supply a ContextObject for this call.

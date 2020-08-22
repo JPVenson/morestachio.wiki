@@ -11,7 +11,7 @@ With the use of dots you can navigate down the tree of objects.
 {{root.sub.sub.sub.sub.sub}}
 ```
 # If
-To emit or omit parts of your template you can check if they are matching a DefinitionOfFale. 
+To emit or omit parts of your template you can check if they are matching a `DefinitionOfFalse`. 
 The `DefaultDefinitionOfFalse` is currently as folloring:
 - value is not null
 - *If* value is `bool` *Then* value is not `false`

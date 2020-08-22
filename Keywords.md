@@ -108,6 +108,15 @@ If you want to render a scope if the DefinitionOfFalse does not match you can us
 {{/root.subA.subB}}
 ```
 
+Scopes can be aliased so that you only need to write the path once if you want to access the data.
+**Example**
+```
+{{#root.subA.subB AS sub}} <--this will scope to root.subA.subB if it matches the DefinitionOfFalse and put the value of it into "sub"
+{{sub.Data}} <--this and the next statement are the same
+{{Data}}
+{{/sub}} <--when using an alias it also can be used to close the block
+```
+
 # Each / Every
 you can iterate collections with `{{#each path}}` or enumerate objects with `{{#each path.?}}`
 **Example Each**
@@ -121,6 +130,13 @@ you can iterate collections with `{{#each path}}` or enumerate objects with `{{#
 {{#each root.object.?}}
 {{Key}} <-Emits the name/key of the property or Key of IDictionary<string,object> respectively
 {{Value}} <-Emits the value of the property or item in a Dictionary
+{{/each}}
+```
+Both Each and Every can be aliased.
+**Example Each**
+```
+{{#each root.collection AS item}} <-- this creates a new variable that contains the element of root.collection
+{{item.prop.a.b}}
 {{/each}}
 ```
 

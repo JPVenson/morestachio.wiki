@@ -1,3 +1,9 @@
+## Keyword Structure
+All Keywords are enclosed by `{{`Keyword`}}` and all Tag Keywords (single statement keywords) start with `{{#Keyword`. If you write a block keywords (keywords spanning over multiple other keywords) you always have to close it with another statement that starts with `{{/Keyword` or the corresponding alias.
+
+## Keywords with expressions
+Some keywords take an expression. Expressions can be composed of an string and path or an number.
+
 # Path Syntax
 With the use of dots you can navigate down the tree of objects.
 **Example**

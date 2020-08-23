@@ -10,4 +10,4 @@ To get a first impression please head over to the Keywords tab. It will help you
 - [Build in Types](https://github.com/JPVenson/morestachio/wiki/Numbers,-null-and-booleans) what types are build in
 
 # Playground
-If you want to try something out or are new to Morestachio, I would recommand you open the [Playground Edtiro](https://morestachio.jean-pierre-bachmann.de/editor) side by side to this wiki. It runs fully on Blazor and executes everything directly in your browser.
+If you want to try something out or are new to Morestachio, I would recommand you open the [Playground Edtiro](https://morestachio.jean-pierre-bachmann.dev/editor) side by side to this wiki. It runs fully on Blazor and executes everything directly in your browser.

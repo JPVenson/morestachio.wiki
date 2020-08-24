@@ -41,7 +41,7 @@ You can add Static methods directly by calling:
 public static class StringFormatter
 {
         /// <summary>
-	///	Example Formatter
+	///	Example Formatter: "string".reverse()
 	/// </summary>
 	/// <returns></returns>
 	[MorestachioFormatter("reverse", "XXX")]
@@ -51,7 +51,7 @@ public static class StringFormatter
 	}
 
         /// <summary>
-	///	Example Global Formatter
+	///	Example Global Formatter: Random()
 	/// </summary>
 	/// <returns></returns>
 	[MorestachioGlobalFormatter("Random", "Gets a non-negative random number")]
@@ -61,7 +61,7 @@ public static class StringFormatter
 	}
 
 	/// <summary>
-	///	Example Operator
+	///	Example Operator: "test" + "test"
 	/// </summary>
 	/// <param name="source"></param>
 	/// <param name="target"></param>

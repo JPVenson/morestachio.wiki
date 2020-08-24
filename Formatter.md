@@ -11,12 +11,13 @@ path
    | dot
 
 dot
-   : [formatter_name]
+   : formatter_name
 
 '('
+   : [Argument_Name] (Optional)
    : "string"|'string'
    | expression
-   | [',']
+   : , (Seperator)
 
 ')'
    : [path]

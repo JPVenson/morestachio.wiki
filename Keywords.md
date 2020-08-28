@@ -226,3 +226,13 @@ There are 3 Text operations that can modify static content
 - `#NL`  (NewLine)      Adds a linebreak at the position of the tag
 - `#TNL` (TrimNewLine)  Trims _one_ following linebreak in the next content regardless of following Tags
 - `#TNLS`(TrimNewLines) Trims all following linebreak in the next content regardless of following Tags
+
+# Set Option   
+The keyword `#SET OPTION name = Expression` allows you to set ParseTime options. This kinds of tokens are not emited to the list of Tokens.
+List of possible Options:   
+
+------------
+| Name | Description | Example |
+| --- | --- | --- |
+| TokenPrefix | Changes the start of an Token from '{{' to an custom string | `#SET OPTION TokenPrefix = "<&"` |
+| TokenSuffix| Changes the end of an Token from '}}' to an custom string | `#SET OPTION TokenPrefix = "&>"` |

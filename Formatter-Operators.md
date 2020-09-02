@@ -1,0 +1,3 @@
+Operators are considered a special kind of formatters. They are not invoked via the `Name.()` syntax but instead uses special characters. You have to implement operators by yourself. A list of predefined operators can be found in the list of all Formatters: https://github.com/JPVenson/morestachio/wiki/Predefined-Formatter 
+
+To define a custom operator you have to create a formatter function that declares the `MorestachioOperatorAttribute` and set the desired operator enum. The Enum values are then translated in the template to the corresponding operator char/s, like `OperatorTypes.Add` can be invoked by calling `{{Data + Data}}` in your template. Note: An operator formatter can only take two arguments and _can_ return a new value.

@@ -48,3 +48,8 @@ Example:
 {{/each}}
 {{value}}                     <- "testA" again
 ```
+
+### Capture variables
+
+To get all variables you have set from your template, you have to enable the `MorestachioDocumentInfo.CaptureVariables` flag. The `MorestachioDocumentInfo` is returned if you call `ParserOptions.ParseWithOption(...)`.
+If set, all variables of an execution will be stored within the `MorestachioDocumentResult.CapturedVariables`

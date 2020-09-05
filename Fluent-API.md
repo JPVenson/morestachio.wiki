@@ -6,7 +6,7 @@ You can ether create a blank document and put that into the parser or use an exi
 > Warning: The FluentAPI cannot extrapolate the character locations properly so do not try to compare a Document created from an string template with that created by the FluentAPI
 
 Example Modifying Template:
-```
+```csharp
 //We want to create an template and replace the content inside the if 
 var existingTemplate = new ParserOptions(
 	@"{{test}}Hello {{#if test}}mr bombastic{{/if}}");

@@ -12,7 +12,7 @@ Operators follow the Left-To-Right logic. That means that an chained operator li
 - ABVal + CVal
 
 To change that you _currently_ have to use a litte trick. Morestachio does not understand Brackes for Operators but if we add a placeholder formatter that does nothing else but return the one value it gets like this:
-```
+```csharp
 parsingOptions.Formatters.AddSingleGlobal<object, object>(f =>
 {
 	return f;

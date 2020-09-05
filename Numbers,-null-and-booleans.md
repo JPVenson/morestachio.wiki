@@ -38,7 +38,7 @@ There is build in support for several number operations that includes but is not
 
 The number class is implicitly convertable from and to all c# number types (excluding BigInteger). That means you can create an formatter and accept a `Number` as an parameter like:
 
-```
+```csharp
 [MorestachioFormatter("Format", "")
 public static Number Format(Number left)
 {
@@ -46,7 +46,7 @@ public static Number Format(Number left)
 }
 ```
 This formatter can be called on ether an in-template create number like `{{123.Format()}}` but also on an data supplied number like
-```
+```csharp
 var data = new {
    val = 500D
 };
@@ -54,12 +54,14 @@ var template = "{{val.Format()}}";
 ```
 
 As all c# numbers are convertable to the Number class, you can call all formatters on all numbers within the template:
-```
+```csharp
 var data = new {
    val = 500D
 };
 var template = "{{val.Add(123)}}";
+```
 or
+```csharp
 var template = "{{123.Add(val)}}";
 ```
 

@@ -5,7 +5,7 @@ Morestachios Parser creates an Document-Tree for your Template. It can be serial
 For an template of `I am <Text> {{Data.data.test().next(arg).(last)}}` Morestachio will generate an XML that looks like this:
 
 _Example Xml_
-```
+```xml
 <?xml version="1.0"?>
 <MorestachioDocument Kind="Document" MorestachioVersion="4.0.2.0">
   <Children>
@@ -33,7 +33,7 @@ _Example Xml_
 ```
 
 Code:
-```
+```csharp
 public XmlSerializer XmlSerializer { get; }
 
 public DocumentTreeFixture()
@@ -72,7 +72,7 @@ public void TestDocumentIsXmlSerilizable()
 For the Json Serialization but also for Binary serialization all DocumentItems rely on the ISerializable interface. That has the great benefit of reduced code as there is no duplicated code for serialization to Json and Binary but with that benefit comes also a drawback for JSON. As normal JSON structure is typeless and we are serializing lists of IDocumentItem we have to add the expected type to it. The BinaryFormatter that can be used for binary serializing, does this automatically but not Json.Net. When using Json.Net you must set the `TypeNameHandling` option of your `JsonSerializerSettings` to `TypeNameHandling.Objects`.
 
 _Example Json_
-```
+```json
 {
   "$type": "Morestachio.Document.MorestachioDocument, Morestachio",
   "Kind": "Document",
@@ -187,7 +187,7 @@ _Example Json_
 ```
 
 _Example Code Json_ _(Note the Formatting option is only for the sake of readability)_
-```
+```csharp
 public DocumentSerializerJsonNetStrategy()
 {
 	jsonSerializerSettings = new JsonSerializerSettings();

@@ -37,7 +37,7 @@ There are 3 different kinds of formatters you can declare:
 
 You can add Static methods directly by calling:
 
-```
+```csharp
 public static class StringFormatter
 {
         /// <summary>
@@ -74,7 +74,7 @@ public static class StringFormatter
 }
 ```
 You can add the whole class's formatters by calling the `AddFromType` Extension method from your ParserOptions like this:
-```
+```csharp
 ParserOptions.Formatters.AddFromType(typeof(StringFormatter));
 ```
 this function does only support static functions from that type. If you want to add an instance method you have to wrap the call into a `delegate` and call the `ParserOptions.Formatters.AddSingle(Delegate delegate, String name = null)` function.   
@@ -87,7 +87,7 @@ The Formatter Framework understands Generics for any parameter and for all kinds
 
 The MorestachioFormatterService allows the injection of any user provided object into a formatter. To use this service injection you have to attribute an parameter with the `[ExternalDataAttribute]` like this:
 
-```
+```csharp
 [MorestachioFormatter("Formatter", "")]
 public static string Formatter(object source, [ExternalData]ExternalDataService value2)
 {
@@ -106,12 +106,12 @@ Per default, following objects are available:
 ## Formatters without name
 
 You can add formatters with `null` or simply with an empty name. To call such formatters on an complex path you can easily set an `.` in between the path and the `()` like this:
-```
+```csharp
 {{Data.Path.To.Value.()}}
 ```
 and to call an named formatter type the formatters name as part of the path
 
-```
+```csharp
 {{Data.Path.To.Value.NameOfFormatter()}}
 ```
 
@@ -120,7 +120,7 @@ and to call an named formatter type the formatters name as part of the path
 You can ether give an string or an expression as an argument to the Formatter.
 
 ### Formatter string
-```
+```csharp
 {{Data.Path.To.Value.NameOfFormatter("i am a string value")}}
 ```
 Escaping formatter values
@@ -128,12 +128,14 @@ In general all formatter arguments are considered strings or references. You mus
 
 ### Example of escaping
 
-`{{this.is.a.valid.formatter("a string, with a comma, and other {[]}{§$%& stuff. also a escaped \" and \\" and so on")}}`
+```csharp
+{{this.is.a.valid.formatter("a string, with a comma, and other {[]}{§$%& stuff. also a escaped \" and \\" and so on")}}
+```
 
 Hint
 > When using a Formatter with an tilde operator (~) for formatting an root object take note that you cannot access the current scope. For example:
 
-```
+```csharp
 {{#Data.Data}} <-- Scopes to Data.Data
 {{ValueInDataData}} <-- Access values inside Data.Data
 {{~Data.Foo(ValueInDataData)}} <--not possible as the whole expression is in the scope of the root object
@@ -155,7 +157,7 @@ Morstachio understands the basic .net conversion like converting an string value
 To extend the global list of formatters just add your implementation of `IFormatterValueConverter` to the used MorestachioFormatterService. If you want to specify a formatter that should be always used for a certain argument, you can annotate the parameter with the `FormatterValueConverterAttribute`
 
 For Example, if you want to convert any object to an string for an certain parameter on a certain formatter, you will have to first, create a FormatterValueConverter to make this conversion like this:
-```
+```csharp
 public class TestObjectObjectConverter : IFormatterValueConverter
 {
 	public bool CanConvert(object value, Type requestedType)
@@ -173,14 +175,14 @@ public class TestObjectObjectConverter : IFormatterValueConverter
 ```
 This formatter will only convert an object of type `TestObject` and will then convert the value to `testObject`s `No` property.
 To use this Converter you can ether add it to the list of global Converters like this:
-```
+```csharp
 var parserOptions = new ParserOptions(...);
 parserOptions.Formatters.ValueConverter.Add(new TestObjectObjectConverter());
 ```
    
 Or you can annotate a single parameter with the `FormatterValueConverterAttribute` to only declare a conversion for this single parameter.
 Example:
-```
+```csharp
 [MorestachioFormatter("FormatterName", "XXX")]
 public static int BlaBliBlub([FormatterValueConverter(typeof(TestObjectObjectConverter))]string value)
 {

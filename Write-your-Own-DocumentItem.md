@@ -7,7 +7,7 @@ You can Implement support for Serialization. This includes XML and Binary serial
 
 For Binary you must provide a constructor that matches this pattern:
 
-```
+```csharp
 public .ctor(SerializationInfo info, StreamingContext context) : base(info, c)
 {...}
 ```

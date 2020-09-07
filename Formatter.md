@@ -83,6 +83,10 @@ In difference to the single type single formatter usage of Morestachio lib, this
 
 The Formatter Framework understands Generics for any parameter and for all kinds of formatters.
 
+## Async/Await in formatter
+
+All formatters support async await. When using NetCore Version > 2.1 you could also use ValueTask 
+
 ## Formatter service injection
 
 The MorestachioFormatterService allows the injection of any user provided object into a formatter. To use this service injection you have to attribute an parameter with the `[ExternalDataAttribute]` like this:

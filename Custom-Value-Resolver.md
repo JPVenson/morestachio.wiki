@@ -1,3 +1,3 @@
 Per Default morestachio is capable of resolving values from ether an `Dynamic` C# object, an Plain C# `object` or an `IDictionary<string, object>`. Morestachio also supports instances of `ICustomTypeDescriptor` directly. You can extend this by implimenting the `IValueResolver` interface and assigning it to the `ParserOptions` used to render the template.
 
-You can alternatively also implement the `IMorestachioPropertyResolver` interface to implement custom resolver logic.
+You can alternatively also implement the `IMorestachioPropertyResolver` interface on each and every object you give to morestachio to implement custom resolver logic directly on that object.

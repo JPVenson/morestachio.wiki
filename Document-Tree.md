@@ -7,29 +7,49 @@ For an template of `I am <Text> {{Data.data.test().next(arg).(last)}}` Morestach
 _Example Xml_
 ```xml
 <?xml version="1.0"?>
-<MorestachioDocument Kind="Document" MorestachioVersion="4.0.2.0">
+<MorestachioDocument MorestachioVersion="4.3.0.0">
   <Children>
-    <ContentDocumentItem Kind="Content" ExpressionStart="1:1">
+    <ContentDocumentItem ExpressionStart="1:1">
       <Value xml:space="preserve">I am &lt;Text&gt; </Value>
     </ContentDocumentItem>
-    <PathDocumentItem Kind="Expression" ExpressionStart="1:15" EscapeValue="True">
-      <Expression ExpressionKind="ExpressionList" Location="1:15">
-        <Expression ExpressionKind="Expression" Location="1:14" FormatterName="test" PathParts="{DataPath;Data},{DataPath;data}" />
-        <Expression ExpressionKind="Expression" Location="1:30" FormatterName="next">
-          <Format Location="1:37">
-            <Expression ExpressionKind="Expression" Location="1:36" PathParts="{DataPath;arg}" />
+    <PathDocumentItem ExpressionStart="1:48" EscapeValue="True">
+      <ExpressionMultiPart Location="1:15">
+        <Expression Location="1:14">
+          <Path>
+            <DataPath>Data</DataPath>
+            <DataPath>data</DataPath>
+          </Path>
+          <Format FormatterName="test" />
+        </Expression>
+        <Expression Location="1:30">
+          <Format FormatterName="next">
+            <Argument Location="1:37">
+              <Expression Location="1:36">
+                <Path>
+                  <DataPath>arg</DataPath>
+                </Path>
+              </Expression>
+            </Argument>
           </Format>
         </Expression>
-        <Expression ExpressionKind="Expression" Location="1:40" FormatterName="" PathParts="{SelfAssignment}">
-          <Format Location="1:43">
-            <Expression ExpressionKind="Expression" Location="1:42" PathParts="{DataPath;last}" />
+        <Expression Location="1:40">
+          <Path>
+            <SelfAssignment />
+          </Path>
+          <Format FormatterName="">
+            <Argument Location="1:43">
+              <Expression Location="1:42">
+                <Path>
+                  <DataPath>last</DataPath>
+                </Path>
+              </Expression>
+            </Argument>
           </Format>
         </Expression>
-      </Expression>
+      </ExpressionMultiPart>
     </PathDocumentItem>
   </Children>
 </MorestachioDocument>
-
 ```
 
 Code:

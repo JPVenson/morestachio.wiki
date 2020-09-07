@@ -32,7 +32,7 @@ There are 3 different kinds of formatters you can declare:
 - Global Formatter:
   - An formatter with a name that can be called anywhere and does not check for an specfic type, that as no or many other arguments and _can_ return another object but most not. Declared by `[MorestachioGlobalFormatter]`
 - Operator Formatter:
-  - An formatter that does _not_ have an name, must only have exactly two parameters and must declare the type of operator it is handling Declared by `[MorestachioOperator]`
+  - An formatter that does _not_ have an name, must only have exactly two parameters and must declare the type of operator it is handling Declared by `[MorestachioOperator]` (See https://github.com/JPVenson/morestachio/wiki/Formatter-Operators)
 
 
 You can add Static methods directly by calling:

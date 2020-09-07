@@ -141,8 +141,9 @@ Both Each and Every can be aliased.
 ```
 
 
-# Do / While
-There are both `Do` and `While` loops in Morestachio. Both accept an expression and will iterate their children as long as the expression does return `true`
+# Do / While / Repeat
+There are both `Do`, `While` and `Repeat` loops in Morestachio. All accept an expression and `Do` & `While` will iterate their children as long as the expression does return `true` where `Repeat` will iterate a fix number of times.   
+
 **Example Do**
 ```
 {{#DO $index.SmallerAs(5)}}
@@ -157,8 +158,15 @@ This example will output the numbers from 1-4 and then stops.
     {{$index}},
 {{/WHILE}}
 ```
-This example will output the numbers from 1-5 and then stops.
+This example will output the numbers from 1-5 and then stops.   
 
+**Example Repeat**
+```
+{{#Repeat 10}} <-- this will print {{$index}} exactly 10 times
+    {{$index}},
+{{/each}}
+```
+this example will output the number from 0-9.
 
 ## Alias
 

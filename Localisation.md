@@ -8,7 +8,7 @@ Morestachio translations contain 4 mayor parts:
 
 To use the build-in module you have to call the `RegisterLocalizationService` extension method on an `ParserOptions` object. This will register all nesseary parts. The Method has an parameter where you should setup an instance of `IMorestachioLocalizationService`.
 
-The default Implementation of `IMorestachioLocalizationService` is called `MorestachioLocalizationService` and must be initialized with one or more `ITranslationResource` by calling the `MorestachioLocalizationService.Load` method. It also provides an optional argument `transformReferences` that will search in all translation entries and replaces all parts like this `{Other.Key.To.Translation}` with the given translation from the same culture.
+The default Implementation of `IMorestachioLocalizationService` is called `MorestachioLocalizationService`. It has a list of  `ITranslationResource` and must be init by calling the `MorestachioLocalizationService.Load` method. It also provides an optional argument `transformReferences` that will search in all translation entries and replaces all parts like this `{Other.Key.To.Translation}` with the given translation from the same culture.
 Example:
 | Key | DE-DE | EN-US | Result-DE | Result-US
 |---|---|---|---|---|

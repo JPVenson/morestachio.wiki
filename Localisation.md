@@ -28,16 +28,18 @@ You can also use numeric placeholders in your translations that can be replaced 
 
 To replace the {0} from your template you can ether use the Loc formatters rest parameter to add any number of replacements like: `{{Loc('KeyA', 'KeyB')}}` our you can use the `{{#LOCP expression}} ... {{/LOCP}}` block.   
 `LOCP` accepts three kinds of children:
-- `{{#LOCPARAM expression}}` 
-- `{{#LOC expression}}`
-- `{{#LOCP expression}}`
+- `{{#LOCPARAM expression}}`   
 `LOCPARAM` is a single expression that will be used as replacement in your translation   
+- `{{#LOC expression}}`   
 `LOC` can be used to replace an placeholder from an translation   
-`LOCP` can also be used as a children with the same features allowing it to be nested
+- `{{#LOCP expression}}`   
+`LOCP` can also be used as a children with the same features allowing it to be nested   
 *Example*
 ```csharp
 {{#LOCP 'KeyA'}}
    {{#LOC 'KeyB'}}
 {{/LOCP}}
 ```
-will output "Hello, World" for EN and "Hallo, Welt" for DE
+will output "Hello, World" for EN and "Hallo, Welt" for DE.
+
+> be aware that all other keywords inside a `LOCP` will not be executed

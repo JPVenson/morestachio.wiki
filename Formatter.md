@@ -77,7 +77,10 @@ You can add the whole class's formatters by calling the `AddFromType` Extension 
 ```csharp
 ParserOptions.Formatters.AddFromType(typeof(StringFormatter));
 ```
-this function does only support static functions from that type. If you want to add an instance method you have to wrap the call into a `delegate` and call the `ParserOptions.Formatters.AddSingle(Delegate delegate, String name = null)` function.   
+this function does only support static functions from that type. If you want to add an instance method you have to wrap the call into a `delegate` and call the `ParserOptions.Formatters.AddSingle(Delegate delegate, String name = null)` function. 
+# Warning: MemoryLeaks ahead
+If you are using the `AddSingle(Delegate, String)` method to add an delegate that will access any other objects properties morestachio will hold a reference to that object as long as the parent `MorestachioFormatterService` exists. Be aware that this might causes event leaks (https://stackoverflow.com/questions/4526829/why-and-how-to-avoid-event-handler-memory-leaks)  
+ 
 
 In difference to the single type single formatter usage of Morestachio lib, this syntax also supports Generic types and extended mapping of types to formatters. You must annotate the method with the `MorestachioFormatter` and define a name for it. 
 

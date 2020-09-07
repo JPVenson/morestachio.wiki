@@ -24,6 +24,8 @@ You can also use numeric placeholders in your translations that can be replaced 
 |---|---|---|
 | KeyA | Hallo, {0} | Hello, {0} |
 | KeyB | Welt | World |
+
+
 To replace the {0} from your template you can ether use the Loc formatters rest parameter to add any number of replacements like: `{{Loc('KeyA', 'KeyB')}}` our you can use the `{{#LOCP expression}} ... {{/LOCP}}` block.   
 `LOCP` accepts three kinds of children:
 - `{{#LOCPARAM expression}}` 

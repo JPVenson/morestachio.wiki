@@ -16,4 +16,26 @@ Example:
 | KeyB | Welt | World | Welt | World |
 | KeyC | {KeyA} - {KeyB} | {KeyA} - {KeyB} | Hallo - Welt | Hello - World
 
-To get an Translation in your Template you can ether use an string from your data and invoke the `Loc("KeyA")` formatter on it (ether the global or the SourceObject aware one) or you use the `{{#Loc "KeyA"}}` tag for it. Both the Formatter and the Tag will use the set `ParserOptions.CultureInfo` to the the translation. If you want to use a different Culture within a certian region in the template, you can use the `{{#LocCulture "DE-DE"}} ... {{/LocCulture}}` block to change the culture
+To get an Translation in your Template you can ether use an string from your data and invoke the `Loc("KeyA")` formatter on it (ether the global or the SourceObject aware one) or you use the `{{#Loc "KeyA"}}` tag for it. Both the Formatter and the Tag will use the set `ParserOptions.CultureInfo` to the the translation. If you want to use a different Culture within a certain region in the template, you can use the `{{#LocCulture "DE-DE"}} ... {{/LocCulture}}` block to change the culture.
+
+You can also use numeric placeholders in your translations that can be replaced from the template:
+
+| Key | DE-DE | EN-US 
+|---|---|---|
+| KeyA | Hallo, {0} | Hello, {0} |
+| KeyB | Welt | World |
+To replace the {0} from your template you can ether use the Loc formatters rest parameter to add any number of replacements like: `{{Loc('KeyA', 'KeyB')}}` our you can use the `{{#LOCP expression}} ... {{/LOCP}}` block.   
+`LOCP` accepts three kinds of children:
+- `{{#LOCPARAM expression}}` 
+- `{{#LOC expression}}`
+- `{{#LOCP expression}}`
+`LOCPARAM` is a single expression that will be used as replacement in your translation   
+`LOC` can be used to replace an placeholder from an translation   
+`LOCP` can also be used as a children with the same features allowing it to be nested
+*Example*
+```csharp
+{{#LOCP 'KeyA'}}
+   {{#LOC 'KeyB'}}
+{{/LOCP}}
+```
+will output "Hello, World" for EN and "Hallo, Welt" for DE

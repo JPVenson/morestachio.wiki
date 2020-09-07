@@ -6,13 +6,12 @@ For an template of `I am <Text> {{Data.data.test().next(arg).(last)}}` Morestach
 
 _Example Xml_
 ```xml
-<?xml version="1.0"?>
 <MorestachioDocument MorestachioVersion="4.3.0.0">
   <Children>
     <ContentDocumentItem ExpressionStart="1:1">
       <Value xml:space="preserve">I am &lt;Text&gt; </Value>
     </ContentDocumentItem>
-    <PathDocumentItem ExpressionStart="1:48" EscapeValue="True">
+    <PathDocumentItem ExpressionStart="1:15" EscapeValue="True">
       <ExpressionMultiPart Location="1:15">
         <Expression Location="1:14">
           <Path>

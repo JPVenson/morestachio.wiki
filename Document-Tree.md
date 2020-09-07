@@ -91,7 +91,7 @@ public void TestDocumentIsXmlSerilizable()
 For the Json Serialization but also for Binary serialization all DocumentItems rely on the ISerializable interface. That has the great benefit of reduced code as there is no duplicated code for serialization to Json and Binary but with that benefit comes also a drawback for JSON. As normal JSON structure is typeless and we are serializing lists of IDocumentItem we have to add the expected type to it. The BinaryFormatter that can be used for binary serializing, does this automatically but not Json.Net. When using Json.Net you must set the `TypeNameHandling` option of your `JsonSerializerSettings` to `TypeNameHandling.Objects`.
 
 _Example Json_
-```json
+```javascript
 {
   "$type": "Morestachio.Document.Items.MorestachioDocument, Morestachio",
   "ExpressionStart": "0:0",

@@ -14,6 +14,16 @@ If you create a custom formatter but it is not called you can take the following
 # using the root keyword (`~`) makes problems with formatters
 When using the root keyword, the whole path following that keyword will be executed in the scope of the root object. That means if you use the keyword, and then execute an formatter on a path of the root, even the arguments will start at the root:
 ```csharp
-{{~subOfRoot.FormatterName(alsoInRoot.OtherFormatter())}}
+{{~subOfRoot.FormatterName(alsoInRoot.OtherFormatter(), someWhereInCurrentContext)}}
 ```
-the path `alsoInRoot` will in that case be the same as you would write `~alsoInRoot` as the whole path is scoped to root with the `~` keyword.
+the path `alsoInRoot` will in that case be the same as you would write `~alsoInRoot` as the whole path is scoped to root with the `~` keyword therefor `someWhereInCurrentContext` that is releative to the current context canno be resolved.
+### How to fix
+If that is a problem, you have to ether store the current context in a variable or get the root object and store it:
+```csharp
+//ether store the root object in variable
+{{#var root = ~subOfRoot}}
+{{root.FormatterName(~alsoInRoot.OtherFormatter(), someWhereInCurrentContext)}}
+//or store the current context somewhere
+{{#var this = .}}
+{{~subOfRoot.FormatterName(alsoInRoot.OtherFormatter(), this.someWhereInCurrentContext)}}
+```

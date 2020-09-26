@@ -235,6 +235,19 @@ There are 3 Text operations that can modify static content
 - `#TNL` (TrimNewLine)  Trims _one_ following linebreak in the next content regardless of following Tags
 - `#TNLS`(TrimNewLines) Trims all following linebreak in the next content regardless of following Tags
 
+## Whitespace control
+You can also use the `{{-|` prefix and the `|-}}` suffix to removes any whitespace and newlines ether before and/or after a keyword like:   
+
+```csharp
+This is a <       
+{{-| name}}> text
+```
+or
+```csharp
+This is a <       
+{{name |-}}> text
+```
+
 # Set Option   
 The keyword `#SET OPTION name = Expression` allows you to set ParseTime options. This kinds of tokens are not emited to the list of Tokens.
 List of possible Options:   
@@ -244,3 +257,4 @@ List of possible Options:
 | --- | --- | --- |
 | TokenPrefix | Changes the start of an Token from '{{' to an custom string | `#SET OPTION TokenPrefix = "<&"` |
 | TokenSuffix| Changes the end of an Token from '}}' to an custom string | `#SET OPTION TokenPrefix = "&>"` |
+

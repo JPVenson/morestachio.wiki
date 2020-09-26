@@ -247,6 +247,12 @@ or
 This is a <       
 {{name |-}}> text
 ```
+or both
+```
+This is a <
+{{-| name |-}} 
+> text:   
+```
 
 # Set Option   
 The keyword `#SET OPTION name = Expression` allows you to set ParseTime options. This kinds of tokens are not emited to the list of Tokens.

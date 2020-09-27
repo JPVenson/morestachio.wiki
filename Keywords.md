@@ -170,6 +170,22 @@ This example will output the numbers from 1-5 and then stops.
 ```
 this example will output the number from 0-9.
 
+### Special Variables for Each, Do, While & Repeat
+When using one of the keywords for enumerating a list, you have also access to special variables related to that loop.
+All special variables are prefixed with `$` to indicate an generated value:
+
+------------
+| Name | Description | 
+| --- | --- |
+| ´$first´ | Returns a boolean value that indicates whether this is the first step in the loop |
+| ´$last´ | Returns a boolean value that indicates whether this is the last step in the loop |
+| ´$middel´ | Returns a boolean value that indicates whether this is nether the first step nor the last step in the loop |
+| ´$index´ | Returns a the current index step in the loop |
+| ´$odd´ | Returns a boolean value that indicates that $index is and odd value |
+| ´$even´ | Returns a boolean value that indicates that $index is and even value |
+
+> Note that nevertheless you might have access to $last within an `#while` and `#do` loop but as the template cannot predict when the condition will possibly end this might never be true
+
 ## Alias
 
 You can declare an alias for both `#` and `#each` keywords. By using the alias you can both close the tag with the alias and use the alias as first element in any expression to access the value like this:
@@ -190,6 +206,8 @@ Partials are reusable templates within your template. You must declare a Partial
 {{#declare NAME}}
 Any Template {{code}} that will be executed in another scope
 {{/declare}}
+
+Within an partial you also have access to the `$recursion` variable that indicates the current depth of all nested partials.
 ```
 
 Then you can include it in any place below the declaration or within it.

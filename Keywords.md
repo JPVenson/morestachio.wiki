@@ -1,7 +1,7 @@
 ## Keyword Structure
 All Keywords are enclosed by `{{`Keyword`}}` and all Tag Keywords (single statement keywords) start with `{{#Keyword`. If you write a block keywords (keywords spanning over multiple other keywords) you always have to close it with another statement that starts with `{{/Keyword` or the corresponding alias.
 
-> Note: Most keywords within Blocks are intended for the sake of readability. If you care about that you can ether use the `-|` and `|-` suffix/prefix to get rid of all leading and tailing whitespaces before and after an keyword (see chapter "Whitespace control") or use the option `TrimTailing = true` or `TrimLeading = true` (see chapter "Set Option")
+> Note: Most keywords within Blocks are indented for the sake of readability. If you care about indentions that you can ether use the `-|` and `|-` suffix/prefix to get rid of all leading and tailing whitespaces before and after an keyword (see chapter "Whitespace control") or use the option `TrimTailing = true` or `TrimLeading = true` (see chapter "Set Option")
 
 ## Keywords with expressions
 Some keywords take an expression. Expressions can be composed of an string and path or an number.

@@ -177,14 +177,14 @@ All special variables are prefixed with `$` to indicate an generated value:
 ------------
 | Name | Description | 
 | --- | --- |
-| ´$first´ | Returns a boolean value that indicates whether this is the first step in the loop |
-| ´$last´ | Returns a boolean value that indicates whether this is the last step in the loop |
-| ´$middel´ | Returns a boolean value that indicates whether this is nether the first step nor the last step in the loop |
-| ´$index´ | Returns a the current index step in the loop |
-| ´$odd´ | Returns a boolean value that indicates that $index is and odd value |
-| ´$even´ | Returns a boolean value that indicates that $index is and even value |
+| `$first` | Returns a boolean value that indicates whether this is the first step in the loop |
+| `$last` | Returns a boolean value that indicates whether this is the last step in the loop |
+| `$middel` | Returns a boolean value that indicates whether this is nether the first step nor the last step in the loop |
+| `$index` | Returns a the current index step in the loop |
+| `$odd` | Returns a boolean value that indicates that $index is and odd value |
+| `$even` | Returns a boolean value that indicates that $index is and even value |
 
-> Note that nevertheless you might have access to $last within an `#while` and `#do` loop but as the template cannot predict when the condition will possibly end this might never be true
+> Note that nevertheless you might have access to `$last` within an `#while` and `#do` loop but as the template cannot predict when the condition will possibly end this might never be true
 
 ## Alias
 

@@ -1,6 +1,8 @@
 ## Keyword Structure
 All Keywords are enclosed by `{{`Keyword`}}` and all Tag Keywords (single statement keywords) start with `{{#Keyword`. If you write a block keywords (keywords spanning over multiple other keywords) you always have to close it with another statement that starts with `{{/Keyword` or the corresponding alias.
 
+> Note: Most keywords within Blocks are intended for the sake of readability. If you care about that you can ether use the `-|` and `|-` suffix/prefix to get rid of all leading and tailing whitespaces before and after an keyword (see chapter "Whitespace control") or use the option `TrimAllSuffix = true` or `TrimAllPrefix = true` (see chapter "Set Option")
+
 ## Keywords with expressions
 Some keywords take an expression. Expressions can be composed of an string and path or an number.
 
@@ -26,7 +28,7 @@ To apply this to your template you can ether use the Scopeing keyword (see below
 **Example**
 ```
 {{#if root.subA.subB}}
-{{root.subA.subB}}
+   {{root.subA.subB}}
 {{/if}}
 ```
 
@@ -34,7 +36,7 @@ if you want to omit something that does not match the `DefinitionOfFalse` you ca
 **Example**
 ```
 {{^if root.subA.subB}}
-{{root.subA.subB}} 
+   {{root.subA.subB}} 
 {{/if}}
 ```
 
@@ -44,11 +46,11 @@ You can add an else block to any #If and ^If expression just by appending it the
 **Example**
 ```
 {{#if root.subA.subB}}
-{{root.subA.subB}} 
+   {{root.subA.subB}} 
 {{/if}}
 There can be any CONTENT but no other expression
 {{#else}}
-{{root.subA.subC}} 
+   {{root.subA.subC}} 
 {{/else}}
 ```
 An else must be a direct neighbour to an if with the exception for content so that this is would be invalid:
@@ -56,12 +58,12 @@ An else must be a direct neighbour to an if with the exception for content so th
 **_Invalid_ Example**
 ```
 {{#if root.subA.subB}}
-{{root.subA.subB}} 
+   {{root.subA.subB}} 
 {{/if}}
 There can be any CONTENT but no other expression
 {{root.Test}} <--This is not allowed!
 {{#else}}
-{{root.subA.subC}} 
+   {{root.subA.subC}} 
 {{/else}}
 ```
 You can also combine the If&Else together and just write `{{#ifelse}}`
@@ -69,9 +71,9 @@ You can also combine the If&Else together and just write `{{#ifelse}}`
 **Example**
 ```
 {{#if root.subA.subB}}
-{{root.subA.subB}} 
+   {{root.subA.subB}} 
 {{#ifelse}}
-{{root.subA.subC}} 
+   {{root.subA.subC}} 
 {{/else}}
 ```
 
@@ -82,21 +84,21 @@ To change the scope of your current data you can use the `#` keyword. If you sco
 **Example**
 ```
 {{#root.subA.subB}}
-{{.}} <-This emits "yourself"
+   {{.}} <-This emits "yourself"
 {{/root.subA.subB}}
 ```
 while in a scope you can navigate up 1 or more levels with `../`
 **Example**
 ```
 {{#root.subA.subB}}
-{{../subB}}
+   {{../subB}}
 {{/root.subA.subB}}
 ```
 or go directly back to the root with ~
 **Example**
 ```
 {{#root.subA.subB}}
-{{~root.subA}}
+   {{~root.subA}}
 {{/root.subA.subB}}
 ```
 apart from that the `#` keyword does also fit the need for an "if exists" statement. Any value that does not fit the `DefinitionOfFalse` will be rendered within a scope.
@@ -104,7 +106,7 @@ If you want to render a scope if the DefinitionOfFalse does not match you can us
 **Example**
 ```
 {{^root.subA.subB}} <--this will only scope if the path `root.subA.subB` does _not_ match the DefinitionOfFalse
-{{~root.subA}}
+   {{~root.subA}}
 {{/root.subA.subB}}
 ```
 
@@ -112,8 +114,8 @@ Scopes can be aliased so that you only need to write the path once if you want t
 **Example**
 ```
 {{#root.subA.subB AS sub}} <--this will scope to root.subA.subB if it matches the DefinitionOfFalse and put the value of it into "sub"
-{{sub.Data}} <--this and the next statement are the same
-{{Data}}
+   {{sub.Data}} <--this and the next statement are the same
+   {{Data}}
 {{/sub}} <--when using an alias it also can be used to close the block
 ```
 
@@ -122,21 +124,21 @@ you can iterate collections with `{{#each path}}` or enumerate objects with `{{#
 **Example Each**
 ```
 {{#each root.collection}}
-{{prop.a.b}}
+   {{prop.a.b}}
 {{/each}}
 ```
 **Example Every**
 ```
 {{#each root.object.?}}
-{{Key}} <-Emits the name/key of the property or Key of IDictionary<string,object> respectively
-{{Value}} <-Emits the value of the property or item in a Dictionary
+   {{Key}} <-Emits the name/key of the property or Key of IDictionary<string,object> respectively
+   {{Value}} <-Emits the value of the property or item in a Dictionary
 {{/each}}
 ```
 Both Each and Every can be aliased.
 **Example Each**
 ```
 {{#each root.collection AS item}} <-- this creates a new variable that contains the element of root.collection
-{{item.prop.a.b}}
+   {{item.prop.a.b}}
 {{/each}}
 ```
 
@@ -211,7 +213,7 @@ You can also specify the context an partial should be executed with by using the
 {{#declare NAME}}
 Any Template {{code}} that will be executed in another scope and includes
 itself
-{{#include NAME}}
+   {{#include NAME}}
 {{/declare}}
 ```
 You should always define a condition that stops the execution sometimes as the default level (can be modified) of maximum depth is 255.
@@ -221,9 +223,9 @@ You should always define a condition that stops the execution sometimes as the d
 {{#declare NAME}}
 Any Template {{code}} that will be executed in another scope and includes
 itself and stops when a object is not present
-{{#child}}
-{{#include NAME}}
-{{/child}}
+   {{#child}}
+      {{#include NAME}}
+   {{/child}}
 {{/declare}}
 ```
 # Variables
@@ -263,4 +265,6 @@ List of possible Options:
 | --- | --- | --- |
 | TokenPrefix | Changes the start of an Token from '{{' to an custom string | `#SET OPTION TokenPrefix = "<&"` |
 | TokenSuffix| Changes the end of an Token from '}}' to an custom string | `#SET OPTION TokenPrefix = "&>"` |
+| TrimAllPrefix | WIP Removes all leading whitespace and newlines from every keyword following | `#SET OPTION TrimAllPrefix = true` |
+| TrimAllSuffix | WIP Removes all tailing whitespace and newlines from every keyword following | `#SET OPTION TrimAllSuffix = true` |
 

@@ -244,8 +244,8 @@ This is a <
 ```
 or
 ```csharp
-This is a <       
-{{name |-}}> text
+This is a <{{name |-}}
+> text
 ```
 or both
 ```

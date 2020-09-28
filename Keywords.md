@@ -206,9 +206,9 @@ Partials are reusable templates within your template. You must declare a Partial
 {{#declare NAME}}
 Any Template {{code}} that will be executed in another scope
 {{/declare}}
+```
 
 Within an partial you also have access to the `$recursion` variable that indicates the current depth of all nested partials.
-```
 
 Then you can include it in any place below the declaration or within it.   
 

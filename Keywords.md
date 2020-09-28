@@ -7,7 +7,7 @@ All Keywords are enclosed by `{{`Keyword`}}` and all Tag Keywords (single statem
 Some keywords take an expression. Expressions can be composed of an string and path or an number.
 
 # Path Syntax
-With the use of dots you can navigate down the tree of objects.
+With the use of dots you can navigate down the tree of objects.   
 **Example**
 ```
 {{root.sub.sub.sub.sub.sub}}
@@ -24,7 +24,7 @@ The `DefaultDefinitionOfFalse` is currently as folloring:
 
 The `DefaultDefinitionOfFalse` is stored in a static variable of the `ContextObject` but can be overwritten by setting the `DefinitionOfFalse`.
 
-To apply this to your template you can ether use the Scopeing keyword (see below) or use the `#if` keyword.
+To apply this to your template you can ether use the Scopeing keyword (see below) or use the `#if` keyword.   
 **Example**
 ```
 {{#if root.subA.subB}}
@@ -32,7 +32,7 @@ To apply this to your template you can ether use the Scopeing keyword (see below
 {{/if}}
 ```
 
-if you want to omit something that does not match the `DefinitionOfFalse` you can use the `^IF` keyword.
+if you want to omit something that does not match the `DefinitionOfFalse` you can use the `^IF` keyword.   
 **Example**
 ```
 {{^if root.subA.subB}}
@@ -42,7 +42,7 @@ if you want to omit something that does not match the `DefinitionOfFalse` you ca
 
 ### Else
 
-You can add an else block to any #If and ^If expression just by appending it the the next element
+You can add an else block to any #If and ^If expression just by appending it the the next element   
 **Example**
 ```
 {{#if root.subA.subB}}
@@ -53,7 +53,7 @@ There can be any CONTENT but no other expression
    {{root.subA.subC}} 
 {{/else}}
 ```
-An else must be a direct neighbour to an if with the exception for content so that this is would be invalid:
+An else must be a direct neighbour to an if with the exception for content so that this is would be invalid:   
 
 **_Invalid_ Example**
 ```
@@ -66,7 +66,7 @@ There can be any CONTENT but no other expression
    {{root.subA.subC}} 
 {{/else}}
 ```
-You can also combine the If&Else together and just write `{{#ifelse}}`
+You can also combine the If&Else together and just write `{{#ifelse}}`   
 
 **Example**
 ```
@@ -79,7 +79,7 @@ You can also combine the If&Else together and just write `{{#ifelse}}`
 
 
 # Scopeing
-To change the scope of your current data you can use the `#` keyword. If you scope to a path in your data, it has the same effect as the `#if` keyword but also allows you to shorten certain very long paths.
+To change the scope of your current data you can use the `#` keyword. If you scope to a path in your data, it has the same effect as the `#if` keyword but also allows you to shorten certain very long paths.   
 
 **Example**
 ```
@@ -87,14 +87,14 @@ To change the scope of your current data you can use the `#` keyword. If you sco
    {{.}} <-This emits "yourself"
 {{/root.subA.subB}}
 ```
-while in a scope you can navigate up 1 or more levels with `../`
+while in a scope you can navigate up 1 or more levels with `../`   
 **Example**
 ```
 {{#root.subA.subB}}
    {{../subB}}
 {{/root.subA.subB}}
 ```
-or go directly back to the root with ~
+or go directly back to the root with `~`   
 **Example**
 ```
 {{#root.subA.subB}}
@@ -102,7 +102,7 @@ or go directly back to the root with ~
 {{/root.subA.subB}}
 ```
 apart from that the `#` keyword does also fit the need for an "if exists" statement. Any value that does not fit the `DefinitionOfFalse` will be rendered within a scope.
-If you want to render a scope if the DefinitionOfFalse does not match you can use the `^` keyword.
+If you want to render a scope if the DefinitionOfFalse does not match you can use the `^` keyword.   
 **Example**
 ```
 {{^root.subA.subB}} <--this will only scope if the path `root.subA.subB` does _not_ match the DefinitionOfFalse
@@ -110,7 +110,7 @@ If you want to render a scope if the DefinitionOfFalse does not match you can us
 {{/root.subA.subB}}
 ```
 
-Scopes can be aliased so that you only need to write the path once if you want to access the data.
+Scopes can be aliased so that you only need to write the path once if you want to access the data.   
 **Example**
 ```
 {{#root.subA.subB AS sub}} <--this will scope to root.subA.subB if it matches the DefinitionOfFalse and put the value of it into "sub"
@@ -120,7 +120,7 @@ Scopes can be aliased so that you only need to write the path once if you want t
 ```
 
 # Each / Every
-you can iterate collections with `{{#each path}}` or enumerate objects with `{{#each path.?}}`
+you can iterate collections with `{{#each path}}` or enumerate objects with `{{#each path.?}}`   
 **Example Each**
 ```
 {{#each root.collection}}
@@ -134,7 +134,7 @@ you can iterate collections with `{{#each path}}` or enumerate objects with `{{#
    {{Value}} <-Emits the value of the property or item in a Dictionary
 {{/each}}
 ```
-Both Each and Every can be aliased.
+Both Each and Every can be aliased.   
 **Example Each**
 ```
 {{#each root.collection AS item}} <-- this creates a new variable that contains the element of root.collection
@@ -152,7 +152,7 @@ There are both `Do`, `While` and `Repeat` loops in Morestachio. All accept an ex
     {{$index}},
 {{/DO}}
 ```
-This example will output the numbers from 1-4 and then stops.
+This example will output the numbers from 1-4 and then stops.   
 
 **Example Do**
 ```
@@ -172,7 +172,7 @@ this example will output the number from 0-9.
 
 ### Special Variables for Each, Do, While & Repeat
 When using one of the keywords for enumerating a list, you have also access to special variables related to that loop.
-All special variables are prefixed with `$` to indicate an generated value:
+All special variables are prefixed with `$` to indicate an generated value:   
 
 ------------
 | Name | Description | 
@@ -188,7 +188,7 @@ All special variables are prefixed with `$` to indicate an generated value:
 
 ## Alias
 
-You can declare an alias for both `#` and `#each` keywords. By using the alias you can both close the tag with the alias and use the alias as first element in any expression to access the value like this:
+You can declare an alias for both `#` and `#each` keywords. By using the alias you can both close the tag with the alias and use the alias as first element in any expression to access the value like this:   
 
 **Example Alias**
 ```
@@ -200,7 +200,7 @@ By suffixing the Path with "AS Name" you declare the Alias.
 If you use an alias that name is also existing in the current object and you want do access the current object instead of the alias you can simply use the "." as first part of you expression.
 
 # Partials
-Partials are reusable templates within your template. You must declare a Partial before you can use it.
+Partials are reusable templates within your template. You must declare a Partial before you can use it.   
 **Example Partial**
 ```
 {{#declare NAME}}
@@ -210,7 +210,7 @@ Any Template {{code}} that will be executed in another scope
 Within an partial you also have access to the `$recursion` variable that indicates the current depth of all nested partials.
 ```
 
-Then you can include it in any place below the declaration or within it.
+Then you can include it in any place below the declaration or within it.   
 
 **Example Partial Include**
 ```
@@ -219,7 +219,7 @@ Then you can include it in any place below the declaration or within it.
 
 You can also declare templates that includes them self.
 
-You can also specify the context an partial should be executed with by using the `WITH` keyword:
+You can also specify the context an partial should be executed with by using the `WITH` keyword:   
 
 **Example Partial Include with**
 ```

@@ -79,7 +79,7 @@ You can also combine the If&Else together and just write `{{#ifelse}}`
 # Switch Case,Default
 The `#switch` & `#case` keyword allows to create one or more branches that will be executed when a certain value or Expression equals one specific value
 
-An `#switch` must always enclose all `#case` and `#default` keywords, if you use the `#case` or `#default` keyword outside an `#switch`, it will print only its children. All `#case` blocks will be checked from top to bottom and the first matching block will be inserted.
+An `#switch` must always enclose all `#case` and `#default` keywords, if you use the `#case` or `#default` keyword outside an `#switch`, it will print only its children. All `#case` blocks will be checked from top to bottom and the first matching block will be executed.
 
 **Example**
 ```

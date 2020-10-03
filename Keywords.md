@@ -76,6 +76,26 @@ You can also combine the If&Else together and just write `{{#ifelse}}`
    {{root.subA.subC}} 
 {{/else}}
 ```
+# Switch Case,Default
+The `#switch` & `#case` keyword allows to create one or more branches that will be executed when a certain value or Expression equals one specific value
+
+An `#switch` must always enclose all `#case` and `#default` keywords, if you use the `#case` or `#default` keyword outside an `#switch`, it will print only its children. All `#case` blocks will be checked from top to bottom and the first matching block will be inserted.
+
+**Example**
+```
+{{#SWITCH data.data}}
+   {{#CASE 'Test'}}
+Value is Test
+   {{/CASE}}
+   {{#CASE 'Untest'}}
+Value is Untest
+   {{/CASE}}
+   {{#DEFAULT}}
+Value is neither Test nor Untest
+   {{/DEFAULT}}
+{{/SWITCH}}
+```
+If no `#case` blocks expression is matching the input from its enclosing `#switch`, the `#default` block is executed and if not `#default` block is present nothing will be printed.
 
 
 # Scopeing

@@ -97,6 +97,21 @@ Value is neither Test nor Untest
 ```
 If no `#case` blocks expression is matching the input from its enclosing `#switch`, the `#default` block is executed and if not `#default` block is present nothing will be printed.
 
+A `#switch` keyword does usually not scope its children to the checked value but you can enable this by adding the `#scope` keyword   
+**Example**
+```
+{{#SWITCH data.data #SCOPE}}
+   {{#CASE 'Test'}}
+Value is {{.}}
+   {{/CASE}}
+   {{#CASE 'Untest'}}
+Value is {{.}}
+   {{/CASE}}
+   {{#DEFAULT}}
+Value is neither Test nor Untest but {{.}}
+   {{/DEFAULT}}
+{{/SWITCH}}
+```
 
 # Scopeing
 To change the scope of your current data you can use the `#` keyword. If you scope to a path in your data, it has the same effect as the `#if` keyword but also allows you to shorten certain very long paths.   
@@ -227,33 +242,39 @@ Partials are reusable templates within your template. You must declare a Partial
 Any Template {{code}} that will be executed in another scope
 {{/declare}}
 ```
-
 Within an partial you also have access to the `$recursion` variable that indicates the current depth of all nested partials.
 
-Then you can include it in any place below the declaration or within it.   
+### #Include and #Import
+You have two options in how to invoke a partial. `#import` and `#include`.
+`#include` should be seen as *obsolete* but will stay functional for now. You should opt to use the newer `#import` keyword.
 
-**Example Partial Include**
+The difference between `#import` and `#include` is that while `#include` does only accept a static name for its partial it does validate whenever that partial does exist at parse-time. `#import` on the other hand does allow you to set the name dynamicly by using an expression.
+**Example Partial Include vs Import**
 ```
-{{#include NAME}}
+{{#include PartialName}} <-- PartialName is evaluated at parse-time and cannot be changed from within the template
+{{#import 'PartialName'}} <-- the string 'PartialName' is evaluated at render-time
+{{#import Path.To.PartialName.Or.Variable}} <-- also valid as evaluated at render-time and can be dynamicly changed by using an variable for example
+```
+It is also possible to set the context the partial should be rendered in by utilizing the `#with` inline keyword
+
+**Example Partial Include vs Import**
+```
+{{#import 'PartialName' #with context.data}} <-- the string 'PartialName' is evaluated at render-time
+{{#import Path.To.PartialName.Or.Variable #with context.data}} <-- also valid as evaluated at render-time and can be dynamicly changed by using an variable for example
 ```
 
-You can also declare templates that includes them self.
-
-You can also specify the context an partial should be executed with by using the `WITH` keyword:   
-
-**Example Partial Include with**
-```
-{{#include NAME WITH Data.Path.To.Format()}}
-```
+You can also declare templates that imports them self.
 
 **Example Hierarchical Partial** 
 ```
 {{#declare NAME}}
 Any Template {{code}} that will be executed in another scope and includes
 itself
-   {{#include NAME}}
+   {{#import $name}}
 {{/declare}}
 ```
+Note the usage of the special keyword `$name` that is available within any partial to access the string name of the currently executing partial.
+
 You should always define a condition that stops the execution sometimes as the default level (can be modified) of maximum depth is 255.
 
 **Example Hierarchical Partial with Condition** 
@@ -261,9 +282,9 @@ You should always define a condition that stops the execution sometimes as the d
 {{#declare NAME}}
 Any Template {{code}} that will be executed in another scope and includes
 itself and stops when a object is not present
-   {{#child}}
-      {{#include NAME}}
-   {{/child}}
+   {{#if child}}
+      {{#import $name #with child}}
+   {{/if}}
 {{/declare}}
 ```
 # Variables

@@ -248,7 +248,7 @@ Within an partial you also have access to the `$recursion` variable that indicat
 You have two options in how to invoke a partial. `#import` and `#include`.
 `#include` should be seen as *obsolete* but will stay functional for now. You should opt to use the newer `#import` keyword.
 
-The difference between `#import` and `#include` is that while `#include` does only accept a static name for its partial it does validate whenever that partial does exist at parse-time. `#import` on the other hand does allow you to set the name dynamicly by using an expression.
+The difference between `#import` and `#include` is that while `#include` does only accept a static name for its partial whoever it does validate whenever that partial does exist at parse-time. `#import` on the other hand does allow you to set the name dynamically by using an expression but does validate whenever a partial exists only at render-time.
 **Example Partial Include vs Import**
 ```
 {{#include PartialName}} <-- PartialName is evaluated at parse-time and cannot be changed from within the template
@@ -261,6 +261,7 @@ It is also possible to set the context the partial should be rendered in by util
 ```
 {{#import 'PartialName' #with context.data}} <-- the string 'PartialName' is evaluated at render-time
 {{#import Path.To.PartialName.Or.Variable #with context.data}} <-- also valid as evaluated at render-time and can be dynamicly changed by using an variable for example
+{{#import Path.To.PartialName.Or.Variable #with GetContextForPartialFormatter($name)}} <-- you also have access to the $name variable and could get dynmaic context for your partial
 ```
 
 You can also declare templates that imports them self.

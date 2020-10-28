@@ -16,3 +16,4 @@ If you want to try something out or are new to Morestachio, I would recommand yo
 - [How to supply Values](https://github.com/JPVenson/morestachio/wiki/How-to-supply-Values) Gets an complete overview over what objects are supported in Morestachio
 - [Custom Tags](https://github.com/JPVenson/morestachio/wiki/Custom-Tags) Shows how to extend Morestachio with your own Tags and Blocks
 - [Document-Tree](https://github.com/JPVenson/morestachio/wiki/Document-Tree) Explains the Morestachio Document structure 
+- [Fluent-API](https://github.com/JPVenson/morestachio/wiki/Fluent-API) Shows how to manipulate the Document Structure

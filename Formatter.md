@@ -25,18 +25,18 @@ dot
 
 # Formatter Framework
 
-The Formatter Framework is build for mapping C# functions to be used within Morestachio.   
+The Formatter Framework is build for mapping C# functions to be used within Morestachio. You can declare them by annotating an static method or function with one of the 3 `Attribute`s.  
 There are 3 different kinds of formatters you can declare:
 - Standard Formatter:
-  - An formatter with a name that is called directly on an object (SourceObject), that as no or many other arguments and _can_ return another object but most not. Declared by `[MorestachioFormatter]`
+  - An formatter with a name that is called directly on an object (SourceObject), that as no, one or many arguments and _can_ return another object. Declared by `[MorestachioFormatter]`
 - Global Formatter:
-  - An formatter with a name that can be called anywhere and does not check for an specfic type, that as no or many other arguments and _can_ return another object but most not. Declared by `[MorestachioGlobalFormatter]`
+  - An formatter with a name that can be called anywhere and does not check for an specific type, that as no, one or many other arguments and _can_ return another object. Declared by `[MorestachioGlobalFormatter]`
 - Operator Formatter:
-  - An formatter that does _not_ have an name, must only have exactly two parameters and must declare the type of operator it is handling Declared by `[MorestachioOperator]` (See https://github.com/JPVenson/morestachio/wiki/Formatter-Operators)
+  - An formatter that does _not_ have an name but declares an `OperatorTypes`, must only have exactly two parameters and must declare the type of operator it is handling. Declared by `[MorestachioOperator]` (See https://github.com/JPVenson/morestachio/wiki/Formatter-Operators)
 
 
-You can add Static methods directly by calling:
-
+You can add static methods directly by calling `ParserOptions.Formatters.AddFromType` on an static class   
+**Example**    
 ```csharp
 public static class StringFormatter
 {
@@ -81,14 +81,15 @@ this function does only support static functions from that type. If you want to 
 
 In difference to the single type single formatter usage of Morestachio lib, this syntax also supports Generic types and extended mapping of types to formatters. You must annotate the method with the `MorestachioFormatter` and define a name for it.   
 
-The Formatter Framework understands Generics for any parameter and for all kinds of formatters.
+The Formatter Framework understands Generics for any parameter and for all kinds of formatters. Generic constraints are *not* supported nor are they checked.
+
 # Warning: MemoryLeaks ahead
 If you are using the `AddSingle(Delegate, String)` method to add an delegate that will access any other objects properties morestachio will hold a reference to that object as long as the parent `MorestachioFormatterService` exists. Be aware that this might causes event leaks (https://stackoverflow.com/questions/4526829/why-and-how-to-avoid-event-handler-memory-leaks)  
  
 
 ## Async/Await in formatter
 
-All formatters support async await. When using NetCore Version > 2.1 you could also use ValueTask 
+All formatters support `async` & `await`. When using NetCore Version > 2.1 you could also use `ValueTask`
 
 ## Formatter service injection
 

@@ -16,7 +16,20 @@ With the use of dots you can navigate down the tree of objects and print whateve
 {{root.sub.sub.sub.sub.sub}}
 ```
 
-by default, everything is HTML encoded that means if you print a string that is containing HTML chars like `<`, `>` or `&` they will be replaced. To change this behavior use the `ParserOptions.DisableContentEscaping` flag.
+by default, everything is HTML encoded that means if you print a string that is containing HTML chars like `<`, `>` or `&` they will be replaced. To change this behavior use the `ParserOptions.DisableContentEscaping` flag or if you want to print only particular paths without content escaping prefix them with an `&`.
+
+**Example**
+ParserOptions.DisableContentEscaping = false;
+```
+{{root.HtmlCode}} <- Prints html code escaped
+{{&root.HtmlCode}} <- Prints html code as-is
+```
+ParserOptions.DisableContentEscaping = true;
+```
+{{root.HtmlCode}} <- Prints html code as-is
+{{&root.HtmlCode}} <- Prints html code as-is
+```
+
 
 # If
 To emit or omit parts of your template you can check if they are matching a `DefinitionOfFalse`. 

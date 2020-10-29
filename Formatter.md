@@ -14,7 +14,7 @@ dot
    : formatter_name
 
 '('
-   : [Argument_Name] (Optional)
+   : [argument_name] (Optional)
    : "string"|'string'
    | expression
    : , (Seperator)

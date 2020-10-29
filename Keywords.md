@@ -7,11 +7,15 @@ All Keywords are enclosed by `{{`Keyword`}}` and all Tag Keywords (single statem
 Some keywords take an expression. Expressions can be composed of an string and path or an number.
 
 # Path Syntax
-With the use of dots you can navigate down the tree of objects.   
+With the use of dots you can navigate down the tree of objects and print whatever is at that location.   
+
 **Example**
 ```
 {{root.sub.sub.sub.sub.sub}}
 ```
+
+by default, everything is HTML encoded that means if you print a string that is containing HTML chars like `<`, `>` or `&` they will be replaced. To change this behavior use the `ParserOptions.DisableContentEscaping` flag.
+
 # If
 To emit or omit parts of your template you can check if they are matching a `DefinitionOfFalse`. 
 The `DefaultDefinitionOfFalse` is currently as folloring:

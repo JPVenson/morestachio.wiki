@@ -3,6 +3,8 @@ All Keywords are enclosed by `{{`Keyword`}}` and all Tag Keywords (single statem
 
 > Note: Most keywords within Blocks are indented for the sake of readability. If you care about indentions that you can ether use the `-|` and `|-` suffix/prefix to get rid of all leading and tailing whitespaces before and after an keyword (see chapter "Whitespace control") or use the option `TrimTailing = true` or `TrimLeading = true` (see chapter "Set Option")
 
+> Note: All keywords are case-insensitive but I recommend writing keywords upper-cased to easily distingue them from other parts of your template   
+
 ## Keywords with expressions
 Some keywords take an expression. Expressions can be composed of an string and path or an number.
 
@@ -31,17 +33,17 @@ The `DefaultDefinitionOfFalse` is stored in a static variable of the `ContextObj
 To apply this to your template you can ether use the Scopeing keyword (see below) or use the `#if` keyword.   
 **Example**
 ```
-{{#if root.subA.subB}}
+{{#IF root.subA.subB}}
    {{root.subA.subB}}
-{{/if}}
+{{/IF}}
 ```
 
 if you want to omit something that does not match the `DefinitionOfFalse` you can use the `^IF` keyword.   
 **Example**
 ```
-{{^if root.subA.subB}}
+{{^IF root.subA.subB}}
    {{root.subA.subB}} 
-{{/if}}
+{{/IF}}
 ```
 
 ### Else
@@ -49,36 +51,36 @@ if you want to omit something that does not match the `DefinitionOfFalse` you ca
 You can add an else block to any #If and ^If expression just by appending it the the next element   
 **Example**
 ```
-{{#if root.subA.subB}}
+{{#IF root.subA.subB}}
    {{root.subA.subB}} 
-{{/if}}
+{{/IF}}
 There can be any CONTENT but no other expression
-{{#else}}
+{{#ELSE}}
    {{root.subA.subC}} 
-{{/else}}
+{{/ELSE}}
 ```
 An else must be a direct neighbour to an if with the exception for content so that this is would be invalid:   
 
 **_Invalid_ Example**
 ```
-{{#if root.subA.subB}}
+{{#IF root.subA.subB}}
    {{root.subA.subB}} 
-{{/if}}
+{{/IF}}
 There can be any CONTENT but no other expression
 {{root.Test}} <--This is not allowed!
-{{#else}}
+{{#ELSE}}
    {{root.subA.subC}} 
-{{/else}}
+{{/ELSE}}
 ```
 You can also combine the If&Else together and just write `{{#ifelse}}`   
 
 **Example**
 ```
-{{#if root.subA.subB}}
+{{#IF root.subA.subB}}
    {{root.subA.subB}} 
-{{#ifelse}}
+{{#IFELSE}}
    {{root.subA.subC}} 
-{{/else}}
+{{/ELSE}}
 ```
 # Switch Case,Default
 The `#switch` & `#case` keyword allows to create one or more branches that will be executed when a certain value or Expression equals one specific value
@@ -162,23 +164,23 @@ Scopes can be aliased so that you only need to write the path once if you want t
 you can iterate collections with `{{#each path}}` or enumerate objects with `{{#each path.?}}`   
 **Example Each**
 ```
-{{#each root.collection}}
+{{#EACH root.collection}}
    {{prop.a.b}}
-{{/each}}
+{{/EACH}}
 ```
 **Example Every**
 ```
-{{#each root.object.?}}
+{{#EACH root.object.?}}
    {{Key}} <-Emits the name/key of the property or Key of IDictionary<string,object> respectively
    {{Value}} <-Emits the value of the property or item in a Dictionary
-{{/each}}
+{{/EACH}}
 ```
 Both Each and Every can be aliased.   
 **Example Each**
 ```
-{{#each root.collection AS item}} <-- this creates a new variable that contains the element of root.collection
+{{#EACH root.collection AS item}} <-- this creates a new variable that contains the element of root.collection
    {{item.prop.a.b}}
-{{/each}}
+{{/EACH}}
 ```
 
 
@@ -203,9 +205,9 @@ This example will output the numbers from 1-5 and then stops.
 
 **Example Repeat**
 ```
-{{#Repeat 10}} <-- this will print {{$index}} exactly 10 times
+{{#REPEAT 10}} <-- this will print {{$index}} exactly 10 times
     {{$index}},
-{{/each}}
+{{/REPEAT}}
 ```
 this example will output the number from 0-9.
 
@@ -242,9 +244,9 @@ If you use an alias that name is also existing in the current object and you wan
 Partials are reusable templates within your template. You must declare a Partial before you can use it.   
 **Example Partial**
 ```
-{{#declare NAME}}
+{{#DECLARE NAME}}
 Any Template {{code}} that will be executed in another scope
-{{/declare}}
+{{/DECLARE}}
 ```
 Within an partial you also have access to the `$recursion` variable that indicates the current depth of all nested partials.
 
@@ -255,28 +257,28 @@ You have two options in how to invoke a partial. `#import` and `#include`.
 The difference between `#import` and `#include` is that while `#include` does only accept a static name for its partial whoever it does validate whenever that partial does exist at parse-time. `#import` on the other hand does allow you to set the name dynamically by using an expression but does validate whenever a partial exists only at render-time.
 **Example Partial Include vs Import**
 ```
-{{#include PartialName}} <-- PartialName is evaluated at parse-time and cannot be changed from within the template
-{{#import 'PartialName'}} <-- the string 'PartialName' is evaluated at render-time
-{{#import Path.To.PartialName.Or.Variable}} <-- also valid as evaluated at render-time and can be dynamicly changed by using an variable for example
+{{#INCLUDE PartialName}} <-- PartialName is evaluated at parse-time and cannot be changed from within the template
+{{#IMPORT 'PartialName'}} <-- the string 'PartialName' is evaluated at render-time
+{{#IMPORT Path.To.PartialName.Or.Variable}} <-- also valid as evaluated at render-time and can be dynamicly changed by using an variable for example
 ```
 It is also possible to set the context the partial should be rendered in by utilizing the `#with` inline keyword
 
 **Example Partial Include vs Import**
 ```
-{{#import 'PartialName' #with context.data}} <-- the string 'PartialName' is evaluated at render-time
-{{#import Path.To.PartialName.Or.Variable #with context.data}} <-- also valid as evaluated at render-time and can be dynamicly changed by using an variable for example
-{{#import Path.To.PartialName.Or.Variable #with GetContextForPartialFormatter($name)}} <-- you also have access to the $name variable and could get dynmaic context for your partial
+{{#IMPORT 'PartialName' #with context.data}} <-- the string 'PartialName' is evaluated at render-time
+{{#IMPORT Path.To.PartialName.Or.Variable #with context.data}} <-- also valid as evaluated at render-time and can be dynamicly changed by using an variable for example
+{{#IMPORT Path.To.PartialName.Or.Variable #with GetContextForPartialFormatter($name)}} <-- you also have access to the $name variable and could get dynmaic context for your partial
 ```
 
 You can also declare templates that imports them self.
 
 **Example Hierarchical Partial** 
 ```
-{{#declare NAME}}
+{{#DECLARE NAME}}
 Any Template {{code}} that will be executed in another scope and includes
 itself
-   {{#import $name}}
-{{/declare}}
+   {{#IMPORT $name}}
+{{/DECLARE}}
 ```
 Note the usage of the special keyword `$name` that is available within any partial to access the string name of the currently executing partial.
 
@@ -284,13 +286,13 @@ You should always define a condition that stops the execution sometimes as the d
 
 **Example Hierarchical Partial with Condition** 
 ```
-{{#declare NAME}}
+{{#DECLARE NAME}}
 Any Template {{code}} that will be executed in another scope and includes
 itself and stops when a object is not present
-   {{#if child}}
-      {{#import $name #with child}}
-   {{/if}}
-{{/declare}}
+   {{#IF child}}
+      {{#IMPORT $name #with child}}
+   {{/IF}}
+{{/DECLARE}}
 ```
 # Variables
 Please see the dedicated Variables page: https://github.com/JPVenson/morestachio/wiki/Variables
@@ -314,11 +316,12 @@ This is a <{{name |-}}
 > text
 ```
 or both
-```
+```csharp
 This is a <
 {{-| name |-}} 
 > text:   
 ```
+will all output the same text without whitespaces.
 
 # Set Option   
 The keyword `#SET OPTION name = Expression` allows you to set ParseTime options. This kinds of tokens are not emited to the list of Tokens.

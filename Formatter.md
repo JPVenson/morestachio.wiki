@@ -20,7 +20,7 @@ dot
    : , (Seperator)
 
 ')'
-   : [path]
+   : path
 ```
 
 # Formatter Framework

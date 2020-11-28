@@ -5,7 +5,7 @@ There are two different kinds of variables: `#var` and `#let`.
 
 Example:
 `{{#var name = "test"}}`
-this will create the global variable name with the string value of "test".
+this will create the global variable `name` with the string value of "test".
 
 You can use the variable in any expression and Formatter.
 To overwrite a global variable just set it again.

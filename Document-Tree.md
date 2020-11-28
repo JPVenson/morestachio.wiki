@@ -95,8 +95,8 @@ _Example Json_
 ```javascript
 {
   "$type": "Morestachio.Document.Items.MorestachioDocument, Morestachio",
-  "ExpressionStart": "0:0",
-  "MorestachioVersion": "4.3.0.0",
+  "ExpressionStart": "-1:-1",
+  "MorestachioVersion": "4.3.2.419",
   "Children": [
     {
       "$type": "Morestachio.Document.Items.ContentDocumentItem, Morestachio",
@@ -125,7 +125,8 @@ _Example Json_
             ],
             "Formats": [],
             "FormatterName": "test",
-            "Location": "1:14"
+            "Location": "1:15",
+            "EndsWithDelimiter": false
           },
           {
             "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
@@ -145,12 +146,14 @@ _Example Json_
                   ],
                   "Formats": [],
                   "FormatterName": null,
-                  "Location": "1:36"
+                  "Location": "1:37",
+                  "EndsWithDelimiter": false
                 }
               }
             ],
             "FormatterName": "next",
-            "Location": "1:30"
+            "Location": "1:31",
+            "EndsWithDelimiter": false
           },
           {
             "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
@@ -175,14 +178,17 @@ _Example Json_
                   ],
                   "Formats": [],
                   "FormatterName": null,
-                  "Location": "1:42"
+                  "Location": "1:43",
+                  "EndsWithDelimiter": false
                 }
               }
             ],
             "FormatterName": "",
-            "Location": "1:40"
+            "Location": "1:41",
+            "EndsWithDelimiter": false
           }
-        ]
+        ],
+        "EndsWithDelimiter": false
       },
       "EscapeValue": true,
       "Children": []

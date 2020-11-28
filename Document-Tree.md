@@ -6,24 +6,25 @@ For an template of `I am <Text> {{Data.data.test().next(arg).(last)}}` Morestach
 
 _Example Xml_
 ```xml
-<MorestachioDocument MorestachioVersion="4.3.0.0">
+<?xml version="1.0"?>
+<MorestachioDocument MorestachioVersion="4.3.2.419">
   <Children>
     <ContentDocumentItem ExpressionStart="1:1">
       <Value xml:space="preserve">I am &lt;Text&gt; </Value>
     </ContentDocumentItem>
     <PathDocumentItem ExpressionStart="1:15" EscapeValue="True">
-      <ExpressionMultiPart Location="1:15">
-        <Expression Location="1:14">
+      <ExpressionMultiPart EndsWithDelimiter="False" Location="1:15">
+        <Expression Location="1:15">
           <Path>
             <DataPath>Data</DataPath>
             <DataPath>data</DataPath>
           </Path>
           <Format FormatterName="test" />
         </Expression>
-        <Expression Location="1:30">
+        <Expression Location="1:31">
           <Format FormatterName="next">
             <Argument Location="1:37">
-              <Expression Location="1:36">
+              <Expression Location="1:37">
                 <Path>
                   <DataPath>arg</DataPath>
                 </Path>
@@ -31,13 +32,13 @@ _Example Xml_
             </Argument>
           </Format>
         </Expression>
-        <Expression Location="1:40">
+        <Expression Location="1:41">
           <Path>
             <SelfAssignment />
           </Path>
           <Format FormatterName="">
             <Argument Location="1:43">
-              <Expression Location="1:42">
+              <Expression Location="1:43">
                 <Path>
                   <DataPath>last</DataPath>
                 </Path>

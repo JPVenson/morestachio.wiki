@@ -300,7 +300,7 @@ itself
 ```
 Note the usage of the special keyword `$name` that is available within any partial to access the string name of the currently executing partial.
 
-You should always define a condition that stops the execution sometimes as the default level (can be modified) of maximum depth is 255.
+You should always define a condition that stops the execution at some time as the default level (can be modified) of maximum depth is 255.
 
 **Example Hierarchical Partial with Condition** 
 ```

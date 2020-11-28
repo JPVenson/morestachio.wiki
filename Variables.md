@@ -11,6 +11,7 @@ You can use the variable in any expression and Formatter.
 To overwrite a global variable just set it again.
 Example:
 ```
+{{name}}              <- the string representation of the null value
 {{#var name = "test"}}
 {{name}}              <- test
 {{#var name = 123}}

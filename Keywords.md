@@ -315,6 +315,32 @@ itself and stops when a object is not present
 # Variables
 Please see the dedicated Variables page: https://github.com/JPVenson/morestachio/wiki/Variables
 
+# Comments
+You can comment a single tag by putting an exclamation mark at the first char like `This is {{!Not Printed}} nothing` or you can use block comments by using the `{{!}}` tag to start an block comment. To end a block comment you must write an {{/!}} tag. Comment blocks can be nested like this 
+```
+Text
+{{!}}
+Comment
+{{Anything that will not be printed}}
+{{ even invalid tags can be printed '"
+{{!}}
+This is a nested comment
+{{/!}}
+anything goes!
+{{/!}}
+```
+
+# Escaping Blocks
+If you want to print morestachio like text you have to enclose it with an escaping block like this:
+```
+Text
+{{Data.Path.Executed}}
+{{!?}}
+anything between these tags will be treated as content {{Even.Expressions}} {{#Or other Tags}}
+{{/!?}}
+```
+
+
 # Text Operations
 There are 3 Text operations that can modify static content
 - `#NL`  (NewLine)      Adds a linebreak at the position of the tag
@@ -322,7 +348,7 @@ There are 3 Text operations that can modify static content
 - `#TNLS`(TrimNewLines) Trims all following linebreak in the next content regardless of following Tags
 
 ## Whitespace control
-You can also use the `{{-|` prefix and the `|-}}` suffix to removes any whitespace and newlines ether before and/or after a keyword like:   
+You can also use the `{{-|` prefix and the `|-}}` suffix to removes any whitespace and one whitespace ether before and/or after a keyword like:   
 
 ```csharp
 This is a <       
@@ -337,9 +363,10 @@ or both
 ```csharp
 This is a <
 {{-| name |-}} 
-> text:   
+> text
 ```
-will all output the same text without whitespaces.
+will all output the same text without whitespaces as `this is a {{name}} text`.
+The pre/suffix `-|` and `|-` will only remove all whitespaces and the first Linebreak it will find. To remove all whitespaces and linebreaks before the first non whitespace char you must use `--|` and `|--` pre/suffix accordingly.
 
 # Set Option   
 The keyword `#SET OPTION name = Expression` allows you to set ParseTime options. This kinds of tokens are not emited to the list of Tokens.

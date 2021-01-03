@@ -348,8 +348,6 @@ List of possible Options:
 ------------
 | Name | Description | Example |
 | --- | --- | --- |
-| TokenPrefix | Changes the start of an Token from '{{' to an custom string | `#SET OPTION TokenPrefix = "<&"` |
-| TokenSuffix| Changes the end of an Token from '}}' to an custom string | `#SET OPTION TokenPrefix = "&>"` |
 | TrimLeading | WIP Removes all leading whitespace and newlines from every keyword following | `#SET OPTION TrimLeading = true` |
 | TrimTailing | WIP Removes all tailing whitespace and newlines from every keyword following | `#SET OPTION TrimTailing = true` |
 

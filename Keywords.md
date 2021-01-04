@@ -138,41 +138,44 @@ Value is neither Test nor Untest but {{.}}
 ```
 
 # Scopeing
-To change the scope of your current data you can use the `#` keyword. If you scope to a path in your data, it has the same effect as the `#if` keyword but also allows you to shorten certain very long paths.   
+To change the scope of your current data you can use the `#SCOPE` keyword. If you scope to a path in your data, it has the same effect as the `#if` keyword but also allows you to shorten certain very long paths.  
+
+> Deprication note:   
+> The {{#Path}} and {{^Path}} syntax for scoping is set to be deprecated in future versions. Please use the tags from the section below and migrate.
 
 **Example**
 ```
-{{#root.subA.subB}}
+{{#SCOPE root.subA.subB}}
    {{.}} <-This emits "yourself"
-{{/root.subA.subB}}
+{{/SCOPE}}
 ```
 while in a scope you can navigate up 1 or more levels with `../`   
 **Example**
 ```
-{{#root.subA.subB}}
+{{#SCOPE root.subA.subB}}
    {{../subB}}
-{{/root.subA.subB}}
+{{/SCOPE}}
 ```
 or go directly back to the root with `~`   
 **Example**
 ```
-{{#root.subA.subB}}
+{{#SCOPE root.subA.subB}}
    {{~root.subA}}
-{{/root.subA.subB}}
+{{/SCOPE}}
 ```
-apart from that the `#` keyword does also fit the need for an "if exists" statement. Any value that does not fit the `DefinitionOfFalse` will be rendered within a scope.
-If you want to render a scope if the DefinitionOfFalse does not match you can use the `^` keyword.   
+apart from that the `#SCOPE` keyword does also fit the need for an "if exists" statement. Any value that does not fit the `DefinitionOfFalse` will be rendered within a scope.
+If you want to render a scope if the DefinitionOfFalse does not match you can use the `^SCOPE` keyword.   
 **Example**
 ```
-{{^root.subA.subB}} <--this will only scope if the path `root.subA.subB` does _not_ match the DefinitionOfFalse
+{{^SCOPE root.subA.subB}} <--this will only scope if the path `root.subA.subB` does _not_ match the DefinitionOfFalse
    {{~root.subA}}
-{{/root.subA.subB}}
+{{/SCOPE}}
 ```
 
 Scopes can be aliased so that you only need to write the path once if you want to access the data.   
 **Example**
 ```
-{{#root.subA.subB AS sub}} <--this will scope to root.subA.subB if it matches the DefinitionOfFalse and put the value of it into "sub"
+{{#SCOPE root.subA.subB AS sub}} <--this will scope to root.subA.subB if it not matches the DefinitionOfFalse and put the value of it into "sub"
    {{sub.Data}} <--this and the next statement are the same
    {{Data}}
 {{/sub}} <--when using an alias it also can be used to close the block
@@ -251,8 +254,8 @@ You can declare an alias for both `#` and `#each` keywords. By using the alias y
 
 **Example Alias**
 ```
-{{#root.data AS rootInData}} {{rootInData.Property}} {{/rootInData}}
-{{#each root.data AS rootInData}} {{rootInData.Property}} {{/rootInData}}
+{{#SCOPE root.data AS rootInData}} {{rootInData.Property}} {{/rootInData}}
+{{#EACH root.data AS rootInData}} {{rootInData.Property}} {{/rootInData}}
 ```
 By suffixing the Path with "AS Name" you declare the Alias.
 

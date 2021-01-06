@@ -321,7 +321,7 @@ itself and stops when a object is not present
 Please see the dedicated Variables page: https://github.com/JPVenson/morestachio/wiki/Variables
 
 # Comments
-You can comment a single tag by putting an exclamation mark at the first char like `This is {{!Not Printed}} nothing` or you can use block comments by using the `{{!}}` tag to start an block comment. To end a block comment you must write an {{/!}} tag. Comment blocks can be nested like this 
+You can comment a single tag by putting an exclamation mark at the first char like `This is {{!Not Printed}} nothing` or you can use block comments by using the `{{!}}` tag to start an block comment. To end a block comment you must write an `{{/!}}` tag. Comment blocks can be nested like this 
 ```
 Text
 {{!}}
@@ -380,6 +380,8 @@ List of possible Options:
 ------------
 | Name | Description | Example |
 | --- | --- | --- |
-| TrimLeading | WIP Removes all leading whitespace and newlines from every keyword following | `#SET OPTION TrimLeading = true` |
-| TrimTailing | WIP Removes all tailing whitespace and newlines from every keyword following | `#SET OPTION TrimTailing = true` |
+| TrimLeading | Removes all leading whitespace and the first newlines from every keyword before every token | `#SET OPTION TrimLeading = true` |
+| TrimTailing | Removes all tailing whitespace and the first newlines from every keyword following | `#SET OPTION TrimTailing = true` |
+| TrimAllLeading | Removes all leading whitespace and newlines from every keyword before every token | `#SET OPTION TrimAllLeading = true` |
+| TrimAllTailing | Removes all tailing whitespace and newlines from every keyword following | `#SET OPTION TrimAllTailing = true` |
 

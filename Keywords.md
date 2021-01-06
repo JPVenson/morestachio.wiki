@@ -251,7 +251,7 @@ All special variables are prefixed with `$` to indicate an generated value:
 
 ## Alias
 
-You can declare an alias for both `#` and `#each` keywords. By using the alias you can both close the tag with the alias and use the alias as first element in any expression to access the value like this:   
+You can declare an alias for both `#SCOPE` and `#EACH` keywords. An Alias behaves like an `#LET` variable and is only set to the value for its children. when the Block is closed, the Alias cease to exist.   
 
 **Example Alias**
 ```
@@ -273,23 +273,24 @@ Any Template {{code}} that will be executed in another scope
 Within an partial you also have access to the `$recursion` variable that indicates the current depth of all nested partials.
 
 ### #Include and #Import
-You have two options in how to invoke a partial. `#import` and `#include`.
-`#include` should be seen as *obsolete* but will stay functional for now. You should opt to use the newer `#import` keyword.
+You have two options in how to invoke a partial. `#IMPORT` and `#INCLUDE`.
+`#INCLUDE` should be seen as *obsolete* but will stay functional for now. You should opt to use the newer `#IMPORT` keyword.
 
-The difference between `#import` and `#include` is that while `#include` does only accept a static name for its partial whoever it does validate whenever that partial does exist at parse-time. `#import` on the other hand does allow you to set the name dynamically by using an expression but does validate whenever a partial exists only at render-time.
+The difference between `#IMPORT` and `#INCLUDE` is that while `#INCLUDE` does only accept a static name for its partial whoever it does validate whenever that partial does exist at parse-time. `#IMPORT` on the other hand does allow you to set the name dynamically by using an expression but does validate whenever a partial exists only at render-time.   
+
 **Example Partial Include vs Import**
 ```
 {{#INCLUDE PartialName}} <-- PartialName is evaluated at parse-time and cannot be changed from within the template
 {{#IMPORT 'PartialName'}} <-- the string 'PartialName' is evaluated at render-time
 {{#IMPORT Path.To.PartialName.Or.Variable}} <-- also valid as evaluated at render-time and can be dynamicly changed by using an variable for example
 ```
-It is also possible to set the context the partial should be rendered in by utilizing the `#with` inline keyword
+It is also possible to set the context the partial should be rendered in by utilizing the `#WITH` inline keyword
 
 **Example Partial Include vs Import**
 ```
-{{#IMPORT 'PartialName' #with context.data}} <-- the string 'PartialName' is evaluated at render-time
-{{#IMPORT Path.To.PartialName.Or.Variable #with context.data}} <-- also valid as evaluated at render-time and can be dynamicly changed by using an variable for example
-{{#IMPORT Path.To.PartialName.Or.Variable #with GetContextForPartialFormatter($name)}} <-- you also have access to the $name variable and could get dynmaic context for your partial
+{{#IMPORT 'PartialName' #WITH context.data}} <-- the string 'PartialName' is evaluated at render-time
+{{#IMPORT Path.To.PartialName.Or.Variable #WITH context.data}} <-- also valid as evaluated at render-time and can be dynamicly changed by using an variable for example
+{{#IMPORT Path.To.PartialName.Or.Variable #WITH GetContextForPartialFormatter($name)}} <-- you also have access to the $name variable and could get dynmaic context for your partial
 ```
 
 You can also declare templates that imports them self.
@@ -312,7 +313,7 @@ You should always define a condition that stops the execution at some time as th
 Any Template {{code}} that will be executed in another scope and includes
 itself and stops when a object is not present
    {{#IF child}}
-      {{#IMPORT $name #with child}}
+      {{#IMPORT $name #WITH child}}
    {{/IF}}
 {{/DECLARE}}
 ```

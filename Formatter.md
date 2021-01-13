@@ -34,6 +34,7 @@ There are 3 different kinds of formatters you can declare:
 - Operator Formatter:
   - An formatter that does _not_ have an name but declares an `OperatorTypes`, must only have exactly two parameters and must declare the type of operator it is handling. Declared by `[MorestachioOperator]` (See https://github.com/JPVenson/morestachio/wiki/Formatter-Operators)
 
+> Starting with 4.3.3 morestachio also supports instance methods. The only difference is that instance formatters cannot have the [SourceObject] parameter
 
 You can add static methods directly by calling `ParserOptions.Formatters.AddFromType` on an static class   
 **Example**    

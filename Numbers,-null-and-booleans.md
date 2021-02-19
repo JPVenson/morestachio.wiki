@@ -73,3 +73,9 @@ You can define a boolean value by simply writing `{{true}}` or `{{false}}`. You 
 
 ## Null
 Just as the boolean type you can also express a Null value. You cannot call a formatter on null.
+If you attempt to print a null value, it will be substituted with the `ParserOptions.Null`. You can overwrite the `ParserOptions.Null` for your template by setting the `$null` variable like this:
+```
+{{not.existing.path}} <-- this will print ParserOptions.Null
+{{#var $null = "I AM NULL"}}
+{{not.existing.path}} <-- this will print whatever is set by $null
+```

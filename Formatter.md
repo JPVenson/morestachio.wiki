@@ -4,7 +4,7 @@ A Formatter is custom .net code that can be invoked from within the Template to 
 Formatters are managed by the `MorestachioFormatterService`. This class holds and executes all Formatters that are called via the `Path.To.Data.FormatAs()` syntax. The last part of the Path is seen as the name of the formatter that should be invoked, its just like a normal function you call from c# code.
 
 An Formatter call is build like this:
-
+![flowdiagram](https://i.imgur.com/JA2Qq5F.png)
 ```
 '(' (Optional)
    : path   

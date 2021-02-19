@@ -33,10 +33,11 @@ There are 3 different kinds of formatters you can declare:
   - An formatter with a name that can be called anywhere and does not check for an specific type, that as no, one or many other arguments and _can_ return another object. Declared by `[MorestachioGlobalFormatter]`
 - Operator Formatter:
   - An formatter that does _not_ have an name but declares an `OperatorTypes`, must only have exactly two parameters and must declare the type of operator it is handling. Declared by `[MorestachioOperator]` (See https://github.com/JPVenson/morestachio/wiki/Formatter-Operators)
+### Binding static methods
 
-> Starting with 4.3.3 morestachio also supports instance methods. The only difference is that instance formatters cannot have the [SourceObject] parameter
+You can add static methods from an external class by calling `ParserOptions.Formatters.AddFromType` on the type. 
+The `ParserOptions.Formatters.AddFromType` method relies on the presence of an attribute (see list above)
 
-You can add static methods directly by calling `ParserOptions.Formatters.AddFromType` on an static class   
 **Example**    
 ```csharp
 public static class StringFormatter
@@ -78,8 +79,14 @@ You can add the whole class's formatters by calling the `AddFromType` Extension 
 ```csharp
 ParserOptions.Formatters.AddFromType(typeof(StringFormatter));
 ```
-this function does only support static functions from that type. If you want to add an instance method you have to wrap the call into a `delegate` and call the `ParserOptions.Formatters.AddSingle(Delegate delegate, String name = null)` function.   
+this function does only support static functions from that type. If you want to add an delegate you can call `ParserOptions.Formatters.AddSingle(Delegate delegate, String name = null)` method or one of its overloads.   
 
+### Binding instance methods
+
+To allow the calling of an instance method you must also annotate the method on your class with an attribute but on instance methods only the `MorestachioFormatterAttribute` is supported. Instance methods cannot be global or operators. Then proceed by invoking `ParserOptions.Formatters.AddFromType` with your instance type.
+
+
+## Binding
 In difference to the single type single formatter usage of Morestachio lib, this syntax also supports Generic types and extended mapping of types to formatters. You must annotate the method with the `MorestachioFormatter` and define a name for it.   
 
 The Formatter Framework understands Generics for any parameter and for all kinds of formatters. Generic constraints are *not* supported nor are they checked.

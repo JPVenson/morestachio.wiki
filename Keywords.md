@@ -9,7 +9,8 @@ All Keywords are enclosed by `{{`Keyword`}}` and all Tag Keywords (single statem
 Some keywords take an expression. Expressions can be composed of an string and path or an number.
 
 # Path Syntax
-With the use of dots you can navigate down the tree of objects and print whatever is at that location.   
+With the use of dots you can navigate down the tree of objects and print whatever is at that location or call formatters and use operators. All text directly written between two `{{` and `}}` without an leading `#`, '^' or '/' is automatically considered an expression. See https://github.com/JPVenson/morestachio/wiki/Formatter for more information for expressions.
+   
 
 **Example**
 ```

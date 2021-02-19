@@ -6,20 +6,29 @@ Formatters are managed by the `MorestachioFormatterService`. This class holds an
 An Formatter call is build like this:
 
 ```
+'(' (Optional)
+   : path   
+   | string
+
+string
+   : dot (Optional)
+   | ')' (Optional)
+
 path
-   : property_name
    | dot
+   | ')'
 
 dot
-   : formatter_name
+   | path
+   | formatter_name
 
 '('
    : [argument_name] (Optional)
    : "string"|'string'
-   | expression
+   : expression
    : , (Seperator)
 
-')'
+')' (Optional)
    : path
 ```
 

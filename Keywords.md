@@ -66,40 +66,43 @@ if you want to omit something that does not match the `DefinitionOfFalse` you ca
 
 ### Else
 
-You can add an else block to any #If and ^If expression just by appending it the the next element   
+An else is a fallback block that will be executed when the if blocks expression does not evaluate to the DefinitionOfTrue
 **Example**
 ```
 {{#IF root.subA.subB}}
    {{root.subA.subB}} 
+   {{#ELSE}}
+      {{root.subA.subC}} 
+   {{/ELSE}}
 {{/IF}}
-There can be any CONTENT but no other expression
-{{#ELSE}}
-   {{root.subA.subC}} 
-{{/ELSE}}
 ```
-An else must be a direct neighbour to an if with the exception for content so that this is would be invalid:   
+An else must be a direct descendent to an if with the exception for content so that this is would be invalid:   
 
 **_Invalid_ Example**
 ```
 {{#IF root.subA.subB}}
    {{root.subA.subB}} 
+   {{#SCOPE root}}
+      {{#ELSE}} <-- INVALID as not directly descending the #if
+         {{root.subA.subC}} 
+      {{/ELSE}}
+   {{/SCOPE}}
 {{/IF}}
-There can be any CONTENT but no other expression
-{{root.Test}} <--This is not allowed!
-{{#ELSE}}
-   {{root.subA.subC}} 
-{{/ELSE}}
 ```
-You can also combine the If&Else together and just write `{{#ifelse}}`   
+You can also combine the Else & if together and just write `{{#ELSEIF expression}}`   
 
 **Example**
 ```
 {{#IF root.subA.subB}}
    {{root.subA.subB}} 
-{{#IFELSE}}
-   {{root.subA.subC}} 
-{{/ELSE}}
+   {{#ELSEIF root.subA.subC}}
+      {{root.subA.subC}} 
+   {{/ELSEIF}}
+{{/IF}}
 ```
+
+Please note that both `#ELSE` and `#ELSEIF` are optional in the `#IF` context. You can add multiple `#ELSEIF expression` but only one `#ELSE`
+
 # Switch Case,Default
 The `#switch` & `#case` keyword allows to create one or more branches that will be executed when a certain value or Expression equals one specific value
 

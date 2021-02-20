@@ -46,9 +46,12 @@ you should also overwrite the `SerializeBinaryCore(SerializationInfo info, Strea
 For xml support you can simply overwrite the `SerializeXml(XmlWriter writer)` and `DeSerializeXml(XmlReader reader)` methods. In the case of XML its worth noting that at the time of calling this methods, the xml element and its attributes are already written and after leaving your method the children of your DocumentItem will be written so do not close the parent tag at this point.
 
 Morestachio has some base classes that it uses for all DocumentItems:
-- `DocumentItemBase` handles most of the Serialization work for its Children(if present) and its Location
+- `DocumentItemBase` handles most of the Serialization work for the base properties like `Location`
+- `BlockDocumentItemBase` adds support for children to be added to a document item
 - `ExpressionDocumentItemBase` contains one `IMorestachioExpression` and handles its serialization (inherts from `DocumentItemBase`)
 - `ValueDocumentItemBase` contains one string property hand handles its serialization (inherts from `DocumentItemBase`)
+
+As an extra, you can implement the `IStringVisitor` interface. This allows your DocumentItem to be parsed by the `ToParsableStringDocumentVisitor`
 
 ### Example CompileLessDocumentItem
 
@@ -57,14 +60,28 @@ Morestachio has some base classes that it uses for all DocumentItems:
 ///		Wraps the dotless into an Document provider 
 /// </summary>
 [Serializable]
-public class CompileLessDocumentItem : DocumentItemBase, ToParsableStringDocumentVisitor.IStringVisitor
+public class CompileLessDocumentItem : BlockDocumentItemBase, ToParsableStringDocumentVisitor.IStringVisitor
 {
-	public CompileLessDocumentItem()
+	/// <summary>
+	///		Binary serialization ctor
+	/// </summary>
+	internal CompileLessDocumentItem() : base(CharacterLocation.Unknown, null)
+	{
+
+	}
+	
+	/// <summary>
+	/// 
+	/// </summary>
+	/// <param name="location"></param>
+	/// <param name="tagTokenOptions"></param>
+	public CompileLessDocumentItem(CharacterLocation location, IEnumerable<ITokenOption> tagTokenOptions) 
+		: base(location, tagTokenOptions)
 	{
 
 	}
 
-        /// <summary>
+	/// <summary>
 	///		Serialization Constructor
 	/// </summary>
 	/// <param name="info"></param>
@@ -75,6 +92,7 @@ public class CompileLessDocumentItem : DocumentItemBase, ToParsableStringDocumen
 
 	}
 
+	/// <inheritdoc />
 	public override async ItemExecutionPromise Render(IByteCounterStream outputStream, ContextObject context, ScopeData scopeData)
 	{
 		using (var tempStream = outputStream.GetSubStream())
@@ -89,9 +107,18 @@ public class CompileLessDocumentItem : DocumentItemBase, ToParsableStringDocumen
 		return Enumerable.Empty<DocumentItemExecution>();
 	}
 
+	/// <inheritdoc />
 	public override void Accept(IDocumentItemVisitor visitor)
 	{
 		visitor.Visit(this);
+	}
+
+	/// <inheritdoc />
+	public void Render(ToParsableStringDocumentVisitor visitor)
+	{
+		visitor.StringBuilder.Append("{{#LESS}}");
+		visitor.VisitChildren(this);
+		visitor.StringBuilder.Append("{{/LESS}}");
 	}
 }
 ```

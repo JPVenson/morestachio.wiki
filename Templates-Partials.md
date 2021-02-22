@@ -1,4 +1,4 @@
-#Template Partials
+# Template Partials
 
 You can define an block of Morestachio code with `{{#DECLARE name}} ... {{/DECLARE}}` and insert this code everywhere with `{{#Import Name}}`. You can ether use an string or an full Expression to import ether by using a static name like `{{#Import 'Name'}}` or use an expression `{{#Import data.Name}}`
 
@@ -20,7 +20,7 @@ The maximum level of recursion is limited and can be set by the `ParserOptions.P
 
 It is also possible to supply external templates as partials for your template or entirely provider your own, as partials can be managed by the `ParserOptions.PartialsStore`. This is optional and the property can also be null.
 
-### Import #With
+## Import #With
 
 The `#Import` tag also has an option for setting the context that should be used to render the partial with. By setting the _#WITH_ option you can supply an expression that will be used.
 Example
@@ -36,3 +36,34 @@ Example
    {{#IMPORT 'PartialName'}}
 {{/data.sub}}
 ```
+
+## File Backed Partial Store
+If you have seperated your partials into individual files, you can use the `FileSystemPartialStore`. It loads partials directly from a FileSystem.
+
+*Example File structure*
+```
+/youProgram.exe
+/templates/template.mdoc
+/templates/partials/header.mdoc <-- contents: HELLO HEADER
+/templates/partials/footer.mdoc <-- contents: HELLO FOOTER
+```
+*Example Setup*
+```csharp
+var options = new ParserOptions(template);
+options.PartialStore = new FileSystemPartialStore(directoryPath: "/templates", searchPattern: "*.mdoc", ignoreExtension: false, ignoreFileStructure: false)
+Parser.ParseWithOptions(options).CreateAnStringify();
+```
+*Example template.mdoc*
+```
+{{#IMPORT 'partials/header.mdoc'}} <-- if you have set the "ignoreExtension" parameter you can omit '.mdoc'. If you have set the "ignoreFileStructure" you can also omit the path 'partials/'
+hello world
+{{#IMPORT 'partials/footer.mdoc'}}
+```
+
+this will output:
+```
+Hello Header
+hello world
+Hello Footer
+```
+

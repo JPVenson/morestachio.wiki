@@ -110,35 +110,7 @@ All formatters support `async` & `await`. When using NetCore Version > 2.1 you c
 
 ## Formatter service injection
 
-The MorestachioFormatterService allows the injection of any user provided object into a formatter. To use this service injection you have to attribute an parameter with the `[ExternalDataAttribute]` like this:
-
-```csharp
-[MorestachioFormatter("Formatter", "")]
-public static string Formatter(object source, [ExternalData]ExternalDataService value2)
-{
-...
-}
-```
-
-And add you service to the `MorestachioFormatterService` via any overload of `MorestachioFormatterService.AddService`.
-
-Per default, following objects are available:
-
-- the Invoking instance of `IMorestachioFormatterService`
-- the ParserOptions
-- The current `MorestachioFormatterModel`
-
-## Formatters without name
-
-You can add formatters with `null` or simply with an empty name. To call such formatters on an complex path you can easily set an `.` in between the path and the `()` like this:
-```csharp
-{{Data.Path.To.Value.()}}
-```
-and to call an named formatter type the formatters name as part of the path
-
-```csharp
-{{Data.Path.To.Value.NameOfFormatter()}}
-```
+Please see https://github.com/JPVenson/morestachio/wiki/Services
 
 ## Formatter arguments
 

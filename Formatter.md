@@ -153,36 +153,48 @@ Morstachio understands the basic .net conversion like converting an string value
 
 To extend the global list of formatters just add your implementation of `IFormatterValueConverter` to the used MorestachioFormatterService. If you want to specify a formatter that should be always used for a certain argument, you can annotate the parameter with the `FormatterValueConverterAttribute`
 
-For Example, if you want to convert any object to an string for an certain parameter on a certain formatter, you will have to first, create a FormatterValueConverter to make this conversion like this:
-```csharp
-public class TestObjectObjectConverter : IFormatterValueConverter
-{
-	public bool CanConvert(object value, Type requestedType)
-	{
-		return requestedType == typeof(string) //this is the type of the Parameter
-		       && value is TestObject; //this is the value that we are trying to convert
-	}
+For Example, if you want to convert any object to an string for an certain parameter on a certain formatter, you will have to first, create a `IFormatterValueConverter` to make this conversion like this:   
 
+*Example Encoding Converter*
+```csharp
+/// <summary>
+///		Parses an string to an encoding object
+/// </summary>
+public class EncodingConverter : IFormatterValueConverter
+{
+	/// <inheritdoc />
+	public bool CanConvert(Type sourceType, Type requestedType)
+	{
+		return (sourceType == typeof(string) || sourceType == typeof(Encoding))
+		       && requestedType == typeof(Encoding);
+	}
+	
+	/// <inheritdoc />
 	public object Convert(object value, Type requestedType)
 	{
-		var testObject = value as TestObject;
-		return testObject.No.ToString();
+		if (value is Encoding)
+		{
+			return value;
+		}
+
+		return Encoding.GetEncoding(value.ToString());
 	}
 }
 ```
-This formatter will only convert an object of type `TestObject` and will then convert the value to `testObject`s `No` property.
-To use this Converter you can ether add it to the list of global Converters like this:
+This formatter can ether pass an encoding if both `sourceType` (the type of value from the Expression) and `requestedType` (the type of value present as the argument) are `Encoding` or if the `sourceType` is an string.
+
+To use this Converter you can ether add it to the list of global Converters to allow a general conversion of (`Encoding`, `string`) => `Encoding` like this:
 ```csharp
 var parserOptions = new ParserOptions(...);
-parserOptions.Formatters.ValueConverter.Add(new TestObjectObjectConverter());
+parserOptions.Formatters.ValueConverter.Add(new EncodingConverter());
 ```
    
 Or you can annotate a single parameter with the `FormatterValueConverterAttribute` to only declare a conversion for this single parameter.
 Example:
 ```csharp
 [MorestachioFormatter("FormatterName", "XXX")]
-public static int BlaBliBlub([FormatterValueConverter(typeof(TestObjectObjectConverter))]string value)
+public static int BlaBliBlub([FormatterValueConverter(typeof(EncodingConverter))]Encoding value)
 {
-	return value;
+	return value.CodePage;
 }
 ```

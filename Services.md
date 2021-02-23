@@ -39,7 +39,7 @@ So you can use those in your formatters. Note: all objects listed above are only
 
 ## Consume services in Formatters
 
-To get a service within a formatter you simply add an parameter to your function, matching the type and annotated with the `ExternalDataAttribute`.   
+To get a service within a formatter you simply add an parameter to your function, matching the type and annotated with the `ExternalDataAttribute`.      
 *Example ToString formatter*
 ```csharp
 [MorestachioFormatter("ToString", "Formats a value according to the structure set by the argument")]
@@ -55,7 +55,7 @@ this example shows the build-in ToString formatter. It is injected with the Pars
 
 Another use-case is the consumption of a service directly within your template. To access any explicitly added service, you can access the `$services` variable directly in your template and handle it the same as an object where all properties are named like the type the service has. 
 
-The example uses the optional Build-In `FileSystemService`
+The example uses the optional Build-In `FileSystemService`    
 *Example $service with FileSystemService*
 ```csharp
 var template = @"{{$services.FileSystemService.File.Create(FileName)}}";

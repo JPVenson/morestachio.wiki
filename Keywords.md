@@ -327,11 +327,34 @@ Please see the dedicated Variables page: https://github.com/JPVenson/morestachio
 # Isolation
 With the use of the `{{#ISOLATE options}} ... {{/ISOLATE}}` block you can create scopes that enforces specific isolation behavior.
 
-## `#VARIABLES`
-With the `#ISOLATE #VARIABLES` block all usages of `#VAR` and `#LET` do not overwrite any variable outside the scope
+## #VARIABLES
+With the `#ISOLATE #VARIABLES` block all usages of `#VAR` and `#LET` do not overwrite any variable outside the scope.
 
-## `#SCOPE expression`
+Example:
+```
+{{#VAR globalVariable = "test"}} <-- as #var declares a global variable it is never reset when used
+{{globalVariable}} <-- prints test
+{{#ISOLATE #VARIABLES}} <-- this enforces the same behavior onto #var as with #let in its children
+   {{#VAR globalVariable = "123"}}
+   {{globalVariable}} <-- prints 123
+{{/ISOLATE}}
+{{globalVariable}} <-- prints test
+```
+
+## #SCOPE expression
 When used, the `#ISOLATE #SCOPE expression` will scope its children to the expression but also cuts off the access to any other object so it acts as if `expression` is the root of the document
+
+
+Example:
+```
+{{#VAR $null = "NULL"}}
+{{root.User.Name}} <-- prints JohnDoe
+{{#ISOLATE #SCOPE root.User.Name}}
+   {{this}} <-- prints JohnDoe
+   {{~}} <-- prints JohnDoe
+   {{../Name}} <-- should go one level up and access Name but as we are isolated the current scope does not have a parent so prints NULL
+{{/ISOLATE}}
+```
 
 # Comments
 You can comment a single tag by putting an exclamation mark at the first char like `This is {{!Not Printed}} nothing` or you can use block comments by using the `{{!}}` tag to start an block comment. To end a block comment you must write an `{{/!}}` tag. Comment blocks can be nested like this 

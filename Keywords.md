@@ -324,6 +324,15 @@ itself and stops when a object is not present
 # Variables
 Please see the dedicated Variables page: https://github.com/JPVenson/morestachio/wiki/Variables
 
+# Isolation
+With the use of the `{{#ISOLATE options}} ... {{/ISOLATE}}` block you can create scopes that enforces specific isolation behavior.
+
+## `#VARIABLES`
+With the `#ISOLATE #VARIABLES` block all usages of `#VAR` and `#LET` do not overwrite any variable outside the scope
+
+## `#SCOPE expression`
+When used, the `#ISOLATE #SCOPE expression` will scope its children to the expression but also cuts off the access to any other object so it acts as if `expression` is the root of the document
+
 # Comments
 You can comment a single tag by putting an exclamation mark at the first char like `This is {{!Not Printed}} nothing` or you can use block comments by using the `{{!}}` tag to start an block comment. To end a block comment you must write an `{{/!}}` tag. Comment blocks can be nested like this 
 ```

@@ -7,6 +7,7 @@ If you want to try something out or are new to Morestachio, I would recommand yo
 
 # Where to Start?
 
+- [ParserOptions](https://github.com/JPVenson/morestachio/wiki/ParserOptions) All options you can supply to the `Parser.ParseWithOptions` method
 - [Keywords](https://github.com/JPVenson/morestachio/wiki/Keywords) provides an overlook of all build in Tags and Blocks you can use
 - [Formatter](https://github.com/JPVenson/morestachio/wiki/Formatter) displays the usage of the formatter syntax
    - [Predefined Formatters](https://github.com/JPVenson/morestachio/wiki/Predefined-Formatter) lists all formatters you can use directly

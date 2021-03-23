@@ -44,8 +44,8 @@ If you have seperated your partials into individual files, you can use the `File
 ```
 /youProgram.exe
 /templates/template.mdoc
-/templates/partials/header.mdoc <-- contents: HELLO HEADER
-/templates/partials/footer.mdoc <-- contents: HELLO FOOTER
+/templates/partials/header.mdoc <-- contents: HELLO HEADER FROM PARTIAL
+/templates/partials/footer.mdoc <-- contents: HELLO FOOTER FROM PARTIAL
 ```
 *Example Setup*
 ```csharp
@@ -62,8 +62,8 @@ hello world
 
 this will output:
 ```
-Hello Header
+HELLO HEADER FROM PARTIAL
 hello world
-Hello Footer
+HELLO FOOTER FROM PARTIAL
 ```
 

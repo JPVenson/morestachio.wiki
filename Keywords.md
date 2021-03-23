@@ -250,8 +250,25 @@ All special variables are prefixed with `$` to indicate an generated value:
 | `$odd` | Returns a boolean value that indicates that $index is and odd value |
 | `$even` | Returns a boolean value that indicates that $index is and even value |
 
-> Note that nevertheless you might have access to `$last` within an `#while` and `#do` loop but as the template cannot predict when the condition will possibly end this might never be true
+> Note that nevertheless you might have access to `$last` within an `#while` and `#do` loop but as the template cannot predict when the condition will possibly end this might never be true   
+** Example: **
+```
+{{#DO $index < 10}}
+   IsLast == {{$last}} <-- will always print false
+{{/DO}}
+```
+  
 > Note that the all special variables are only available on the scope they are created and you must ether be in the scope of the (e.g) `#EACH` or access the Alias it was set to.
+** Example: **
+```
+{{#EACH Data.List AS item}}
+   {{#SCOPE item.Name}}
+       {{$index}} <-- this is not guarantied to print the correct index.
+       {{item.$index}} <-- this is
+   {{/SCOPE}}
+{{/EACH}}
+```
+
 
 ## Alias
 

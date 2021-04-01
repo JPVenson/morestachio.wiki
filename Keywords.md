@@ -1,43 +1,35 @@
-## Keyword Structure
-All Keywords are enclosed by `{{`Keyword`}}` and all Tag Keywords (single statement keywords) start with `{{#Keyword`. If you write a block keywords (keywords spanning over multiple other keywords) you always have to close it with another statement that starts with `{{/Keyword` or the corresponding alias.
-
-> Note: Most keywords within Blocks are indented for the sake of readability. If you care about indentions that you can ether use the `-|` and `|-` suffix/prefix to get rid of all leading and tailing whitespaces before and after an keyword (see chapter "Whitespace control") or use the option `TrimTailing = true` or `TrimLeading = true` (see chapter "Set Option")
+# Keyword Structure
+All morestachio instructions are enclosed be a leading pair of `{{` and must end by a pair of `}}`. Morestachio has 4 different kinds of instructions.   
 
 > Note: All keywords are case-insensitive but I recommend writing keywords upper-cased to easily distingue them from other parts of your template   
 
-## Keywords with expressions
-Some keywords take an expression. Expressions can be composed of an string and path or an number.
+## Tags
+Tags are instructions in the Morestachio syntax. All Tags start with a hashtag `{{#`, followed by the keyword and end with `}}`. Most tags _can_ accept one or more arguments.   
 
-# Path Syntax
-With the use of dots you can navigate down the tree of objects and print whatever is at that location or call formatters and use operators. All text directly written between two `{{` and `}}` without an leading `#`, `^` or `/` is automatically considered an expression. See https://github.com/JPVenson/morestachio/wiki/Formatter for more information for expressions.
-   
+For example: `{{#INCLUDE nameExpression}}` is a tag as the `#INCLUDE` tag does not encase other children.
+## Blocks
+A block is two tags encasing content or other instructions. Special for block is that the closing tag always start with a slash `/` followed by the opening keyword.   
 
-**Example**
-```
-{{root.sub.sub.sub.sub.sub}}
-```
+For example: `{{#SCOPE dataExpression}} ... {{/SCOPE}}` is a Block with the `#SCOPE` keyword enclosing other instructions.
 
-by default, everything is HTML encoded that means if you print a string that is containing HTML chars like `<`, `>` or `&` they will be replaced. To change this behavior use the `ParserOptions.DisableContentEscaping` flag or if you want to print only particular paths without content escaping prefix them with an `&`.
+## Paths
+Paths are tags, that do not start with a hashtag `#`. They are used to print a expression into the output.   
 
-**Example**   
-```csharp
-ParserOptions.DisableContentEscaping = false;   
-```
+For example: `{{path.to.data}}` will evaluate the expression `path.to.data` and print whatever is at that location.   
+
+Morestachio has build-in HTML escaping so everything printed via the Path tag, is HTML escaped. If you want to print html code from an path, you have to either prefix your path with `&` to disable the html-escaping like this:
 ```
 {{root.HtmlCode}} <- Prints html code escaped
 {{&root.HtmlCode}} <- Prints html code as-is
-```   
-
-```csharp
-ParserOptions.DisableContentEscaping = true;   
 ```
-```
-{{root.HtmlCode}} <- Prints html code as-is
-{{&root.HtmlCode}} <- Prints html code as-is
-```
+or you can disable the HTML enencoding via the `ParserOptions.DisableContentEscaping`. If disabled everything is printed as-is.
 
+## Content
+Content is everything else that is not enclosed by `{{` `}}` and printed as-is.
 
-# If
+# Keywords
+
+## If - block
 To emit or omit parts of your template you can check if they are matching a `DefinitionOfFalse`. 
 The `DefaultDefinitionOfFalse` is currently as folloring:
 - value is not null
@@ -65,7 +57,7 @@ if you want to omit something that does not match the `DefinitionOfFalse` you ca
 {{/IF}}
 ```
 
-### Else
+## Else - block
 
 An else is a fallback block that will be executed when the if blocks expression does not evaluate to the DefinitionOfTrue
 **Example**
@@ -104,7 +96,7 @@ You can also combine the Else & if together and just write `{{#ELSEIF expression
 
 Please note that both `#ELSE` and `#ELSEIF` are optional in the `#IF` context. You can add multiple `#ELSEIF expression` but only one `#ELSE`
 
-# Switch Case,Default
+## Switch Case,Default - blocks
 The `#switch` & `#case` keyword allows to create one or more branches that will be executed when a certain value or Expression equals one specific value
 
 An `#switch` must always enclose all `#case` and `#default` keywords, if you use the `#case` or `#default` keyword outside an `#switch`, it will print only its children. All `#case` blocks will be checked from top to bottom and the first matching block will be executed.
@@ -141,7 +133,7 @@ Value is neither Test nor Untest but {{.}}
 {{/SWITCH}}
 ```
 
-# Scopeing
+## Scopeing - block
 To change the scope of your current data you can use the `#SCOPE` keyword. If you scope to a path in your data, it has the same effect as the `#if` keyword but also allows you to shorten certain very long paths.  
 
 > Deprication note:   
@@ -185,7 +177,7 @@ Scopes can be aliased so that you only need to write the path once if you want t
 {{/sub}} <--when using an alias it also can be used to close the block
 ```
 
-# Each / Every
+## Each / Every - blocks
 you can iterate collections with `{{#each path}}` or enumerate objects with `{{#each path.?}}`   
 **Example Each**
 ```
@@ -209,7 +201,7 @@ Both Each and Every can be aliased.
 ```
 
 
-# Do / While / Repeat
+## Do / While / Repeat - blocks
 There are both `Do`, `While` and `Repeat` loops in Morestachio. All accept an expression and `Do` & `While` will iterate their children as long as the expression does return `true` where `Repeat` will iterate a fix number of times.   
 
 **Example Do**
@@ -269,8 +261,7 @@ All special variables are prefixed with `$` to indicate an generated value:
 {{/EACH}}
 ```
 
-
-## Alias
+## Alias - parameter
 
 You can declare an alias for both `#SCOPE` and `#EACH` keywords. An Alias behaves like an `#LET` variable and is only set to the value for its children. when the Block is closed, the Alias cease to exist.   
 
@@ -283,7 +274,8 @@ By suffixing the Path with "AS Name" you declare the Alias.
 
 If you use an alias that name is also existing in the current object and you want do access the current object instead of the alias you can simply use the "." as first part of you expression.
 
-# Partials
+## Partials
+### Declare - block
 Partials are reusable templates within your template. You must declare a Partial before you can use it.   
 **Example Partial**
 ```
@@ -293,7 +285,7 @@ Any Template {{code}} that will be executed in another scope
 ```
 Within an partial you also have access to the `$recursion` variable that indicates the current depth of all nested partials.
 
-### #Include and #Import
+### #Include and #Import - tags
 You have two options in how to invoke a partial. `#IMPORT` and `#INCLUDE`.
 `#INCLUDE` should be seen as *obsolete* but will stay functional for now. You should opt to use the newer `#IMPORT` keyword.
 
@@ -338,13 +330,13 @@ itself and stops when a object is not present
    {{/IF}}
 {{/DECLARE}}
 ```
-# Variables
+## Variable - tags
 Please see the dedicated Variables page: https://github.com/JPVenson/morestachio/wiki/Variables
 
-# Isolation
+## Isolation - block
 With the use of the `{{#ISOLATE options}} ... {{/ISOLATE}}` block you can create scopes that enforces specific isolation behavior.
 
-## #VARIABLES
+### #VARIABLES - parameter
 With the `#ISOLATE #VARIABLES` block all usages of `#VAR` and `#LET` do not overwrite any variable outside the scope.
 
 Example:
@@ -358,7 +350,7 @@ Example:
 {{globalVariable}} <-- prints test
 ```
 
-## #SCOPE expression
+### #SCOPE expression
 When used, the `#ISOLATE #SCOPE expression` will scope its children to the expression but also cuts off the access to any other object so it acts as if `expression` is the root of the document
 
 
@@ -373,7 +365,7 @@ Example:
 {{/ISOLATE}}
 ```
 
-# Comments
+## Comment - block
 You can comment a single tag by putting an exclamation mark at the first char like `This is {{!Not Printed}} nothing` or you can use block comments by using the `{{!}}` tag to start an block comment. To end a block comment you must write an `{{/!}}` tag. Comment blocks can be nested like this 
 ```
 Text
@@ -388,7 +380,7 @@ anything goes!
 {{/!}}
 ```
 
-# Escaping Blocks
+## Escaping - block
 If you want to print morestachio like text you have to enclose it with an escaping block like this:
 ```
 Text
@@ -399,13 +391,13 @@ anything between these tags will be treated as content {{Even.Expressions}} {{#O
 ```
 
 
-# Text Operations
+## Text Operation - tag
 There are 3 Text operations that can modify static content
 - `#NL`  (NewLine)      Adds a linebreak at the position of the tag
 - `#TNL` (TrimNewLine)  Trims _one_ following linebreak in the next content regardless of following Tags
 - `#TNLS`(TrimNewLines) Trims all following linebreak in the next content regardless of following Tags
 
-## Whitespace control
+### Whitespace control - parameter
 You can also use the `{{-|` prefix and the `|-}}` suffix to removes any whitespace and one whitespace ether before and/or after a keyword like:   
 
 ```csharp
@@ -426,7 +418,7 @@ This is a <
 will all output the same text without whitespaces as `this is a {{name}} text`.
 The pre/suffix `-|` and `|-` will only remove all whitespaces and the first Linebreak it will find. To remove all whitespaces and linebreaks before the first non whitespace char you must use `--|` and `|--` pre/suffix accordingly.
 
-# Set Option   
+## Set Option - tag
 The keyword `#SET OPTION name = Expression` allows you to set ParseTime options. This kinds of tokens are not emited to the list of Tokens.
 List of possible Options:   
 

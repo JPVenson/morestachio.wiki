@@ -198,3 +198,60 @@ public static int BlaBliBlub([FormatterValueConverter(typeof(EncodingConverter))
 	return value.CodePage;
 }
 ```
+
+
+## Expression as Parameter
+Morestachio allows you to get the expression instead of the evaluated value by simply declaring your C# formatter argument of type `IMorestachioExpression`
+
+
+```csharp
+[Test]
+public async Task TestParserCanBindExpression()
+{
+	var template = @"Data: {{this.RenderExpression(123, data.value.test)}}";
+	var data = new
+	{
+		data = 777
+	};
+
+	var result = await ParserFixture.CreateAndParseWithOptions(template, data, _options, options =>
+	{
+		options.Formatters.AddFromType<BoundExpressionFormatter>();
+	});
+	Assert.That(result, Is.EqualTo(@"Data: 123|data.value.test"));
+}
+
+private class BoundExpressionFormatter
+{
+	[MorestachioFormatter("[MethodName]", "")]
+	public static string RenderExpression(object source, int constValue, IMorestachioExpression expression)
+	{
+		var visitor = new ToParsableStringExpressionVisitor();
+		expression.Accept(visitor);
+		return constValue + "|" + visitor.StringBuilder.ToString();
+	}
+}
+```
+
+As another special type, you can also use the `MorestachioTemplateExpression` type as an argument and allow your template to declare an inline function like this:
+
+```handlebars
+{{list.Fod(e => e.Value == true).Key}}
+```
+```csharp
+[MorestachioFormatter("Fod", "Selected the first item that matches the condition")]
+public static T FirstOrDefault<T>(IEnumerable<T> items, MorestachioTemplateExpression expression)
+{
+	return items.FirstOrDefault(expression.AsFunc<T, bool>());
+}
+```
+or
+```
+[MorestachioFormatter("Fod", "Selected the first item that matches the condition")]
+public static T FirstOrDefault<T>(IEnumerable<T> items, Func<T, bool> expression)
+{
+	return items.FirstOrDefault(expression);
+}
+```
+
+Beware that when using TemplateExpressions, type evaluation and delegate creation is done during Runtime and can result in exceptions thrown if the types do not match.

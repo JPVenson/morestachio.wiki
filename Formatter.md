@@ -246,7 +246,7 @@ public static T FirstOrDefault<T>(IEnumerable<T> items, MorestachioTemplateExpre
 }
 ```
 or
-```
+```csharp
 [MorestachioFormatter("Fod", "Selected the first item that matches the condition")]
 public static T FirstOrDefault<T>(IEnumerable<T> items, Func<T, bool> expression)
 {

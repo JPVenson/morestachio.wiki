@@ -245,13 +245,5 @@ public static T FirstOrDefault<T>(IEnumerable<T> items, MorestachioTemplateExpre
 	return items.FirstOrDefault(expression.AsFunc<T, bool>());
 }
 ```
-or
-```csharp
-[MorestachioFormatter("Fod", "Selected the first item that matches the condition")]
-public static T FirstOrDefault<T>(IEnumerable<T> items, Func<T, bool> expression)
-{
-	return items.FirstOrDefault(expression);
-}
-```
 
 Beware that when using TemplateExpressions, type evaluation and delegate creation is done during Runtime and can result in exceptions thrown if the types do not match.

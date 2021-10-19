@@ -247,3 +247,12 @@ public static T FirstOrDefault<T>(IEnumerable<T> items, MorestachioTemplateExpre
 ```
 
 Beware that when using TemplateExpressions, type evaluation and delegate creation is done during Runtime and can result in exceptions thrown if the types do not match.
+
+## Generics in Formatter
+A word on the use of Generics in formatters. Internally morestachio does not care about types in any way as property access is always evaluated on the specific present type in line with C# inheritance rules. But if you want to preserve your types for chained use of formatters the use of generics is a must have. For example the `IEnumerable<T>` interface, that relies on a generic parameter to be present.
+
+Generics in C# have one specific feature morestachio cannot comply with. That is return only generics. 
+In your normal C# code, the compiler is able to evaluate the type of a method based on ether your explicit declaration like `Enum.TryParse<EnumType>("A") => EnumType.A` or through evaluation of a parameter like `Enumerable.FirstOrDefault(listOfInt) => IEnumerable<int>`.
+Morestachio does not support any kind of generic declaration nor is it able to reliably evaluate the type of a parameter _before_ that parameter is evaluated. The first case is simply not supported and most likly will never be and the other case is a hen & egg problem where to invoke the method morestacho needs the value and to get the value morestachio needs needs to know how the value is supposed to be.
+
+In that case whenever a return only generic is detected and cannot be resolved, object is substituted in that generic. If logging is enabled a warning is printed.

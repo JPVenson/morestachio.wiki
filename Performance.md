@@ -18,6 +18,7 @@ Morestachio is tested with several variables.
 This chart should give you an expression for whats the morestachio parts take account in:
 ## Test Net6.0.0   
 > Run at 25.11.2021 00:00   
+
 | Variation     | Time/Run         | Runs | Model Depth | SubstitutionCount | Template Size(byte) | Token Match Time | TokenizingTime   | ParseTime        | RenderTime       | CompilerTime     | CompiledRenderTime | Total Time       |
 |---------------|------------------|------|-------------|-------------------|---------------------|------------------|------------------|------------------|------------------|------------------|--------------------|------------------|
 | Model Depth   | 00:00:00.0000787 | 5000 | 5           | 10                | 30000               | 00:00:00.1344127 | 00:00:00.3148412 | 00:00:00.0536716 | 00:00:00.0256854 | 00:00:00.0002386 | 00:00:00.0248935   | 00:00:00.5294973 | 
@@ -35,6 +36,7 @@ This chart should give you an expression for whats the morestachio parts take ac
 
 ## Test Net5.0.12   
 > Run at 25.11.2021 00:00   
+
 | Variation     | Time/Run         | Runs | Model Depth | SubstitutionCount | Template Size(byte) | Token Match Time | TokenizingTime   | ParseTime        | RenderTime       | CompilerTime     | CompiledRenderTime | Total Time       |
 |---------------|------------------|------|-------------|-------------------|---------------------|------------------|------------------|------------------|------------------|------------------|--------------------|------------------|
 | Model Depth   | 00:00:00.0000811 | 5000 | 5           | 10                | 30000               | 00:00:00.1376614 | 00:00:00.3264109 | 00:00:00.0537638 | 00:00:00.0263706 | 00:00:00.0004869 | 00:00:00.0194071   | 00:00:00.5450854 | 
@@ -52,6 +54,7 @@ This chart should give you an expression for whats the morestachio parts take ac
 # Net Framework 4.7.2:
 ## Test Net4.0.30319.42000   
 > Run at 25.11.2021 00:00   
+
 | Variation     | Time/Run         | Runs | Model Depth | SubstitutionCount | Template Size(byte) | Token Match Time | TokenizingTime   | ParseTime        | RenderTime       | CompilerTime     | CompiledRenderTime | Total Time       |
 |---------------|------------------|------|-------------|-------------------|---------------------|------------------|------------------|------------------|------------------|------------------|--------------------|------------------|
 | Model Depth   | 00:00:00.0000567 | 5000 | 5           | 10                | 30000               | 00:00:00.1469828 | 00:00:00.1943722 | 00:00:00.0706935 | 00:00:00.0190623 | 00:00:00.0002092 | 00:00:00.0161729   | 00:00:00.4317276 | 
@@ -68,6 +71,7 @@ This chart should give you an expression for whats the morestachio parts take ac
 
 ## Test Net3.1.21   
 > Run at 25.11.2021 00:00   
+
 | Variation     | Time/Run         | Runs | Model Depth | SubstitutionCount | Template Size(byte) | Token Match Time | TokenizingTime   | ParseTime        | RenderTime       | CompilerTime     | CompiledRenderTime | Total Time       |
 |---------------|------------------|------|-------------|-------------------|---------------------|------------------|------------------|------------------|------------------|------------------|--------------------|------------------|
 | Model Depth   | 00:00:00.0000772 | 5000 | 5           | 10                | 30000               | 00:00:00.1396385 | 00:00:00.3006407 | 00:00:00.0561197 | 00:00:00.0296392 | 00:00:00.0002496 | 00:00:00.0230508   | 00:00:00.5268914 | 

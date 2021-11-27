@@ -40,8 +40,20 @@ Example:
 Structure:   
 ```ts
 type CurrencyHandler {
+
+	/**
+	* The Default handler that contains all system wide known currencies
+	*/
 	DefaultHandler: CurrencyHandler,
+
+	/**
+	* The list of all known currencies
+	*/
 	Currencies: IDictionary<string, Currency>,
+
+	/**
+	* A list of known conversions for Currencies
+	*/
 	ConversionFactors: IEnumerable<CurrencyConversion>,
 
 	/**
@@ -50,19 +62,51 @@ type CurrencyHandler {
 	function Convert(one: Money, toCurrency: Currency): Money,
 }
 type Money {
+
+	/**
+	* The monetary value
+	*/
 	Value: Number,
+
+	/**
+	* The values currency
+	*/
 	Currency: Currency,
 }
 type Number {
+
+	/**
+	* Contains the numeric value
+	*/
 	Value: IConvertible,
 }
 type Currency {
+
+	/**
+	* The Symbol that represents the current currency
+	*/
 	DisplayValue: string,
+
+	/**
+	* The ISO4217 currency name
+	*/
 	IsoName: string,
 }
 type CurrencyConversion {
+
+	/**
+	* One part of currency
+	*/
 	FromCurrency: Currency,
+
+	/**
+	* One part of currency
+	*/
 	ToCurrency: Currency,
+
+	/**
+	* The factor of the conversion. Can be inverted to use in ToCurrency -> FromCurrency
+	*/
 	Factor: double,
 }
 
@@ -79,16 +123,52 @@ Example:
 Structure:   
 ```ts
 type WellKnownCurrencies {
+
+	/**
+	* Gets the US-Doller Currency type denoted in $
+	*/
 	USD: Currency,
+
+	/**
+	* Gets the European Currency type denoted in €
+	*/
 	EUR: Currency,
+
+	/**
+	* Gets the Russian Federations Currency type denoted in RUB
+	*/
 	RUB: Currency,
+
+	/**
+	* Gets the Indian Currency type denoted in ₹
+	*/
 	INR: Currency,
+
+	/**
+	* Gets the People's Republic of China Currency type denoted in ¥
+	*/
 	CNY: Currency,
+
+	/**
+	* Gets the Great British Currency type denoted in £
+	*/
 	GBP: Currency,
+
+	/**
+	* Gets the Japanese Currency type denoted in ￥
+	*/
 	JPY: Currency,
 }
 type Currency {
+
+	/**
+	* The Symbol that represents the current currency
+	*/
 	DisplayValue: string,
+
+	/**
+	* The ISO4217 currency name
+	*/
 	IsoName: string,
 }
 
@@ -105,10 +185,30 @@ Example:
 Structure:   
 ```ts
 type DateTimeConstant {
+
+	/**
+	* Gets a DateTime object that is set to the current date and time on this computer, expressed as the local time.
+	*/
 	Now: DateTime,
+
+	/**
+	* Gets the current date.
+	*/
 	Today: DateTime,
+
+	/**
+	* Gets a DateTime object that is set to the current date and time on this computer, expressed as the Coordinated Universal Time (UTC).
+	*/
 	UtcNow: DateTime,
+
+	/**
+	* Gets a DateTime object that is set to the current date and time on this computer, expressed as the local time.
+	*/
 	OffsetNow: DateTimeOffset,
+
+	/**
+	* Gets a DateTime object that is set to the current date and time on this computer, expressed as the Coordinated Universal Time (UTC).
+	*/
 	OffsetUtcNow: DateTimeOffset,
 }
 
@@ -125,12 +225,40 @@ Example:
 Structure:   
 ```ts
 type EncodingConstant {
+
+	/**
+	* Gets an encoding for the ASCII (7-bit) character set.
+	*/
 	ASCII: Encoding,
+
+	/**
+	* Gets an encoding for the UTF-16 format that uses the big endian byte order.
+	*/
 	BigEndianUnicode: Encoding,
+
+	/**
+	* Gets an encoding for the operating system's current ANSI code page.
+	*/
 	Default: Encoding,
+
+	/**
+	* Gets an encoding for the UTF-16 format using the little endian byte order.
+	*/
 	Unicode: Encoding,
+
+	/**
+	* Gets an encoding for the UTF-32 format using the little endian byte order.
+	*/
 	UTF32: Encoding,
+
+	/**
+	* Gets an encoding for the UTF-7 format.
+	*/
 	UTF7: Encoding,
+
+	/**
+	* Gets an encoding for the UTF-8 format.
+	*/
 	UTF8: Encoding,
 }
 type Encoding {

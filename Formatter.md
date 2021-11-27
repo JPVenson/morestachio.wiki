@@ -34,14 +34,14 @@ dot
 
 # Formatter Framework
 
-The Formatter Framework is build for mapping C# functions to be used within Morestachio. You can declare them by annotating an static method or function with one of the 3 `Attribute`s.  
+The Formatter Framework is build for mapping C# functions to be used within Morestachio. You can declare them by annotating an method or function with one of the 3 `Attribute`s.  
 There are 3 different kinds of formatters you can declare:
 - Standard Formatter:
-  - An formatter with a name that is called directly on an object (SourceObject), that as no, one or many arguments and _can_ return another object. Declared by `[MorestachioFormatter]`
+  - An formatter with a name that is called directly on an object (SourceObject), that as no, one or many arguments and _can_ return another object. Reminiscent of an c# Extension method but without the `this` keyword. Declared by `[MorestachioFormatter]`
 - Global Formatter:
-  - An formatter with a name that can be called anywhere and does not check for an specific type, that as no, one or many other arguments and _can_ return another object. Declared by `[MorestachioGlobalFormatter]`
+  - An formatter with a name that can be called anywhere and does not check for an specific type, that has none, one or many other arguments and _can_ return another object. Declared by `[MorestachioGlobalFormatter]`
 - Operator Formatter:
-  - An formatter that does _not_ have an name but declares an `OperatorTypes`, must only have exactly two parameters and must declare the type of operator it is handling. Declared by `[MorestachioOperator]` (See https://github.com/JPVenson/morestachio/wiki/Formatter-Operators)
+  - An formatter that does _not_ have an name but declares an `OperatorTypes`, can have one (unary operator) or two (binary operator) parameters and must declare the type of operator it is handling. Declared by `[MorestachioOperator]` (See https://github.com/JPVenson/morestachio/wiki/Formatter-Operators)
 ### Binding static methods
 
 You can add static methods from an external class by calling `ParserOptions.Formatters.AddFromType` on the type. 
@@ -53,6 +53,7 @@ public static class StringFormatter
 {
         /// <summary>
 	///	Example Formatter: "string".reverse()
+	///     For MorestachioFormatter the first argument represents the calling argument so this method can only be called on a value of type string
 	/// </summary>
 	/// <returns></returns>
 	[MorestachioFormatter("reverse", "XXX")]
@@ -72,7 +73,7 @@ public static class StringFormatter
 	}
 
 	/// <summary>
-	///	Example Operator: "test" + "test"
+	///	Example Binary Operator: "test" + "test"
 	/// </summary>
 	/// <param name="source"></param>
 	/// <param name="target"></param>
@@ -93,20 +94,56 @@ this function does only support static functions from that type. If you want to 
 ### Binding instance methods
 
 To allow the calling of an instance method you must also annotate the method on your class with an attribute but on instance methods only the `MorestachioFormatterAttribute` is supported. Instance methods cannot be global or operators. Then proceed by invoking `ParserOptions.Formatters.AddFromType` with your instance type.
-
+**Example**    
+```csharp
+public class MyDataType
+{
+        /// <summary>
+	///	Example Formatter: (MyDataType).GetTextFromMe()
+	///     This is an instance formatter and can only be called on an object of type MyDataType.
+	/// </summary>
+	/// <returns></returns>
+	[MorestachioFormatter("[MethodName]", "XXX")]
+	public string GetTextFromMe()
+	{
+		return "Hello World";
+	}
+}
+```
 
 ## Binding
 In difference to the single type single formatter usage of Morestachio lib, this syntax also supports Generic types and extended mapping of types to formatters. You must annotate the method with the `MorestachioFormatter` and define a name for it.   
 
 The Formatter Framework understands Generics for any parameter and for all kinds of formatters. Generic constraints are *not* supported nor are they checked.
+### Limitations
+As morestachio is a Weak typed language some of Csharps features that would require compile time type binding are not available or simply way to costly to implement. That includes Generic return types only. If you declare a Formatter that has an generic argument that is only represented in the return type, morestachio will always replace the generic type with `typeof(object)` as it cannot determine the real type.
+**Example**    
+```csharp
+public class MyDataType
+{
+	[MorestachioFormatter("[MethodName]", "XXX")]
+	public Ta A<Ta>() //Ta will always be object
+	{
+		return "Hello World";
+	}
+	[MorestachioFormatter("[MethodName]", "XXX")]
+	public Tb B<Tb>(Tb value) //Tb will always be of the correct given type
+	{
+		return value;
+	}
+}
+```
+In the example, the generic Argument `Ta` will always be object. The other generic argument Tb can be determinated and will be properly replaced.
+
 
 # Warning: MemoryLeaks ahead
 If you are using the `AddSingle(Delegate, String)` method to add an delegate that will access any other objects properties morestachio will hold a reference to that object as long as the parent `MorestachioFormatterService` exists. Be aware that this might causes event leaks (https://stackoverflow.com/questions/4526829/why-and-how-to-avoid-event-handler-memory-leaks)  
+There is nothing we can do as this is expected behavior from .net!
  
 
 ## Async/Await in formatter
 
-All formatters support `async` & `await`. When using NetCore Version > 2.1 you could also use `ValueTask`
+All formatters support `async` & `await`. When using NetStandard Version >= 2.1 you could also use `ValueTask`
 
 ## Formatter service injection
 
@@ -120,16 +157,14 @@ You can ether give an string or an expression as an argument to the Formatter.
 ```csharp
 {{Data.Path.To.Value.NameOfFormatter("i am a string value")}}
 ```
-Escaping formatter values
+### Escaping formatter values
 In general all formatter arguments are considered strings or references. You must escape every string with ether " or ' if you write something without escaping it, it will be considered an expression to a property. To escape the string keyword write " or '.
 
-### Example of escaping
-
+**Example** 
 ```csharp
 {{this.is.a.valid.formatter("a string, with a comma, and other {[]}{§$%& stuff. also a escaped \" and \\" and so on")}}
 ```
 
-Hint
 > When using a Formatter with an tilde operator (~) for formatting an root object take note that you cannot access the current scope. For example:
 
 ```csharp
@@ -143,7 +178,7 @@ Hint
 
 ### Expressions
 
-To include a other value of the Model in a formatter just use Path in the place of the parameter. Can be combined with `[Name]Path.To.Value`.
+To include another value of the Model in a formatter just use Path in the place of the parameter. Can be combined with named parameters `[Name]Path.To.Value`.
 
 You can also call Formatter within the expression and give them individual arguments that can also be ether a string or an expression.
 
@@ -199,6 +234,15 @@ public static int BlaBliBlub([FormatterValueConverter(typeof(EncodingConverter))
 }
 ```
 
+## Special Parameter types
+
+There are a few types you can declare your formatter with that have special support
+- `IMorestachioExpression` gets you the raw expression of your parameter instead of the value
+- `MorestachioTemplateExpression` gets you a lambda expression if declared in themplate
+- `params object[]` or `[RestParameter]object[]` like in c#, gets you all additional arguments of that function call after all other declared arguments are matched
+- `FormatterParameterList` gets you a list of all unmatched parameters with there declared parameter names like `[Name]"string"`
+- first parameter or `[SourceObject]` declares the source type for this formatter
+- `[ExternalData]` will be matched from `IMorestachioFormatterService.Services` instead from the template
 
 ## Expression as Parameter
 Morestachio allows you to get the expression instead of the evaluated value by simply declaring your C# formatter argument of type `IMorestachioExpression`

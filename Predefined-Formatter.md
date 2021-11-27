@@ -1,4 +1,4 @@
-Morestachio brings (275) predefined formatter, 
+Morestachio brings (298) predefined formatter, 
 (5) constants 
 and (7) services to build your template with most efficiency
 
@@ -42,12 +42,28 @@ Structure:
 type CurrencyHandler {
 	DefaultHandler: CurrencyHandler,
 	Currencies: IDictionary<string, Currency>,
-	ConversionFactors: HashSet<CurrencyConversion>,
+	ConversionFactors: IEnumerable<CurrencyConversion>,
 
 	/**
 	* Converts a money object using an currency and the current known conversion factors
 	*/
 	function Convert(one: Money, toCurrency: Currency): Money,
+}
+type Money {
+	Value: Number,
+	Currency: Currency,
+}
+type Number {
+	Value: IConvertible,
+}
+type Currency {
+	DisplayValue: string,
+	IsoName: string,
+}
+type CurrencyConversion {
+	FromCurrency: Currency,
+	ToCurrency: Currency,
+	Factor: double,
 }
 
 ```
@@ -92,6 +108,8 @@ type DateTimeConstant {
 	Now: DateTime,
 	Today: DateTime,
 	UtcNow: DateTime,
+	OffsetNow: DateTimeOffset,
+	OffsetUtcNow: DateTimeOffset,
 }
 
 ```
@@ -493,10 +511,11 @@ type IMorestachioFormatterService {
 	Constants: IDictionary<string, object>,
 	Services: ServiceCollection,
 	AllParametersAllDefaultValue: bool,
-	FormatterNameCompareMode: StringComparison,
-	ValueConverter: ICollection<IFormatterValueConverter>,
+	ValueConverter: IEnumerable<IFormatterValueConverter>,
 }
 type ServiceCollection {
+}
+type IFormatterValueConverter {
 }
 
 ```
@@ -540,6 +559,7 @@ Formatters are extensions for your data and can be invoked on the SourceObject w
 	- [`Formattable` functions](#ObjectFormatterFormattable)
 	- [`FormatType` function](#ObjectFormatterFormatType)
 	- [`Get` function](#ObjectFormatterGet)
+	- [`New` function](#ObjectFormatterNew)
 	- [`ToXml` function](#ObjectFormatterToXml)
 
 - [`Number` functions](#class-Number)
@@ -582,9 +602,28 @@ Formatters are extensions for your data and can be invoked on the SourceObject w
 
 - [`ListExtensions` functions](#class-ListExtensions)
 	- [`Add` function](#ListExtensionsAdd)
+	- [`Aggregate` functions](#ListExtensionsAggregate)
+	- [`All` function](#ListExtensionsAll)
+	- [`Any` function](#ListExtensionsAny)
+	- [`Count` function](#ListExtensionsCount)
+	- [`First` function](#ListExtensionsFirst)
+	- [`FirstOrDefault` function](#ListExtensionsFirstOrDefault)
+	- [`GroupBy` function](#ListExtensionsGroupBy)
 	- [`Insert` function](#ListExtensionsInsert)
+	- [`Last` function](#ListExtensionsLast)
+	- [`LastOrDefault` function](#ListExtensionsLastOrDefault)
+	- [`OrderBy` functions](#ListExtensionsOrderBy)
 	- [`Remove` function](#ListExtensionsRemove)
-	- [`RemoveAt` functions](#ListExtensionsRemoveAt)
+	- [`RemoveAt` function](#ListExtensionsRemoveAt)
+	- [`Select` function](#ListExtensionsSelect)
+	- [`SelectMany` function](#ListExtensionsSelectMany)
+	- [`Single` function](#ListExtensionsSingle)
+	- [`SingleOrDefault` functions](#ListExtensionsSingleOrDefault)
+	- [`SkipWhile` function](#ListExtensionsSkipWhile)
+	- [`TakeWhile` function](#ListExtensionsTakeWhile)
+	- [`ThenBy` functions](#ListExtensionsThenBy)
+	- [`ToList` function](#ListExtensionsToList)
+	- [`Where` function](#ListExtensionsWhere)
 	- [`With` function](#ListExtensionsWith)
 
 - [`TimeSpan` functions](#class-TimeSpanFormatter)
@@ -928,6 +967,20 @@ Arguments:
 Returns: `object`   
 Description:  
 > Gets a specific property from an object or IDictionary	   
+	
+
+
+
+	
+### ObjectFormatter.New
+Example: `new(FormatterParameterList values)`   
+FormatterName: `new`   
+Arguments:  
+- `[RestParameter]` `FormatterParameterList`: values     
+
+Returns: `object`   
+Description:  
+> Creates a new object from given parameters with names. Example: {{new([Name]"Test", [Age] 57, [Gender] Genders.Male)}}	   
 	
 
 
@@ -1552,6 +1605,125 @@ Description:
 
 
 	
+### ListExtensions.Aggregate
+Example: `(IEnumerable<T>).Aggregate(MorestachioTemplateExpression expression)`   
+FormatterName: `Aggregate`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `T`   
+Description:  
+> Counts all items that matches the predicate	   
+	
+
+
+
+	
+### ListExtensions.Aggregate
+Example: `(IEnumerable<T>).ToArray()`   
+FormatterName: `ToArray`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items     
+
+Returns: `T[]`   
+Description:  
+> Enumerates the list of items to a fixed size array	   
+	
+
+
+
+	
+### ListExtensions.All
+Example: `(IEnumerable<T>).All(MorestachioTemplateExpression expression)`   
+FormatterName: `All`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `bool`   
+Description:  
+> returns if All elements in the collection matches the condition	   
+	
+
+
+
+	
+### ListExtensions.Any
+Example: `(IEnumerable<T>).Any(MorestachioTemplateExpression expression)`   
+FormatterName: `Any`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `bool`   
+Description:  
+> returns if Any elements in the collection matches the condition	   
+	
+
+
+
+	
+### ListExtensions.Count
+Example: `(IEnumerable<T>).Count(MorestachioTemplateExpression expression)`   
+FormatterName: `Count`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `int`   
+Description:  
+> Counts all items that matches the predicate	   
+	
+
+
+
+	
+### ListExtensions.First
+Example: `(IEnumerable<T>).First(MorestachioTemplateExpression expression)`   
+FormatterName: `First`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `T`   
+Description:  
+> Selected the first item that matches the condition	   
+	
+
+
+
+	
+### ListExtensions.FirstOrDefault
+Example: `(IEnumerable<T>).FirstOrDefault(MorestachioTemplateExpression expression)`   
+FormatterName: `FirstOrDefault`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `T`   
+Description:  
+> Selected the first item that matches the condition	   
+	
+
+
+
+	
+### ListExtensions.GroupBy
+Example: `(IEnumerable<T>).GroupBy(MorestachioTemplateExpression expression)`   
+FormatterName: `GroupBy`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `IEnumerable<IGrouping<TE, T>>`   
+Description:  
+> Groups a list	   
+	
+
+
+
+	
 ### ListExtensions.Insert
 Example: `(IList<T>).Insert(int index, object[] toBeInserted)`   
 FormatterName: `Insert`   
@@ -1568,12 +1740,71 @@ Description:
 
 
 	
+### ListExtensions.Last
+Example: `(IEnumerable<T>).Last(MorestachioTemplateExpression expression)`   
+FormatterName: `Last`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `T`   
+Description:  
+> Gets the Last item in the list that matches the predicate	   
+	
+
+
+
+	
+### ListExtensions.LastOrDefault
+Example: `(IEnumerable<T>).Last(MorestachioTemplateExpression expression)`   
+FormatterName: `Last`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `T`   
+Description:  
+> Gets the Last item in the list that matches the predicate	   
+	
+
+
+
+	
+### ListExtensions.OrderBy
+Example: `(IEnumerable<T>).OrderBy(MorestachioTemplateExpression expression)`   
+FormatterName: `OrderBy`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `IEnumerable<T>`   
+Description:  
+> Orders the list descending	   
+	
+
+
+
+	
+### ListExtensions.OrderBy
+Example: `(IEnumerable<T>).OrderBy()`   
+FormatterName: `OrderBy`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items     
+
+Returns: `IEnumerable<T>`   
+Description:  
+> Orders the list descending	   
+	
+
+
+
+	
 ### ListExtensions.Remove
-Example: `(IList<T>).Remove(object[] toBeAdded)`   
+Example: `(IList<T>).Remove(object[] toBeRemoved)`   
 FormatterName: `Remove`   
 Arguments:  
 - `[SourceObject]` `IList<T>`: sourceCollection  
-- `[RestParameter]` `object[]`: toBeAdded     
+- `[RestParameter]` `object[]`: toBeRemoved     
 
 Returns: `IList<T>`   
 Description:  
@@ -1598,7 +1829,140 @@ Description:
 
 
 	
-### ListExtensions.RemoveAt
+### ListExtensions.Select
+Example: `(IEnumerable<T>).Select(MorestachioTemplateExpression expression)`   
+FormatterName: `Select`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `IEnumerable<TE>`   
+Description:  
+> Selects items from the collection based on the predicate	   
+	
+
+
+
+	
+### ListExtensions.SelectMany
+Example: `(IEnumerable<T>).SelectMany(MorestachioTemplateExpression expression)`   
+FormatterName: `SelectMany`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `IEnumerable<TE>`   
+Description:  
+> Selects a list of items from the collection based on the predicate and flattens them	   
+	
+
+
+
+	
+### ListExtensions.Single
+Example: `(IEnumerable<T>).Single(MorestachioTemplateExpression expression)`   
+FormatterName: `Single`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `T`   
+Description:  
+> Gets the only item in the list that matches the predicate	   
+	
+
+
+
+	
+### ListExtensions.SingleOrDefault
+Example: `(IEnumerable<T>).SingleOrDefault()`   
+FormatterName: `SingleOrDefault`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items     
+
+Returns: `T`   
+Description:  
+> Gets the only item in the list that matches the predicate	   
+	
+
+
+
+	
+### ListExtensions.SingleOrDefault
+Example: `(IEnumerable<T>).SingleOrDefault(MorestachioTemplateExpression expression)`   
+FormatterName: `SingleOrDefault`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `T`   
+Description:  
+> Gets the only item in the list that matches the predicate	   
+	
+
+
+
+	
+### ListExtensions.SkipWhile
+Example: `(IEnumerable<T>).SkipWhile(MorestachioTemplateExpression expression)`   
+FormatterName: `SkipWhile`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `IEnumerable<T>`   
+Description:  
+> Skips items from the collection as long as the predicate is true	   
+	
+
+
+
+	
+### ListExtensions.TakeWhile
+Example: `(IEnumerable<T>).TakeWhile(MorestachioTemplateExpression expression)`   
+FormatterName: `TakeWhile`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `IEnumerable<T>`   
+Description:  
+> Takes items from the collection as long as the predicate is true	   
+	
+
+
+
+	
+### ListExtensions.ThenBy
+Example: `(IOrderedEnumerable<T>).ThenBy()`   
+FormatterName: `ThenBy`   
+Arguments:  
+- `[SourceObject]` `IOrderedEnumerable<T>`: items     
+
+Returns: `IEnumerable<T>`   
+Description:  
+> Orders the list descending	   
+	
+
+
+
+	
+### ListExtensions.ThenBy
+Example: `(IOrderedEnumerable<T>).ThenBy(MorestachioTemplateExpression expression)`   
+FormatterName: `ThenBy`   
+Arguments:  
+- `[SourceObject]` `IOrderedEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `IEnumerable<T>`   
+Description:  
+> Orders the list descending	   
+	
+
+
+
+	
+### ListExtensions.ToList
 Example: `ToList(object[] items)`   
 FormatterName: `ToList`   
 Arguments:  
@@ -1607,6 +1971,21 @@ Arguments:
 Returns: `IList<T>`   
 Description:  
 > Gets any number of elements and returns a new list containing those elements	   
+	
+
+
+
+	
+### ListExtensions.Where
+Example: `(IEnumerable<T>).Where(MorestachioTemplateExpression expression)`   
+FormatterName: `Where`   
+Arguments:  
+- `[SourceObject]` `IEnumerable<T>`: items  
+- `MorestachioTemplateExpression`: expression     
+
+Returns: `IEnumerable<T>`   
+Description:  
+> Filteres the collection based on the predicate	   
 	
 
 

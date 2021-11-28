@@ -177,32 +177,47 @@ Scopes can be aliased so that you only need to write the path once if you want t
 {{/sub}} <--when using an alias it also can be used to close the block
 ```
 
-## Each / Every - blocks
-you can iterate collections with `{{#each path}}` or enumerate objects with `{{#each path.?}}`   
+## Each / Foreach / Every - blocks
+you can iterate collections with `{{#EACH path}}` or `{{#FOREACH variableName IN path}}` and enumerate objects with `{{#EACH path.?}}`  
+The difference between `#EACH` and `#FOREACH` is that `#EACH` will scope to the item in any case while `#FOREACH` does not scope but the `#FOREACH` syntax requires you to declare a variable.
+
 **Example Each**
 ```
 {{#EACH root.collection}}
    {{prop.a.b}}
 {{/EACH}}
 ```
+
+**Example ForEach**
+```
+{{#FOREACH item IN root.collection}}
+   {{item.prop.a.b}}
+{{/FOREACH}}
+```
+
 **Example Every**
 ```
 {{#EACH root.object.?}}
    {{Key}} <-Emits the name/key of the property or Key of IDictionary<string,object> respectively
    {{Value}} <-Emits the value of the property or item in a Dictionary
 {{/EACH}}
+//or you can use FOREACH
+{{#FOREACH item IN root.object.?}}
+   {{item.Key}} <-Emits the name/key of the property or Key of IDictionary<string,object> respectively
+   {{item.Value}} <-Emits the value of the property or item in a Dictionary
+{{/FOREACH}}
 ```
-Both Each and Every can be aliased.   
+Both `#Each` and `Every` _can_ be aliased and `#FOREACH` must declare an alias.   
 **Example Each**
 ```
-{{#EACH root.collection AS item}} <-- this creates a new variable that contains the element of root.collection
+{{#EACH root.collection AS item}} <-- this creates a new variable that contains the element of root.collection and is essentailly the same as {{#FOREACH item IN root.Collection}}
    {{item.prop.a.b}}
 {{/EACH}}
 ```
 
 
 ## Do / While / Repeat - blocks
-There are both `Do`, `While` and `Repeat` loops in Morestachio. All accept an expression and `Do` & `While` will iterate their children as long as the expression does return `true` where `Repeat` will iterate a fix number of times.   
+There are `Do`, `While` and `Repeat` loops in Morestachio. All accept an expression and `Do` & `While` will iterate their children as long as the expression does return `true` where `Repeat` will iterate a fix number of times.   
 
 **Example Do**
 ```

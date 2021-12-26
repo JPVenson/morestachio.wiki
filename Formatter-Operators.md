@@ -20,4 +20,4 @@ To encase certain operators you can also use brackets in your expressions like t
   - Call Self with BCVal -> SelfVal
 - AVal + SelfVal
 
-> The current parsing of operators is lazy. That means that chained operators might not in all cases be correctly evaluated. A expression like `e > 5 && e < 8` will be falsely parsed as `(e > 5 && e) < 8`. Please see #20
+> The current parsing of operators is lazy. That means that chained operators might not in all cases be correctly evaluated. A expression like `e > 5 && e < 8` will be falsely parsed as `((e > 5) && e) < 8`. Please see #20

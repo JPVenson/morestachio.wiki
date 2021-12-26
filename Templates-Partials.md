@@ -32,9 +32,9 @@ Example
 {{/DECLARE}}
 {{#IMPORT 'PartialName' #WITH data.sub}} <-- this sets the contect of the partial to data.sub. this is essentially the same as writing:
 
-{{#data.sub}}
+{{#SCOPE data.sub}}
    {{#IMPORT 'PartialName'}}
-{{/data.sub}}
+{{/SCOPE}}
 ```
 
 ## File Backed Partial Store

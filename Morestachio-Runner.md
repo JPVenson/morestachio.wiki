@@ -12,7 +12,7 @@ You can invoke the assembly by using following arguments:
 
 
 ### Optional Arguments:
-- `--build-log` If set a log of everything written to the console will be saved at the location and the console will never break to obtain user input
+- `--build-log` If set a log of everything written to the console will be saved at the location and the console will never stop to request user input
 
 ### --source-type NetFunction
 if you set the source type to `NetFunction` you also have to set the following arguments:

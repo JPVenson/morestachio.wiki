@@ -6,7 +6,7 @@ You can invoke the assembly by using following arguments:
 - `--source-type ` must by one of:
   - `Json` will expect the `--source-data` argument to be a file path to an json document that can be parsed
   - `Xml` (Unsupported)
-  - `NetFunction` requires the presents of `--source-data-net-type`, `--source-data-net-function` to load an assembly from `--source-data` and search for an type `--source-data-net-type` and then executes a `public static object ANYNAME()` declared with `--source-data-net-function`
+  - `NetFunction` requires the presence of `--source-data-net-type`, `--source-data-net-function` to load an assembly from `--source-data` and search for an type `--source-data-net-type` and then executes a `public static object ANYNAME()` declared with `--source-data-net-function`
 - `--source-data` The Data string related to the `--source-type`. Should in general be an path to a file on disk
 - `--target-path` The full path including the filename where the result should be stored
 

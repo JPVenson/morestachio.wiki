@@ -1,0 +1,1 @@
+Morestachio offers native support for Json related types from a Newtonesoft.Json package.

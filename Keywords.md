@@ -4,7 +4,7 @@ All morestachio instructions are enclosed by a leading pair of `{{` and must end
 > Note: All keywords are case-insensitive but I recommend writing keywords upper-cased to easily distingue them from other parts of your template   
 
 ## Tags
-Tags are instructions in the Morestachio syntax. All Tags start with a hashtag `{{#`, followed by the keyword and end with `}}`. Most tags _can_ accept one or more arguments.   
+Tags are instructions in the Morestachio syntax. All Tags start with a hashtag `{{#` or an Circumflex accent `{{^`, followed by the keyword and end with `}}`. Most tags _can_ accept one or more arguments.   
 
 For example: `{{#INCLUDE nameExpression}}` is a tag as the `#INCLUDE` tag does not encase other children.
 ## Blocks

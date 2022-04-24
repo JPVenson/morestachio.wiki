@@ -1,5 +1,5 @@
 # Keyword Structure
-All morestachio instructions are enclosed be a leading pair of `{{` and must end by a pair of `}}`. Morestachio has 4 different kinds of instructions.   
+All morestachio instructions are enclosed by a leading pair of `{{` and must end by a pair of `}}`. Morestachio has 4 different kinds of instructions.   
 
 > Note: All keywords are case-insensitive but I recommend writing keywords upper-cased to easily distingue them from other parts of your template   
 

@@ -8,9 +8,9 @@ You can ether create a blank document and put that into the parser or use an exi
 Example Modifying Template:
 ```csharp
 //We want to create an template and replace the content inside the if 
-var existingTemplate = new ParserOptions(
-	@"{{test}}Hello {{#if test}}mr bombastic{{/if}}");
-var documentInfo = Parser.ParseWithOptions(existingTemplate);
+var documentInfo = await ParserOptionsBuilder.New()
+    .WithTemplate(@"{{test}}Hello {{#if test}}mr bombastic{{/if}}")
+    .BuildAndParseAsync();
 var fluentApi = documentInfo.Fluent();
 //We are searching for the if expression
 fluentApi.FindNext<IfExpressionScopeDocumentItem>()

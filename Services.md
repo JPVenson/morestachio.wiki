@@ -2,7 +2,7 @@ With the use of the `IMorestachioFormatterService` you can inject services into 
 
 ## Service in Formatter
 
-To prepare an object to be used as a service, you have to add it the `IMorestachioFormatterService` via `ParserOptions.Formatters.AddService(service)`. The `IMorestachioFormatterService` implements the `IServiceProvider` interface and you add services directly via one of the following methods:
+To prepare an object to be used as a service, you have to add it the `IMorestachioFormatterService` via `ParserOptionsBuilder.New().WithService(service)`. The `IMorestachioFormatterService` implements the `IServiceProvider` interface and you add services directly via one of the following methods:
 
 ```csharp
 public interface IMorestachioFormatterService : IServiceProvider, ISealed
@@ -58,7 +58,6 @@ Another use-case is the consumption of a service directly within your template. 
 The example uses the optional Build-In `FileSystemService`    
 *Example $service with FileSystemService*
 ```csharp
-var template = @"{{$services.FileSystemService.File.Create(FileName)}}";
-var options = new ParserOptions(template);
-options.RegisterFileSystem(() => new FileSystemService(tempDirectory));
+var template = @"{{$services.FileSystem.File.Create(FileName)}}";
+var options = await ParserOptionsBuilder.New().WithTemplate(template).WithFileSystem(() => new FileSystemService(tempDirectory)).BuildAndParseAsync();
 ```

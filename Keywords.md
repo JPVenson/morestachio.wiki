@@ -22,7 +22,7 @@ Morestachio has build-in HTML escaping so everything printed via the Path tag, i
 {{root.HtmlCode}} <- Prints html code escaped
 {{&root.HtmlCode}} <- Prints html code as-is
 ```
-or you can disable the HTML enencoding via the `ParserOptions.DisableContentEscaping`. If disabled everything is printed as-is.
+or you can disable the HTML enencoding via the `ParserOptionsBuilder.WithDisableContentEscaping(bool)`. If disabled everything is printed as-is.
 
 ## Content
 Content is everything else that is not enclosed by `{{` `}}` and printed as-is.

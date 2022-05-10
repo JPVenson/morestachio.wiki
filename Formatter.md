@@ -44,8 +44,8 @@ There are 3 different kinds of formatters you can declare:
   - An formatter that does _not_ have an name but declares an `OperatorTypes`, can have one (unary operator) or two (binary operator) parameters and must declare the type of operator it is handling. Declared by `[MorestachioOperator]` (See https://github.com/JPVenson/morestachio/wiki/Formatter-Operators)
 ### Binding static methods
 
-You can add static methods from an external class by calling `ParserOptions.Formatters.AddFromType` on the type. 
-The `ParserOptions.Formatters.AddFromType` method relies on the presence of an attribute (see list above)
+You can add static methods from an external class by calling `ParserOptionsBuilder.WithFormatters<T>` or `ParserOptionsBuilder.WithFormatters(Type)` on the type. 
+The `ParserOptionsBuilder.WithFormatters` method relies on the presence of an attribute (see list above)
 
 **Example**    
 ```csharp
@@ -85,15 +85,17 @@ public static class StringFormatter
 	}
 }
 ```
-You can add the whole class's formatters by calling the `AddFromType` Extension method from your ParserOptions like this:
+You can add the whole class's formatters by calling the `WithFormatters` Extension method from your `ParserOptionsBuilder` like this:
 ```csharp
-ParserOptions.Formatters.AddFromType(typeof(StringFormatter));
+ParserOptionsBuilder.New()
+    .WithTemplate(...)
+    .WithFormatters(typeof(StringFormatter));
 ```
-this function does only support static functions from that type. If you want to add an delegate you can call `ParserOptions.Formatters.AddSingle(Delegate delegate, String name = null)` method or one of its overloads.   
+this function does only support static functions from that type. If you want to add an delegate you can call `ParserOptionsBuilder.WithFormatter(Delegate  delegate, String name = null)` method or one of its overloads. _take not that this is WithFormatter Singular instead of WithFormatters plural_.   
 
 ### Binding instance methods
 
-To allow the calling of an instance method you must also annotate the method on your class with an attribute but on instance methods only the `MorestachioFormatterAttribute` is supported. Instance methods cannot be global or operators. Then proceed by invoking `ParserOptions.Formatters.AddFromType` with your instance type.
+To allow the calling of an instance method you must also annotate the method on your class with an attribute but on instance methods only the `MorestachioFormatterAttribute` is supported. Instance methods cannot be global or operators. Then proceed by invoking `ParserOptionsBuilder.WithFormatters` with your instance type.
 **Example**    
 ```csharp
 public class MyDataType
@@ -137,7 +139,7 @@ In the example, the generic Argument `Ta` will always be object. The other gener
 
 
 # Warning: MemoryLeaks ahead
-If you are using the `AddSingle(Delegate, String)` method to add an delegate that will access any other objects properties morestachio will hold a reference to that object as long as the parent `MorestachioFormatterService` exists. Be aware that this might causes event leaks (https://stackoverflow.com/questions/4526829/why-and-how-to-avoid-event-handler-memory-leaks)  
+If you are using the `ParserOptionsBuilder.WithFormatter(Delegate, String)` method to add an delegate that will access any other objects properties morestachio will hold a reference to that object as long as the parent `MorestachioFormatterService` exists. Be aware that this might causes event leaks (https://stackoverflow.com/questions/4526829/why-and-how-to-avoid-event-handler-memory-leaks)  
 There is nothing we can do as this is expected behavior from .net!
  
 
@@ -220,8 +222,9 @@ This formatter can ether pass an encoding if both `sourceType` (the type of valu
 
 To use this Converter you can ether add it to the list of global Converters to allow a general conversion of (`Encoding`, `string`) => `Encoding` like this:
 ```csharp
-var parserOptions = new ParserOptions(...);
-parserOptions.Formatters.ValueConverter.Add(new EncodingConverter());
+ParserOptionsBuilder.New()
+    .WithTemplate(...)
+    .WithValueConverter(new EncodingConverter());
 ```
    
 Or you can annotate a single parameter with the `FormatterValueConverterAttribute` to only declare a conversion for this single parameter.
@@ -258,9 +261,9 @@ public async Task TestParserCanBindExpression()
 		data = 777
 	};
 
-	var result = await ParserFixture.CreateAndParseWithOptions(template, data, _options, options =>
+	var result = await ParserFixture.CreateAndParseWithOptions(template, data, _options, builder =>
 	{
-		options.Formatters.AddFromType<BoundExpressionFormatter>();
+		return builder.WithFormatters<BoundExpressionFormatter>();
 	});
 	Assert.That(result, Is.EqualTo(@"Data: 123|data.value.test"));
 }

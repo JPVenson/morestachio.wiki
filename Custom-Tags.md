@@ -153,4 +153,5 @@ and add the corresponding PropertyGroups to your csproj:
   </PropertyGroup>
 ```
 
-
+# Enable usage
+To enable parsing of your custom document you must add them to the `ParserOptionsBuilder` you are using to parse your template by calling `ParserOptionsBuilder.AddCustomDocument(new MyCustomDocumentItemProvider())`

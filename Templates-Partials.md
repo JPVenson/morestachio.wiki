@@ -16,9 +16,9 @@ Example:
 {{#IMPORT 'PartialName'}}
 ```
 
-The maximum level of recursion is limited and can be set by the `ParserOptions.PartialStackSize` (Default is 255). Do control what happens when the limit is reached you can choose to ether throw an exception or just stop the nested execution and continue with the next element in order. This is set by `ParserOptions.StackOverflowBehavior` (Default is `PartialStackOverflowBehavior.FailWithException`).
+The maximum level of recursion is limited and can be set by the `ParserOptionsBuilder.WithPartialStackSize(uint)` (Default is 255). Do control what happens when the limit is reached you can choose to ether throw an exception or just stop the nested execution and continue with the next element in order. This is set by `ParserOptionsBuilder.WithStackOverflowBehavior()` (Default is `PartialStackOverflowBehavior.FailWithException`).
 
-It is also possible to supply external templates as partials for your template or entirely provider your own, as partials can be managed by the `ParserOptions.PartialsStore`. This is optional and the property can also be null.
+It is also possible to supply external templates as partials for your template or entirely provider your own, as partials can be managed by the `ParserOptionsBuilder.WithPartialsStore`. This is optional and the property can also be null.
 
 ## Import #With
 
@@ -49,9 +49,12 @@ If you have seperated your partials into individual files, you can use the `File
 ```
 *Example Setup*
 ```csharp
-var options = new ParserOptions(template);
-options.PartialStore = new FileSystemPartialStore(directoryPath: "/templates", searchPattern: "*.mdoc", ignoreExtension: false, ignoreFileStructure: false)
-Parser.ParseWithOptions(options).CreateAnStringify();
+var document = await ParserOptionsBuilder
+    .New()
+    .WithTemplate(template)
+    .WithFileSystemPartialStore(directoryPath: "/templates", searchPattern: "*.mdoc", ignoreExtension: false, ignoreFileStructure: false)
+    .ParseAndBuildAsync();
+await document.CreateAnStringifyAsync();
 ```
 *Example template.mdoc*
 ```

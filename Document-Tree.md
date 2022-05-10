@@ -1,4 +1,4 @@
-Morestachios Parser creates an Document-Tree for your Template. It can be serialized and can be reused so you only have to parse a Template once. The Document-Tree is stored inside the `Document` Property of the `MorestachioDocumentInfo` you obtain by calling `Parser.ParseWithOptions(ParserOptions parsingOptions)`.
+Morestachios Parser creates an Document-Tree for your Template. It can be serialized and can be reused so you only have to parse a Template once. The Document-Tree is stored inside the `Document` Property of the `MorestachioDocumentInfo` you obtain by calling `Parser.ParseWithOptions(ParserOptionsBuilder.New()....Build()).Document` or via the extension method `ParserOptionsBuilder.New()....BuildAndParse().Document`.
 
 ### Xml
 
@@ -82,7 +82,7 @@ public IDocumentItem DeSerializeXmlToText(string xmltext)
 public void TestDocumentIsXmlSerilizable()
 {
 	var template = "I am <Text> {{Data.data('test')}}";
-	var morestachioDocumentInfo = Parser.ParseWithOptions(new ParserOptions(template));
+	var morestachioDocumentInfo = ParserOptionsBuilder.New().WithTemplate(template).BuildAndParse();
 	var text = SerializeXmlToText(morestachioDocumentInfo.Document);
 	var deserialized = DeSerializeXmlToText(text);
 }

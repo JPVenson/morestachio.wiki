@@ -3,8 +3,10 @@ Morestachio offers native support for Json related types from a Newtonesoft.Json
 To enable the `JsonNetValueResolver`, pull the NugetPackage and set the ValueConverter:
 
 ```csharp
-var parserOptions = new ParserOptions(...);
-parserOptions.ValueConverter = new Morestachio.Newtonsoft.Json.JsonNetValueResolver();
+ParserOptionsBuilder.New()
+    .WithTemplate(...)
+    .WithValueConverter(new Morestachio.Newtonsoft.Json.JsonNetValueResolver());
+
 ```
 
 When enabled, Morestachio can use objects of type:

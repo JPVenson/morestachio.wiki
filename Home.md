@@ -1,5 +1,13 @@
 Welcome to the morestachio wiki!
 
+# Rewrite undergoing
+***
+> The wiki is currently in the process of a rewrite because of the `ParserOptionsBuilder` feature.
+> All references to any `ParserOptions` property should be considered to target a same named method "With*" on the `ParserOptionsBuilder`
+***
+
+
+
 To get a first impression please head over to the Keywords tab. It will help you understanding what you could do with Morestachio at its very basic form.
 
 # Playground

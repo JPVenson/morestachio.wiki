@@ -6,7 +6,7 @@ Morestachio translations contain 4 mayor parts:
 - The `MorestachioLocalizationTagProvider` to provide translations with the {{#Loc ""|Expression}}
 - An `MorestachioCustomCultureLocalizationBlockProvider` block that allows you to change the Culture midtemplate 
    
-To use the build-in module you have to call the `RegisterLocalizationService` extension method on an `ParserOptions` object. This will register all nesseary parts. The Method has an parameter where you should setup an instance of `IMorestachioLocalizationService`.   
+To use the build-in module you have to call the `ParserOptionsBuilder.WithLocalizationService` extension method on an `ParserOptionsBuilder`. This will register all nesseary parts. The Method has an parameter where you should setup an instance of `IMorestachioLocalizationService`.   
 
 The default Implementation of `IMorestachioLocalizationService` is called `MorestachioLocalizationService`. It has a list of  `ITranslationResource` and must be init by calling the `MorestachioLocalizationService.Load` method.    
 It also provides an optional argument `transformReferences` that will search in all translation entries and replaces all parts like this `{Other.Key.To.Translation}` with the given translation from the same culture.   
@@ -18,7 +18,7 @@ It also provides an optional argument `transformReferences` that will search in 
 | KeyB | Welt | World | Welt | World |
 | KeyC | {KeyA} - {KeyB} | {KeyA} - {KeyB} | Hallo - Welt | Hello - World
    
-To get an Translation in your Template you can ether use an string from your data and invoke the `Loc("KeyA")` formatter on it (ether the global or the SourceObject aware one) or you use the `{{#Loc "KeyA"}}` tag for it. Both the Formatter and the Tag will use the set `ParserOptions.CultureInfo` to the the translation. If you want to use a different Culture within a certain region in the template, you can use the `{{#LocCulture "DE-DE"}} ... {{/LocCulture}}` block to change the culture.   
+To get an Translation in your Template you can ether use an string from your data and invoke the `Loc("KeyA")` formatter on it (ether the global or the SourceObject aware one) or you use the `{{#Loc "KeyA"}}` tag for it. Both the Formatter and the Tag will use the set `ParserOptionsBuilder.WithCultureInfo(CultureInfo)` to the the translation. If you want to use a different Culture within a certain region in the template, you can use the `{{#LocCulture "DE-DE"}} ... {{/LocCulture}}` block to change the culture.   
 
 You can also use numeric placeholders in your translations that can be replaced from the template:   
 

@@ -380,6 +380,18 @@ Example:
 {{/ISOLATE}}
 ```
 
+## NoPrint - block
+The `NoPrint` block allows for execution of all children such as `{{#VAR name = ...}}` document items, but prohibits the output of content into the output stream. All content and path items will be omitted from output. This is helpful if you want to have a block of multiple variable setups or partial declarations.
+
+```
+{{#NOPRINT}}
+It does not matter what we try to output here.
+{{DateTime.Now.ToString("D")}} this will be evaluated but not printed to output
+{{#VAR x = "test"}}
+{{/NOPRINT}}
+{{x}} //this will be printed again
+```
+
 ## Comment - block
 You can comment a single tag by putting an exclamation mark at the first char like `This is {{!Not Printed}} nothing` or you can use block comments by using the `{{!}}` tag to start an block comment. To end a block comment you must write an `{{/!}}` tag. Comment blocks can be nested like this 
 ```

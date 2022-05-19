@@ -3,6 +3,7 @@ You can add support for XDocument directly to Morestachio by using the extension
 When enabled it adds support for `XDocument` and all other objects that inhert from `XContainer`.
 
 There are some differences to the Json Value providers as XML does not any provide one way to provide lists of data. Morestachio handles all elements that have the same local name as a list of objects selector so:
+
 ```xml
 <Root>
 	<Data>
@@ -13,9 +14,11 @@ There are some differences to the Json Value providers as XML does not any provi
 	<PropB>st</PropB>
 </Root>
 ```
+
 will be recognized by morestachio as having the objects Root, Data and Data having a list of PropA.
 That allows you to access a list of PropA by calling:
-````
+
+```
 {{#FOREACH prop IN Root.Data.PropA}}...
 ```
 

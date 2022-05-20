@@ -219,6 +219,7 @@ Both `#Each` and `Every` _can_ be aliased and `#FOREACH` must declare an alias.
 ## Do / While / Repeat - blocks
 There are `Do`, `While` and `Repeat` loops in Morestachio. All accept an expression and `Do` & `While` will iterate their children as long as the expression does return `true` where `Repeat` will iterate a fix number of times.   
 
+A `#DO` loop, executes its contents and then checks for the condition to be met before executing its contents again.
 **Example Do**
 ```
 {{#DO $index.SmallerAs(5)}}
@@ -227,7 +228,8 @@ There are `Do`, `While` and `Repeat` loops in Morestachio. All accept an express
 ```
 This example will output the numbers from 1-4 and then stops.   
 
-**Example Do**
+A `#WHILE` loop, checks for its condition to be met before executing its children.
+**Example While**
 ```
 {{#WHILE $index.SmallerAs(5)}}
     {{$index}},
@@ -257,7 +259,7 @@ All special variables are prefixed with `$` to indicate an generated value:
 | `$odd` | Returns a boolean value that indicates that $index is and odd value |
 | `$even` | Returns a boolean value that indicates that $index is and even value |
 
-> Note that nevertheless you might have access to `$last` within an `#while` and `#do` loop but as the template cannot predict when the condition will possibly end this might never be true   
+> Note that even though you have access to `$last` within an `#while` and `#do` loop, it is never true, because the engine cannot predict when the condition will possibly false before executing its content.
 ** Example: **
 ```
 {{#DO $index < 10}}

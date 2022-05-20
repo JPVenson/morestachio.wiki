@@ -179,7 +179,7 @@ Scopes can be aliased so that you only need to write the path once if you want t
 
 ## Each / Foreach / Every - blocks
 you can iterate collections with `{{#EACH path}}` or `{{#FOREACH variableName IN path}}` and enumerate objects with `{{#EACH path.?}}`  
-The difference between `#EACH` and `#FOREACH` is that `#EACH` will scope to the item in any case while `#FOREACH` does not scope but the `#FOREACH` syntax requires you to declare a variable.
+The difference between `#EACH` and `#FOREACH` is that `#EACH` will scope to the item but `#FOREACH` will not. For that reason you have to declare a variable with the `#FOREACH` syntax.
 
 **Example Each**
 ```

@@ -1,0 +1,1 @@
+To integrate the Morestachio logger and Standard .Net logger from the Microsoft.Extensions.Logging package, you can use the [Morestachio.Extensions.Logging](https://www.nuget.org/packages/Morestachio.Extensions.Logging/) nuget package to add the support. When added the package provides an extension method `LoggerExtensions.WithMicrosoftLogger` for a `IParserOptionsBuilder`.

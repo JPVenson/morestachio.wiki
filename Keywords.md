@@ -17,15 +17,22 @@ Paths are tags, that do not start with a hashtag `#`. They are used to print a e
 
 For example: `{{path.to.data}}` will evaluate the expression `path.to.data` and print whatever is at that location.   
 
+### Html Encoding
 Morestachio has build-in HTML escaping so everything printed via the Path tag, is HTML escaped. If you want to print html code from an path, you have to either prefix your path with `&` to disable the html-escaping like this:
 ```
 {{root.HtmlCode}} <- Prints html code escaped
 {{&root.HtmlCode}} <- Prints html code as-is
 ```
 or you can disable the HTML enencoding via the `ParserOptionsBuilder.WithDisableContentEscaping(bool)`. If disabled everything is printed as-is.
+### Path navigation
+The path is always tested against the scope it is written in (see #Scope section below). To navigate up from that scope for a path, you can chain an leading `../` or `../../` to print something one or two scopes up respectively or use the `~.`(approximation) sign to write something from the root scope.
+
+### Special characters
+In some cases you must prefix your path with an `$`(doller) character to access special variables. Examples for that are the collection variables for `#EACH`,`#FOREACH`,`#REPEAT`,`#DO`,`#WHILE` allowing access to for example the `$index` variable inside a collection, the `$Name` and `$recusion` variables in partials, the `$services` variable or the `$null` variable allowing you to set a per-template null representation.
+
 
 ## Content
-Content is everything else that is not enclosed by `{{` `}}` and printed as-is.
+Content is everything else that is not enclosed by `{{` `}}` and printed as-is as long as not in a `#NOPRINT` block.
 
 # Keywords
 

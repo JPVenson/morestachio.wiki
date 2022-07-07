@@ -1,5 +1,8 @@
 When parsing and executing a new Template, you have to set all your related options and the template in a `ParserOptions` object. The object controls everything that is important for your Template.
 
+# ParserOptions vs ParserOptionsBuilder
+It is no longer recommanded to create a ParserOptions object directly but to create one with the ParserOptionsBuilder. Although the ParserOptions object will remain in code it should not be used directly. Therefor this documentation will remain relevant.
+
 # ISealed
 The `ParserOptions` and all property types implement `ISealed` to prevent changes to the `ParserOptions` while the `Parser` is running. When for the first time a `ParserOptions` is used by a `Parser` the options are sealed to prevent changes. I you try to change any property of an `ParserOptions` object when its already sealed, an `InvalidOperationException` is thrown.
 

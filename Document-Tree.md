@@ -6,25 +6,25 @@ For an template of `I am <Text> {{Data.data.test().next(arg).(last)}}` Morestach
 
 _Example Xml_
 ```xml
-<?xml version="1.0"?>
-<MorestachioDocument MorestachioVersion="4.3.2.419">
+<?xml version="1.0" encoding="utf-8"?>
+<MorestachioDocument Location="-1:-1:-1|-1:-1:-1" BlockLocation="0:0:0|0:0:0" MorestachioVersion="5.0.1.631">
   <Children>
-    <ContentDocumentItem ExpressionStart="1:1">
+    <ContentDocumentItem Location="0:0:0|11:0:11" BlockLocation="0:0:0|0:0:0">
       <Value xml:space="preserve">I am &lt;Text&gt; </Value>
     </ContentDocumentItem>
-    <PathDocumentItem ExpressionStart="1:15" EscapeValue="True">
-      <ExpressionMultiPart EndsWithDelimiter="False" Location="1:15">
-        <Expression Location="1:15">
+    <PathDocumentItem Location="12:0:12|48:0:48" EscapeValue="True">
+      <ExpressionMultiPart EndsWithDelimiter="False" Location="12:0:12|26:0:26">
+        <Expression Location="12:0:12|26:0:26">
           <Path>
             <DataPath>Data</DataPath>
             <DataPath>data</DataPath>
           </Path>
           <Format FormatterName="test" />
         </Expression>
-        <Expression Location="1:31">
+        <Expression Location="28:0:28|33:0:33">
           <Format FormatterName="next">
-            <Argument Location="1:37">
-              <Expression Location="1:37">
+            <Argument Location="34:0:34|37:0:37">
+              <Expression Location="34:0:34|37:0:37">
                 <Path>
                   <DataPath>arg</DataPath>
                 </Path>
@@ -32,13 +32,13 @@ _Example Xml_
             </Argument>
           </Format>
         </Expression>
-        <Expression Location="1:41">
+        <Expression Location="38:0:38|39:0:39">
           <Path>
             <SelfAssignment />
           </Path>
           <Format FormatterName="">
-            <Argument Location="1:43">
-              <Expression Location="1:43">
+            <Argument Location="40:0:40|44:0:44">
+              <Expression Location="40:0:40|44:0:44">
                 <Path>
                   <DataPath>last</DataPath>
                 </Path>
@@ -94,25 +94,93 @@ For the Json Serialization but also for Binary serialization all DocumentItems r
 _Example Json_
 ```javascript
 {
-  "$type": "Morestachio.Document.Items.MorestachioDocument, Morestachio",
-  "ExpressionStart": "-1:-1",
-  "MorestachioVersion": "4.3.2.419",
+  "$type": "Morestachio.Document.Items.MorestachioDocument",
+  "Location": {
+    "RangeStart": {
+      "Index": -1,
+      "Row": -1,
+      "Column": -1
+    },
+    "RangeEnd": {
+      "Index": -1,
+      "Row": -1,
+      "Column": -1
+    }
+  },
+  "MorestachioVersion": "5.0.1.631",
+  "BlockLocation": {
+    "RangeStart": {
+      "Index": 0,
+      "Row": 0,
+      "Column": 0
+    },
+    "RangeEnd": {
+      "Index": 0,
+      "Row": 0,
+      "Column": 0
+    }
+  },
   "Children": [
     {
-      "$type": "Morestachio.Document.Items.ContentDocumentItem, Morestachio",
-      "ExpressionStart": "1:1",
-      "Value": "I am <Text> ",
-      "Children": []
+      "$type": "Morestachio.Document.Items.ContentDocumentItem",
+      "Location": {
+        "RangeStart": {
+          "Index": 0,
+          "Row": 0,
+          "Column": 0
+        },
+        "RangeEnd": {
+          "Index": 11,
+          "Row": 0,
+          "Column": 11
+        }
+      },
+      "BlockLocation": {
+        "RangeStart": {
+          "Index": 0,
+          "Row": 0,
+          "Column": 0
+        },
+        "RangeEnd": {
+          "Index": 0,
+          "Row": 0,
+          "Column": 0
+        }
+      },
+      "Children": [],
+      "Value": "I am <Text> "
     },
     {
-      "$type": "Morestachio.Document.Items.PathDocumentItem, Morestachio",
-      "ExpressionStart": "1:15",
+      "$type": "Morestachio.Document.Items.PathDocumentItem",
+      "Location": {
+        "RangeStart": {
+          "Index": 12,
+          "Row": 0,
+          "Column": 12
+        },
+        "RangeEnd": {
+          "Index": 48,
+          "Row": 0,
+          "Column": 48
+        }
+      },
       "MorestachioExpression": {
-        "$type": "Morestachio.Framework.Expression.MorestachioMultiPartExpressionList, Morestachio",
-        "Location": "1:15",
+        "$type": "ExpressionMultiPart",
+        "Location": {
+          "RangeStart": {
+            "Index": 12,
+            "Row": 0,
+            "Column": 12
+          },
+          "RangeEnd": {
+            "Index": 26,
+            "Row": 0,
+            "Column": 26
+          }
+        },
         "Expressions": [
           {
-            "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
+            "$type": "Expression",
             "PathParts": [
               {
                 "Key": "Data",
@@ -125,19 +193,40 @@ _Example Json_
             ],
             "Formats": [],
             "FormatterName": "test",
-            "Location": "1:15",
+            "Location": {
+              "RangeStart": {
+                "Index": 12,
+                "Row": 0,
+                "Column": 12
+              },
+              "RangeEnd": {
+                "Index": 26,
+                "Row": 0,
+                "Column": 26
+              }
+            },
             "EndsWithDelimiter": false
           },
           {
-            "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
+            "$type": "Expression",
             "PathParts": [],
             "Formats": [
               {
-                "$type": "Morestachio.Framework.Expression.ExpressionArgument, Morestachio",
-                "Name": null,
-                "Location": "1:37",
+                "$type": "ExpressionArgument",
+                "Location": {
+                  "RangeStart": {
+                    "Index": 34,
+                    "Row": 0,
+                    "Column": 34
+                  },
+                  "RangeEnd": {
+                    "Index": 37,
+                    "Row": 0,
+                    "Column": 37
+                  }
+                },
                 "MorestachioExpression": {
-                  "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
+                  "$type": "Expression",
                   "PathParts": [
                     {
                       "Key": "arg",
@@ -145,18 +234,39 @@ _Example Json_
                     }
                   ],
                   "Formats": [],
-                  "FormatterName": null,
-                  "Location": "1:37",
+                  "Location": {
+                    "RangeStart": {
+                      "Index": 34,
+                      "Row": 0,
+                      "Column": 34
+                    },
+                    "RangeEnd": {
+                      "Index": 37,
+                      "Row": 0,
+                      "Column": 37
+                    }
+                  },
                   "EndsWithDelimiter": false
                 }
               }
             ],
             "FormatterName": "next",
-            "Location": "1:31",
+            "Location": {
+              "RangeStart": {
+                "Index": 28,
+                "Row": 0,
+                "Column": 28
+              },
+              "RangeEnd": {
+                "Index": 33,
+                "Row": 0,
+                "Column": 33
+              }
+            },
             "EndsWithDelimiter": false
           },
           {
-            "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
+            "$type": "Expression",
             "PathParts": [
               {
                 "Key": null,
@@ -165,11 +275,21 @@ _Example Json_
             ],
             "Formats": [
               {
-                "$type": "Morestachio.Framework.Expression.ExpressionArgument, Morestachio",
-                "Name": null,
-                "Location": "1:43",
+                "$type": "ExpressionArgument",
+                "Location": {
+                  "RangeStart": {
+                    "Index": 40,
+                    "Row": 0,
+                    "Column": 40
+                  },
+                  "RangeEnd": {
+                    "Index": 44,
+                    "Row": 0,
+                    "Column": 44
+                  }
+                },
                 "MorestachioExpression": {
-                  "$type": "Morestachio.Framework.Expression.MorestachioExpression, Morestachio",
+                  "$type": "Expression",
                   "PathParts": [
                     {
                       "Key": "last",
@@ -177,33 +297,56 @@ _Example Json_
                     }
                   ],
                   "Formats": [],
-                  "FormatterName": null,
-                  "Location": "1:43",
+                  "Location": {
+                    "RangeStart": {
+                      "Index": 40,
+                      "Row": 0,
+                      "Column": 40
+                    },
+                    "RangeEnd": {
+                      "Index": 44,
+                      "Row": 0,
+                      "Column": 44
+                    }
+                  },
                   "EndsWithDelimiter": false
                 }
               }
             ],
             "FormatterName": "",
-            "Location": "1:41",
+            "Location": {
+              "RangeStart": {
+                "Index": 38,
+                "Row": 0,
+                "Column": 38
+              },
+              "RangeEnd": {
+                "Index": 39,
+                "Row": 0,
+                "Column": 39
+              }
+            },
             "EndsWithDelimiter": false
           }
         ],
         "EndsWithDelimiter": false
       },
-      "EscapeValue": true,
-      "Children": []
+      "EscapeValue": true
     }
   ]
 }
 ```
 
 _Example Code Json_ _(Note the Formatting option is only for the sake of readability)_
+
+It is important to use the `AddMorestachioSerializationExtensions` from ether `Morestachio.Newtonsoft.Json` or `Morestachio.System.Text.Json` nuget package when deserialising the document tree as there are important converters that know how to serialise/deserialise the Morestachio document tree.
+
 ```csharp
 public DocumentSerializerJsonNetStrategy()
 {
-	jsonSerializerSettings = new JsonSerializerSettings();
+	jsonSerializerSettings = new JsonSerializerSettings()
+            .AddMorestachioSerializationExtensions(); //this step is important, if skipped only the first document item will be serialized
 	jsonSerializerSettings.Formatting = Formatting.Indented;
-	jsonSerializerSettings.TypeNameHandling = TypeNameHandling.Objects;
 }
 
 JsonSerializerSettings jsonSerializerSettings;

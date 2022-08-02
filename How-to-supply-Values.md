@@ -26,8 +26,8 @@ This adds explicit support for `dynamic` types and if present the interface will
 
 When no property is found in the interface, the `ParserOptions.OnUnresolvedPath` event is triggered and null is returned.
 
-## Reflection
+## Reflection / FallbackValueResolver
 
-As the last fallback reflection is used to obtain a property that is named the same as the current path and if found will get its value.
+When none of the above is in used to obtain the value, the `IFallbackValueResolver` is invoked. This is always set to a Reflection based resolver and will lookup the requested path via `Type.GetTypeInfo` and `PropertyInfo.GetProperty(path)`. This does only lookup public properties.
 
 When no property is found, the `ParserOptions.OnUnresolvedPath` event is triggered and null is returned.

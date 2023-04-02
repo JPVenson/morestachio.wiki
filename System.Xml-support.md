@@ -36,3 +36,13 @@ The `Value` attribute can be then accessed by `{{Root.Data.Value}}`. When access
 ```xml
 		<PropA>E</PropA>
 ```
+
+`WithXmlDocumentValueResolver` also adds some formatters for accessing the XML element directly. This is helpfull if you have an element and attribute named the same like this:
+```xml
+<Root>
+	<Data PropA="test">
+		<PropA>E</PropA>
+	</Data>
+</Root>
+```
+You can use either the `Root.Data.GetAttribute("PropA")` or the `Root.Data.GetElement("PropA")` to access a ambiguines named element. 
